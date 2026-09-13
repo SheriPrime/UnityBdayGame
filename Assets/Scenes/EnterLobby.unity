@@ -15591,6 +15591,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f0909e9aeb23ca3984a429d11f4729d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &844132906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 235232526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93b5ca8bd88a8ed03bed19642cea7acb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChoppingSystem
+  detectionRange: 1.5
+  treeLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  treeTilemap: {fileID: 1781771351}
+  plankPrefab: {fileID: 8373360835949443153, guid: c045976a23bc68c24b363bb3afe63cc2, type: 3}
+--- !u!114 &844132907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 235232526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5548af34c853974519bfd8eb29cd58d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMovement
 --- !u!1 &920377154
 GameObject:
   m_ObjectHideFlags: 0
@@ -31141,6 +31171,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2786902273285736072, guid: c77af699b40e385b686c4e49050837fc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 844132899}
+    - targetCorrespondingSourceObject: {fileID: 2786902273285736072, guid: c77af699b40e385b686c4e49050837fc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 844132907}
+    - targetCorrespondingSourceObject: {fileID: 2786902273285736072, guid: c77af699b40e385b686c4e49050837fc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 844132906}
   m_SourcePrefab: {fileID: 100100000, guid: c77af699b40e385b686c4e49050837fc, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
