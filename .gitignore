@@ -1,9 +1,6 @@
-# This .gitignore file should be placed at the root of your Unity project directory
-#
-# Get latest from https://github.com/github/gitignore/blob/main/Unity.gitignore
-#
+# Unity project: keep Assets, Packages, and ProjectSettings under version control.
 
-Assets/_Recovery/
+/[Aa]ssets/_Recovery/
 
 .utmp/
 /[Ll]ibrary/
@@ -36,6 +33,12 @@ Assets/_Recovery/
 
 # Visual Studio cache directory
 .vscode/
+.vs/
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db
 
 # Gradle cache directory
 .gradle/
@@ -44,6 +47,9 @@ Assets/_Recovery/
 ExportedObj/
 .consulo/
 *.csproj
+!Tests/**/*.csproj
+Tests/**/bin/
+Tests/**/obj/
 *.unityproj
 *.sln
 *.suo
