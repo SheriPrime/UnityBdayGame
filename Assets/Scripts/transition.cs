@@ -13,7 +13,7 @@ public class transition : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        cmc2d = FindFirstObjectByType<CinemachineConfiner2D>();
+        cmc2d = FindAnyObjectByType<CinemachineConfiner2D>();
     }
 
     void OnTriggerEnter2D(Collider2D collision)

@@ -1,0 +1,146 @@
+[
+  {
+    "name": "mm_lullaby_base",
+    "samples": 3840000,
+    "channels": 2,
+    "loop": true
+  },
+  {
+    "name": "mm_lullaby_pad",
+    "samples": 3840000,
+    "channels": 2,
+    "loop": true
+  },
+  {
+    "name": "mm_lullaby_bass",
+    "samples": 3840000,
+    "channels": 2,
+    "loop": true
+  },
+  {
+    "name": "mm_lullaby_chimes",
+    "samples": 3840000,
+    "channels": 2,
+    "loop": true
+  },
+  {
+    "name": "note_down_perfect",
+    "samples": 28800,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "note_down_good",
+    "samples": 21600,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "note_left_perfect",
+    "samples": 28800,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "note_left_good",
+    "samples": 21600,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "note_up_perfect",
+    "samples": 28800,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "note_up_good",
+    "samples": 21600,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "note_right_perfect",
+    "samples": 28800,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "note_right_good",
+    "samples": 21600,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "miss_soft",
+    "samples": 16800,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "ring_pulse",
+    "samples": 14400,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "ui_click",
+    "samples": 5760,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "ui_confirm",
+    "samples": 16800,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "hold_loop",
+    "samples": 72000,
+    "channels": 2,
+    "loop": true
+  },
+  {
+    "name": "cow_sigh",
+    "samples": 115200,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "cow_snore_loop",
+    "samples": 144000,
+    "channels": 2,
+    "loop": true
+  },
+  {
+    "name": "tier_up_chime",
+    "samples": 96000,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "bucket_complete",
+    "samples": 96000,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "milk_fill",
+    "samples": 144000,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "crickets_loop",
+    "samples": 960000,
+    "channels": 2,
+    "loop": true
+  },
+  {
+    "name": "night_breeze_loop",
+    "samples": 960000,
+    "channels": 2,
+    "loop": true
+  }
+]

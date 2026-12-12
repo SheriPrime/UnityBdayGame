@@ -1,51 +1,89 @@
-using System.IO;
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 
 public class SaveController : MonoBehaviour
 {
-    private string savelocation;
-    private InventoryController inventoryController;
-
+    private InventoryController inventory;
+    public static event System.Action<SaveController> Restored;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetEvents() => Restored = null;
+    private bool ready;
     void Start()
     {
-        savelocation = Path.Combine(Application.persistentDataPath, "savefile.json");
-        inventoryController = FindFirstObjectByType<InventoryController>(); 
-
-        LoadGame();
-
-        // Small delay to ensure scene is fully loaded
-        // Invoke(nameof(LoadGame), 0.1f);
+        inventory = FindAnyObjectByType<InventoryController>();
+        Apply(GameSession.Data);
+        ready = true;
+        Restored?.Invoke(this);
     }
-
-    public void SaveGame()
+    public void SaveGame() { Capture(); GameSession.Save(); }
+    public void LoadGame() { if (GameSession.Reload()) { Apply(GameSession.Data); Restored?.Invoke(this); } }
+    public static void SaveBeforeTravel()
     {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        CinemachineConfiner2D confiner = FindAnyObjectByType<CinemachineConfiner2D>();
-
-        SaveData data = new SaveData
-        {
-            playerPosition = player.transform.position,
-            mapBoundary = confiner.BoundingShape2D.gameObject.name,
-            inventoryItems = inventoryController.GetInventoryItems()
-        };
-
-        File.WriteAllText(savelocation, JsonUtility.ToJson(data));
-        Debug.Log($"Game saved to: {savelocation}");
+        foreach (var controller in FindObjectsByType<SaveController>()) controller.Capture();
+        GameSession.Save();
     }
+    void OnApplicationPause(bool paused) { if (paused && ready) SaveGame(); }
+    void OnApplicationQuit() { if (ready) SaveGame(); }
 
-    public void LoadGame()
+    public void Capture()
     {
-        if (File.Exists(savelocation))
+        if (!ready) return;
+        var player = GameObject.FindGameObjectWithTag("Player");
+        if (player == null) return;
+        var state = new SceneSaveData { scene = gameObject.scene.name, playerPosition = player.transform.position };
+        var confiner = FindAnyObjectByType<CinemachineConfiner2D>();
+        if (confiner != null && confiner.BoundingShape2D != null)
         {
-            SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(savelocation));
-            GameObject.FindGameObjectWithTag("Player").transform.position = data.playerPosition;
-            FindAnyObjectByType<CinemachineConfiner2D>().BoundingShape2D = GameObject.Find(data.mapBoundary).GetComponent<PolygonCollider2D>();
-            inventoryController.SetInventoryItems(data.inventoryItems);
+            var boundary = confiner.BoundingShape2D.gameObject;
+            state.boundaryId = boundary.GetComponent<StableSceneId>()?.Id ?? boundary.name;
         }
-        else
+        var farming = FindAnyObjectByType<TilemapFarming>();
+        if (farming != null) state.crops = farming.Capture();
+        var chopping = FindAnyObjectByType<ChoppingSystem>();
+        if (chopping != null) state.removedTrees = chopping.Capture();
+        var catalog = FindAnyObjectByType<ItemDictionary>();
+        state.hasWorldSnapshot = catalog != null;
+        if (state.hasWorldSnapshot)
+            foreach (var item in FindObjectsByType<Item>())
+                if (item.gameObject.scene == gameObject.scene && item.GetComponentInParent<Canvas>() == null)
+                    state.pickups.Add(new WorldPickupData { itemID = item.itemID, quantity = item.quantity, position = item.transform.position });
+        var data = GameSession.Data;
+        data.scenes.RemoveAll(s => s.scene == state.scene);
+        data.scenes.Add(state);
+        if (inventory != null) data.inventoryItems = inventory.GetInventoryItems();
+    }
+
+    void Apply(SaveData data)
+    {
+        if (inventory != null) inventory.SetInventoryItems(data.inventoryItems);
+        var state = data.scenes.Find(s => s.scene == gameObject.scene.name);
+        if (state == null) return;
+        var player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
         {
-            SaveGame(); // Create a new save file if it doesn't exist
+            player.transform.position = state.playerPosition;
+            if (player.TryGetComponent<Rigidbody2D>(out var body)) { body.position = state.playerPosition; body.linearVelocity = Vector2.zero; }
+        }
+        var confiner = FindAnyObjectByType<CinemachineConfiner2D>();
+        if (confiner != null && !string.IsNullOrEmpty(state.boundaryId))
+            foreach (var boundary in FindObjectsByType<PolygonCollider2D>(FindObjectsInactive.Include))
+                if (boundary.gameObject.scene == gameObject.scene && (boundary.GetComponent<StableSceneId>()?.Id == state.boundaryId || boundary.name == state.boundaryId))
+                { confiner.BoundingShape2D = boundary; break; }
+        FindAnyObjectByType<TilemapFarming>()?.Restore(state.crops);
+        FindAnyObjectByType<ChoppingSystem>()?.Restore(state.removedTrees);
+        var catalog = FindAnyObjectByType<ItemDictionary>();
+        if (!state.hasWorldSnapshot || catalog == null) return;
+        foreach (var item in FindObjectsByType<Item>())
+            if (item.gameObject.scene == gameObject.scene && item.GetComponentInParent<Canvas>() == null)
+            { item.gameObject.SetActive(false); Destroy(item.gameObject); }
+        foreach (var saved in state.pickups)
+        {
+            if (saved == null || saved.quantity <= 0 || !SaveFileStore.Finite(saved.position)) continue;
+            var prefab = catalog.GetItemPrefab(saved.itemID);
+            if (prefab == null) continue;
+            var item = Instantiate(prefab, saved.position, Quaternion.identity).GetComponent<Item>();
+            item.quantity = saved.quantity;
         }
     }
 }

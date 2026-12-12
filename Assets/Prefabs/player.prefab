@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 4017555255425185704}
   - component: {fileID: 3700366486422000359}
   - component: {fileID: 5867957462684974558}
+  - component: {fileID: 7115365904565828476}
+  - component: {fileID: 2656705469833414980}
   m_Layer: 0
   m_Name: player
   m_TagString: Player
@@ -40,7 +42,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &408443742475996112
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -84,7 +86,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -344352299
-  m_SortingLayer: 10
+  m_SortingLayer: 12
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7595986285605212588, guid: fb8be8f44e689b60393bc6460206b48b, type: 3}
@@ -97,6 +99,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!50 &3744271184330805928
 Rigidbody2D:
   serializedVersion: 5
@@ -120,7 +123,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
@@ -195,11 +198,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7334529f74ad5b35966a7d6e636eaea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::movement
-  detectionRange: 1.5
-  treeLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  treeChopper: {fileID: 0}
 --- !u!114 &5867957462684974558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,6 +211,39 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
   eKeyPrompt: {fileID: 5063826164411571718}
+--- !u!114 &7115365904565828476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2786902273285736072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5548af34c853974519bfd8eb29cd58d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMovement
+  moveSpeed: 2
+--- !u!114 &2656705469833414980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2786902273285736072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93b5ca8bd88a8ed03bed19642cea7acb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChoppingSystem
+  detectionRange: 1.5
+  treeLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  treeTilemap: {fileID: 0}
+  plankPrefab: {fileID: 0}
+  chopDuration: 1
+  trees: []
 --- !u!1 &5063826164411571718
 GameObject:
   m_ObjectHideFlags: 0
@@ -247,7 +278,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1728155154782223266
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -291,7 +322,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -344352299
-  m_SortingLayer: 10
+  m_SortingLayer: 12
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6626051464634953487, guid: f858a2563255adc0e8ee29a40e19dd97, type: 3}
@@ -304,3 +335,4 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []

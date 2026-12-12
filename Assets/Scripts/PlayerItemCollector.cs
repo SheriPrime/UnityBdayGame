@@ -2,27 +2,14 @@ using UnityEngine;
 
 public class PlayerItemCollector : MonoBehaviour
 {
-    private InventoryController inventoryController;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private InventoryController inventory;
+    void Start() => inventory = FindAnyObjectByType<InventoryController>();
+    void OnTriggerEnter2D(Collider2D other)
     {
-        inventoryController = FindFirstObjectByType<InventoryController>();
-    }
-
-    void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Item"))
-        {
-            Item item = collision.GetComponent<Item>();
-            if (item != null)
-            {
-                bool added = inventoryController.AddItem(collision.gameObject);
-                if (added)
-                {
-                    item.pickup();
-                    Destroy(collision.gameObject);
-                }
-            }
-        }
+        if (inventory == null || !other.CompareTag("Item") || !other.gameObject.activeInHierarchy) return;
+        if (!other.TryGetComponent<Item>(out var item) || !inventory.AddItem(item.itemID, item.quantity)) return;
+        item.pickup();
+        other.gameObject.SetActive(false); // Prevent a second collider collecting it in the same frame.
+        Destroy(other.gameObject);
     }
 }

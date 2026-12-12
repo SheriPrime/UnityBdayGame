@@ -1,0 +1,157 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e0ca2a4acc361203a3d1006d975e804, type: 3}
+  m_Name: MilkMoonAssets
+  m_EditorClassIdentifier: Assembly-CSharp::MilkMoon.MilkMoonAssets
+  song: {fileID: 11400000, guid: 4cda3d546871d385e92b98defee6edd3, type: 2}
+  font: {fileID: 11400000, guid: 140be0667894eb601870da5724ee7e3c, type: 2}
+  cow:
+  - {fileID: 2015123637, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -745536674, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 605843872, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 447564661, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -1731250946, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 1785218435, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -1653012732, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -901512032, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -205668774, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 2026771142, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -1786986846706109495, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 6845919831911710564, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 5566056459504188927, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: -3823438030802423397, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 584311227055641014, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  - {fileID: 8948195212384093390, guid: 689c19fccf3ad0379a926413eb96470f, type: 3}
+  firefly:
+  - {fileID: -1008764646, guid: fc358e1bd4414efa9bb6fefa3aed58cf, type: 3}
+  - {fileID: 2097220691, guid: fc358e1bd4414efa9bb6fefa3aed58cf, type: 3}
+  - {fileID: -159560594, guid: fc358e1bd4414efa9bb6fefa3aed58cf, type: 3}
+  - {fileID: -1025848652, guid: fc358e1bd4414efa9bb6fefa3aed58cf, type: 3}
+  fireflyBig:
+  - {fileID: -1076505161, guid: 7dc900f0607a9c08580a9a4553c1b068, type: 3}
+  - {fileID: -1688553978, guid: 7dc900f0607a9c08580a9a4553c1b068, type: 3}
+  - {fileID: 667360991, guid: 7dc900f0607a9c08580a9a4553c1b068, type: 3}
+  - {fileID: -315065530, guid: 7dc900f0607a9c08580a9a4553c1b068, type: 3}
+  ringsHit:
+  - {fileID: -243705113, guid: 164cb69c553b109998d5cfbf5715e3f6, type: 3}
+  - {fileID: 481876079, guid: 164cb69c553b109998d5cfbf5715e3f6, type: 3}
+  - {fileID: -979042323, guid: 164cb69c553b109998d5cfbf5715e3f6, type: 3}
+  - {fileID: -981561910, guid: 164cb69c553b109998d5cfbf5715e3f6, type: 3}
+  ripples:
+  - {fileID: 510797417, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: -1835776269, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: 365400054, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: 959699130, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: -1457691785, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: 1622359121, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: -268155049, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: 1977060161, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: -1585521986, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: -1079484011, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: 5757609617704813819, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: -372178718898159939, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: -6637188541033503761, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: 5906625362963674936, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: -5763605435348972058, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: -3426932868965016323, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: 4711544043548331087, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: -1483144569974428876, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: 8625121760811891843, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: 741055568994628879, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: 299264417448887084, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: 4173831525871108749, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: -3613234037250746835, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: 7601835182615551334, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  - {fileID: -712968169047444547, guid: a961f1e1b1fe4d0048a670f731b123fd, type: 3}
+  stars:
+  - {fileID: 1675432451, guid: 7e5a1c0472e5c846fb559d2d5984c45a, type: 3}
+  - {fileID: 1351585260, guid: 7e5a1c0472e5c846fb559d2d5984c45a, type: 3}
+  - {fileID: -173312927, guid: 7e5a1c0472e5c846fb559d2d5984c45a, type: 3}
+  grass:
+  - {fileID: -966976452, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: -1627961888, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: -1748529331, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: -2062041736, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: 1687360307, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: -2025312161, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: -109299932, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: 1041020927, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: 2056670958, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: 877398306, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: 7593159671182476706, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: -7216727239519689269, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: 3716773443915418387, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: -5720265826793886485, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: 8727931670719041721, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: 5015980336073523858, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: -6984873908026498295, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  - {fileID: -6360961855838321218, guid: ac3b57c378e43f9a3b2f11492a5e615d, type: 3}
+  buckets:
+  - {fileID: -1405174949, guid: 7bf586661da702658957cdbce39fc693, type: 3}
+  - {fileID: -833897180, guid: 7bf586661da702658957cdbce39fc693, type: 3}
+  - {fileID: -1547337423, guid: 7bf586661da702658957cdbce39fc693, type: 3}
+  - {fileID: 496737284, guid: 7bf586661da702658957cdbce39fc693, type: 3}
+  - {fileID: 102343573, guid: 7bf586661da702658957cdbce39fc693, type: 3}
+  - {fileID: -466015597, guid: 7bf586661da702658957cdbce39fc693, type: 3}
+  arrows:
+  - {fileID: 21300000, guid: c2596b9f1795a71a2afea37e92207e2b, type: 3}
+  - {fileID: 21300000, guid: b9864436b20fb241c91e5013941fce3b, type: 3}
+  - {fileID: 21300000, guid: f175ca3f9eb4d48bdb45a56a64f98e27, type: 3}
+  - {fileID: 21300000, guid: baa2d63ec272da1389460254591d4037, type: 3}
+  ring: {fileID: 21300000, guid: f38d1e8fd674eec6ca941e57c9b09c8e, type: 3}
+  moon: {fileID: 21300000, guid: e6283dae18b6b6f3e960c7f75e45d338, type: 3}
+  moonGlow: {fileID: 21300000, guid: e167b85fd4c38d19e929d0e06057ef76, type: 3}
+  sky: {fileID: 21300000, guid: 24ca6175baef6de60b6edabaa47418a0, type: 3}
+  calmSky: {fileID: 21300000, guid: 4ee8718ebe61de13088e7b5fb2a5c05f, type: 3}
+  farHill: {fileID: 21300000, guid: 927fc64455e08d777bee74c68ad2e1e0, type: 3}
+  nearHill: {fileID: 21300000, guid: df648ed23bf45fa9c8e3299cb393e163, type: 3}
+  sparkle: {fileID: 21300000, guid: 0ca8831a24a8b38fdac8082b4154ac52, type: 3}
+  trail: {fileID: 21300000, guid: 70ec6ed8a29bad04cb69c6950d3c8578, type: 3}
+  holdTrail: {fileID: 21300000, guid: bae4ea95afa16196a8d2a2135bd1a36f, type: 3}
+  bucketGlow: {fileID: 21300000, guid: caef5bffaf1877c89ac240cba4788763, type: 3}
+  milkDrop: {fileID: 21300000, guid: 7d2ed8b9c29f4a2ff854b7a94304cbe1, type: 3}
+  milk: {fileID: 21300000, guid: fcecacdd64ed2d40ba3e2f4657d83024, type: 3}
+  moonMilk: {fileID: 21300000, guid: c4f8439c2c8568b52a50898a1ad5ea6f, type: 3}
+  card: {fileID: 21300000, guid: 633da80c5ac051229b0047d327091b54, type: 3}
+  button: {fileID: 21300000, guid: 64f2fe8ea19249eea99ecf6f0ff13313, type: 3}
+  barFrame: {fileID: 21300000, guid: ad631db483a7ca188a63fc66f425f220, type: 3}
+  barFill: {fileID: 21300000, guid: f839730aa62a4afedb0330ef25c76675, type: 3}
+  portrait: {fileID: 21300000, guid: 34c8ddd1bdb8e7849b544206a85efde3, type: 3}
+  notesPerfect:
+  - {fileID: 8300000, guid: e747a4e9a9a0ead3da64b5358562f8cb, type: 3}
+  - {fileID: 8300000, guid: aac38ada4e40c43e0b9ac892d51e4c85, type: 3}
+  - {fileID: 8300000, guid: 55e521e92bcb255cbb50fcdbdfb23543, type: 3}
+  - {fileID: 8300000, guid: 5b7bc71c88283bc69be543d2b7da56fc, type: 3}
+  notesGood:
+  - {fileID: 8300000, guid: d3a608be70217db12904f949f0923767, type: 3}
+  - {fileID: 8300000, guid: 2030115bc776195c68b865e78a43c909, type: 3}
+  - {fileID: 8300000, guid: 38bc564bfc29d8737ac700b7394b1b40, type: 3}
+  - {fileID: 8300000, guid: 4db3fb83d57a85860b79d7da1ed4cd00, type: 3}
+  miss: {fileID: 8300000, guid: e605ad950f30bfb1da903348844d6563, type: 3}
+  tier: {fileID: 8300000, guid: 06ef4eb581935b48b8b4888dbd762a38, type: 3}
+  sigh: {fileID: 8300000, guid: f9ec266bea68f3e26ae60987d29b4c30, type: 3}
+  fill: {fileID: 8300000, guid: c03b9d01e9bcf3cbcbeb6aaa932d6448, type: 3}
+  complete: {fileID: 8300000, guid: e0d2560566bae9d6b9ccd98be27861fc, type: 3}
+  click: {fileID: 8300000, guid: 13e99cff9250992d2acd3d84c16ffd8d, type: 3}
+  confirm: {fileID: 8300000, guid: 023c45b6e233ef17fb1c817a65ca0508, type: 3}
+  hold: {fileID: 8300000, guid: e0acac4e9b8ff83d88da1eb16e781f2a, type: 3}
+  crickets: {fileID: 8300000, guid: bfad71b927cc119b9a1a9a582d01f21c, type: 3}
+  breeze: {fileID: 8300000, guid: a5827bade52726360888a3f60741786d, type: 3}
+  catalog:
+  - {fileID: -4948946568946434796, guid: ba99f3553d12f7c71a64e1383b44a846, type: 3}
+  - {fileID: 6150375291016832968, guid: 848a69c25489c13eaa119ab057802b3e, type: 3}
+  - {fileID: 191701237852656684, guid: 8109436c238dd934a8b2021251764ff6, type: 3}
+  - {fileID: 6356480226814769311, guid: c045976a23bc68c24b363bb3afe63cc2, type: 3}
+  - {fileID: 6903359220659405567, guid: 5addbc6feeb6ae498bca2d33bc7df38a, type: 3}
+  milkId: 2
+  wheatId: 4
+  moonMilkId: 5

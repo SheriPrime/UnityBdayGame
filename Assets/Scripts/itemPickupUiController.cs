@@ -2,60 +2,44 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class itemPickupUiController : MonoBehaviour
 {
     public static itemPickupUiController instance { get; private set; }
     public GameObject popupPrefab;
     public int maxPopups = 5;
-    public float popupDuration;
-
-    private readonly Queue<GameObject> popupQueue = new();
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
-    {
-        if(instance == null)
-        {
-            instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
-
+    public float popupDuration = 2f;
+    private readonly List<GameObject> popups = new List<GameObject>();
+    void Awake() { if (instance == null) instance = this; else Destroy(gameObject); }
+    void OnDestroy() { if (instance == this) instance = null; }
     public void ShowPopup(string itemName, Sprite itemIcon)
     {
-        GameObject popup = Instantiate(popupPrefab, transform);
-        popup.GetComponentInChildren<TMP_Text>().text = itemName;
-        Image itemImage = popup.transform.Find("itemIcon")?.GetComponent<Image>();
-        if (itemImage)
-        {
-            itemImage.sprite = itemIcon;
-        }
-        popupQueue.Enqueue(popup);
-        if (popupQueue.Count > maxPopups)
-        {
-            GameObject oldestPopup = popupQueue.Dequeue();
-            Destroy(oldestPopup);
-        }
-
-        StartCoroutine(DestroyPopupAfterDelay(popup));
+        if (popupPrefab == null || maxPopups <= 0) return;
+        popups.RemoveAll(p => p == null);
+        while (popups.Count >= maxPopups) { var oldest = popups[0]; popups.RemoveAt(0); Destroy(oldest); }
+        var popup = Instantiate(popupPrefab, transform);
+        var text = popup.GetComponentInChildren<TMP_Text>();
+        if (text != null) text.text = itemName;
+        var icon = popup.transform.Find("itemIcon")?.GetComponent<UnityEngine.UI.Image>();
+        if (icon != null) { icon.sprite = itemIcon; icon.enabled = itemIcon != null; }
+        popups.Add(popup);
+        StartCoroutine(Fade(popup));
     }
-
-    private IEnumerator DestroyPopupAfterDelay(GameObject popup)
+    IEnumerator Fade(GameObject popup)
     {
-        yield return new WaitForSeconds(popupDuration);
-        if (popup == null) yield break; // Popup might have been destroyed already
-
-        CanvasGroup canvasGroup = popup.GetComponent<CanvasGroup>();
-        for (float t = 0f; t < 1f; t += Time.deltaTime)
-        {
-            if (popup == null) yield break; // Popup might have been destroyed already
-            canvasGroup.alpha = 1f - t;
-            yield return null;
-        }
-        Destroy(popup);
+        yield return new WaitForSecondsRealtime(Mathf.Max(0, popupDuration));
+        if (popup == null) yield break;
+        var group = popup.GetComponent<CanvasGroup>();
+        if (group != null)
+            for (float t = 0; t < 1 && popup != null; t += Time.unscaledDeltaTime)
+            { group.alpha = 1 - t; yield return null; }
+        popups.Remove(popup);
+        if (popup != null) Destroy(popup);
+    }
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        foreach (var popup in popups) if (popup != null) Destroy(popup);
+        popups.Clear();
     }
 }

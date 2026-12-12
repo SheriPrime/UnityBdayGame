@@ -1,48 +1,43 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class movementChicken : MonoBehaviour
 {
     public float flapForce = 5f;
-    private Rigidbody2D rb;
-
     public GameObject camMove;
-
-    void Start()
+    private Rigidbody2D rb;
+    private bool flapRequested;
+    private bool restarting;
+    private Vector3 cameraOffset;
+    void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        if (camMove != null) cameraOffset = camMove.transform.position - transform.position;
     }
-    
-    void Update()
+    void Update() { if (!GameplayState.WorldInputBlocked && Input.GetKeyDown(KeyCode.Space)) flapRequested = true; }
+    void FixedUpdate()
     {
-        camMove.transform.Translate(Vector2.right * Time.deltaTime * flapForce);
-        transform.Translate(Vector2.right * Time.deltaTime * flapForce);
-        // Flap on space press
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            rb.linearVelocity = Vector2.up * flapForce;
-        }
-        
-        // Rotate based on velocity
-        float angle = Mathf.Clamp(rb.linearVelocity.y * 3f, -90f, 30f);
-        transform.rotation = Quaternion.Euler(0, 0, angle);
+        if (restarting || GameplayState.WorldInputBlocked) return;
+        rb.linearVelocity = new Vector2(flapForce, flapRequested ? flapForce : rb.linearVelocity.y);
+        flapRequested = false;
+        rb.MoveRotation(Mathf.Clamp(rb.linearVelocity.y * 3f, -90f, 30f));
     }
-
+    void LateUpdate()
+    {
+        if (camMove != null) camMove.transform.position = new Vector3(transform.position.x + cameraOffset.x, camMove.transform.position.y, camMove.transform.position.z);
+    }
     void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("Collided with " + collision.gameObject.name);
-        // Game Over
-        Debug.Log("Game Over!");
-        Time.timeScale = 0; // Pause game
+        if (restarting) return;
+        restarting = true; GameSession.Save(); Time.timeScale = 1;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        Time.timeScale = 1; // Resume game
     }
-
-    void OnTriggerEnter2D(Collider2D collider)
+    void OnTriggerEnter2D(Collider2D other)
     {
-        if(collider.CompareTag("Finish"))
+        if (!restarting && other.CompareTag("Finish"))
         {
-            Debug.Log("Reached Finish Line!");
+            restarting = true; GameSession.Save(); SceneManager.LoadScene("EnterLobby");
         }
     }
 }

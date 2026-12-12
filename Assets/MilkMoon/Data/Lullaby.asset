@@ -1,0 +1,395 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aba8b8e5dece4b76a4f9b5bd295d0ee, type: 3}
+  m_Name: Lullaby
+  m_EditorClassIdentifier: Assembly-CSharp::MilkMoon.SongPattern
+  songId: milk-moon-lullaby
+  displayName: A little lullaby
+  bpm: 72
+  durationSeconds: 80
+  leadInSeconds: 1
+  approachSeconds: 1.6
+  finaleStartSeconds: 72
+  tutorialEndSeconds: 15
+  beatsPerBar: 4
+  seed: 42
+  layers:
+  - {fileID: 8300000, guid: 198e433d676aec95eb41224c8ce39dd0, type: 3}
+  - {fileID: 8300000, guid: 7222bbeef75d7c78092264d32c58a2de, type: 3}
+  - {fileID: 8300000, guid: ccba48dbf0bd3ae7799c3c263d5a7b2e, type: 3}
+  - {fileID: 8300000, guid: 288a5fa707f7eea1b848b16662c2dd93, type: 3}
+  notes:
+  - hitTime: 1.6666666
+    holdSeconds: 0
+    curveBend: 0.26897034
+    dir: 0
+    spawnEdge: 4
+  - hitTime: 3.3333333
+    holdSeconds: 0
+    curveBend: -0.5745483
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 5
+    holdSeconds: 0
+    curveBend: -0.59917074
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 6.6666665
+    holdSeconds: 0
+    curveBend: 0.03642284
+    dir: 0
+    spawnEdge: 4
+  - hitTime: 8.333333
+    holdSeconds: 0
+    curveBend: -0.53050524
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 10
+    holdSeconds: 0
+    curveBend: -0.37985173
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 11.666667
+    holdSeconds: 0
+    curveBend: 0.35905337
+    dir: 0
+    spawnEdge: 4
+  - hitTime: 13.333333
+    holdSeconds: 0
+    curveBend: 0.020676466
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 15
+    holdSeconds: 0
+    curveBend: -0.52215815
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 16.25
+    holdSeconds: 0
+    curveBend: 0.4180009
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 17.083334
+    holdSeconds: 0
+    curveBend: -0.42465848
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 18.333334
+    holdSeconds: 0.8333333
+    curveBend: -0.38828576
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 19.583334
+    holdSeconds: 0
+    curveBend: 0.008965671
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 20.416666
+    holdSeconds: 0
+    curveBend: -0.2876269
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 21.666666
+    holdSeconds: 0
+    curveBend: -0.19044861
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 22.916666
+    holdSeconds: 0.8333333
+    curveBend: -0.38360858
+    dir: 0
+    spawnEdge: 4
+  - hitTime: 23.75
+    holdSeconds: 0
+    curveBend: 0.02792176
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 25
+    holdSeconds: 0
+    curveBend: -0.7434899
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 25.833334
+    holdSeconds: 0
+    curveBend: 0.5026198
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 27.083334
+    holdSeconds: 0
+    curveBend: 0.123514965
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 28.333334
+    holdSeconds: 0
+    curveBend: -0.16404718
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 29.166666
+    holdSeconds: 0
+    curveBend: -0.5564911
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 30.416666
+    holdSeconds: 0
+    curveBend: -0.65581983
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 31.666666
+    holdSeconds: 0.8333333
+    curveBend: 0.3282434
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 32.5
+    holdSeconds: 0
+    curveBend: 0.50589114
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 33.75
+    holdSeconds: 0
+    curveBend: 0.06395293
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 35
+    holdSeconds: 0
+    curveBend: -0.7293646
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 35.833332
+    holdSeconds: 0
+    curveBend: 0.33784735
+    dir: 0
+    spawnEdge: 4
+  - hitTime: 37.083332
+    holdSeconds: 0
+    curveBend: -0.563582
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 38.333332
+    holdSeconds: 0.8333333
+    curveBend: 0.64994043
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 39.166668
+    holdSeconds: 0
+    curveBend: 0.30814356
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 40.416668
+    holdSeconds: 0
+    curveBend: 0.026261942
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 41.25
+    holdSeconds: 0
+    curveBend: -0.50179446
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 42.5
+    holdSeconds: 0
+    curveBend: -0.73358405
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 43.75
+    holdSeconds: 0
+    curveBend: -0.30688053
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 44.583332
+    holdSeconds: 0
+    curveBend: 0.13305646
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 45.833332
+    holdSeconds: 0
+    curveBend: 0.51370424
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 47.083332
+    holdSeconds: 0
+    curveBend: -0.7936722
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 47.916668
+    holdSeconds: 0
+    curveBend: 0.057155233
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 49.166668
+    holdSeconds: 0
+    curveBend: 0.48829514
+    dir: 0
+    spawnEdge: 4
+  - hitTime: 50
+    holdSeconds: 0
+    curveBend: 0.39737427
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 50.833332
+    holdSeconds: 0.8333333
+    curveBend: -0.18468209
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 52.083332
+    holdSeconds: 0
+    curveBend: -0.5614095
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 52.916668
+    holdSeconds: 0
+    curveBend: -0.7578568
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 54.166668
+    holdSeconds: 0
+    curveBend: -0.7183856
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 55
+    holdSeconds: 0
+    curveBend: 0.45062867
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 55.833332
+    holdSeconds: 0
+    curveBend: 0.20233022
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 57.083332
+    holdSeconds: 0
+    curveBend: -0.6157178
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 57.916668
+    holdSeconds: 0
+    curveBend: -0.40006268
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 58.75
+    holdSeconds: 0
+    curveBend: 0.4358853
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 60
+    holdSeconds: 0
+    curveBend: -0.3366293
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 60.833332
+    holdSeconds: 0
+    curveBend: 0.23703346
+    dir: 0
+    spawnEdge: 4
+  - hitTime: 62.083332
+    holdSeconds: 0
+    curveBend: -0.57016563
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 62.916668
+    holdSeconds: 0
+    curveBend: -0.7288026
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 63.75
+    holdSeconds: 0.8333333
+    curveBend: 0.16729486
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 65
+    holdSeconds: 0
+    curveBend: 0.025461417
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 65.833336
+    holdSeconds: 0
+    curveBend: -0.7187285
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 66.666664
+    holdSeconds: 0
+    curveBend: -0.12741415
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 67.916664
+    holdSeconds: 0
+    curveBend: 0.33053172
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 68.75
+    holdSeconds: 0
+    curveBend: 0.20554183
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 70
+    holdSeconds: 0
+    curveBend: -0.45048714
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 70.833336
+    holdSeconds: 0
+    curveBend: -0.77879393
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 72.5
+    holdSeconds: 0
+    curveBend: -0.21574156
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 73.333336
+    holdSeconds: 0
+    curveBend: -0.37209854
+    dir: 0
+    spawnEdge: 4
+  - hitTime: 74.166664
+    holdSeconds: 0
+    curveBend: -0.6901427
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 75
+    holdSeconds: 0
+    curveBend: 0.34907958
+    dir: 2
+    spawnEdge: 1
+  - hitTime: 75.833336
+    holdSeconds: 0
+    curveBend: -0.6864913
+    dir: 3
+    spawnEdge: 2
+  - hitTime: 76.666664
+    holdSeconds: 0
+    curveBend: -0.057450276
+    dir: 0
+    spawnEdge: 0
+  - hitTime: 77.5
+    holdSeconds: 0
+    curveBend: -0.78074634
+    dir: 1
+    spawnEdge: 3
+  - hitTime: 78.333336
+    holdSeconds: 0
+    curveBend: 0.4764949
+    dir: 2
+    spawnEdge: 1
+  approachRamp:
+  - time: 0
+    seconds: 1.8
+  - time: 15
+    seconds: 1.8
+  - time: 19
+    seconds: 1.6
+  - time: 50
+    seconds: 1.6
+  - time: 54
+    seconds: 1.4
+  - time: 68
+    seconds: 1.4
+  - time: 72
+    seconds: 1.8

@@ -3,84 +3,67 @@ using UnityEngine;
 
 public class InventoryController : MonoBehaviour
 {
-    private ItemDictionary itemDictionary;
+    public event System.Action Changed;
     public GameObject inventoryUI;
     public GameObject slotPrefab;
-    public int slotCount;
+    public int slotCount = 24;
     public GameObject[] itemPrefabs;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        itemDictionary = FindFirstObjectByType<ItemDictionary>();
+    private ItemDictionary itemDictionary;
+    private InventoryModel model;
+    private readonly List<Slot> slots = new List<Slot>();
+    public InventoryModel Model { get { Initialize(); return model; } }
+    void Awake() => Initialize();
 
-        // for (int i = 0; i < slotCount; i++)
-        // {
-        //     Slot slot = Instantiate(slotPrefab, inventoryUI.transform).GetComponent<Slot>();
-        //     if (i < itemPrefabs.Length)
-        //     {
-        //         GameObject item = Instantiate(itemPrefabs[i], slot.transform);
-        //         item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-        //         slot.currentItem = item;
-        //     }
-        // }
-    }
-    
-    public bool AddItem(GameObject itemPrefab)
+    public void Initialize()
     {
-        foreach (Transform transform in inventoryUI.transform)
-        {
-            Slot slot = transform.GetComponent<Slot>();
-            if (slot.currentItem == null && slot != null)
-            {
-                GameObject newItem = Instantiate(itemPrefab, transform);
-                newItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-                slot.currentItem = newItem;
-                return true;
-            }
-        }
-        return false; // Inventory full
-    }
-
-    public List<InventorySaveData> GetInventoryItems()
-    {
-        List<InventorySaveData> inventoryItems = new List<InventorySaveData>();
-        foreach (Transform transform in inventoryUI.transform)
-        {
-            Slot slot = transform.GetComponent<Slot>();
-            if (slot.currentItem != null)
-            {
-                Item item = slot.currentItem.GetComponent<Item>();
-                inventoryItems.Add(new InventorySaveData { itemID = item.itemID, slotIndex = transform.GetSiblingIndex() });
-            }
-        }
-        return inventoryItems;
-    }
-
-    public void SetInventoryItems(List<InventorySaveData> inventoryItems)
-    {
+        if (model != null) return;
+        itemDictionary = FindAnyObjectByType<ItemDictionary>();
+        if (itemDictionary != null) itemDictionary.Rebuild();
+        model = new InventoryModel(slotCount);
+        if (inventoryUI == null || slotPrefab == null) { Debug.LogError("Inventory UI and slot prefab must be assigned.", this); return; }
         foreach (Transform child in inventoryUI.transform)
+            if (child.TryGetComponent<Slot>(out var slot)) slots.Add(slot);
+        while (slots.Count < model.Capacity)
         {
-            Destroy(child.gameObject);
+            var slot = Instantiate(slotPrefab, inventoryUI.transform).GetComponent<Slot>();
+            if (slot == null) { Debug.LogError("Slot prefab has no Slot component.", this); break; }
+            slots.Add(slot);
         }
-
-        for (int i = 0; i < slotCount; i++)
+        for (int i = 0; i < slots.Count; i++) slots[i].Bind(this, i);
+        Refresh();
+    }
+    public bool AddItem(GameObject prefab)
+    {
+        var item = prefab != null ? prefab.GetComponent<Item>() : null;
+        return item != null && AddItem(item.itemID, item.quantity);
+    }
+    public bool AddItem(int itemId, int quantity = 1)
+    {
+        Initialize();
+        var item = itemDictionary != null ? itemDictionary.GetItem(itemId) : null;
+        if (item == null || !model.TryAdd(itemId, quantity, Mathf.Max(1, item.maxStack))) return false;
+        Refresh();
+        return true;
+    }
+    public bool RemoveItem(int index, int quantity = 1)
+    {
+        if (!Model.TryRemove(index, quantity)) return false;
+        Refresh(); Changed?.Invoke(); return true;
+    }
+    public void SwapSlots(int from, int to) { if (Model.Swap(from, to)) Refresh(); }
+    public List<InventorySaveData> GetInventoryItems() => Model.Snapshot();
+    public void SetInventoryItems(List<InventorySaveData> saved)
+    {
+        Initialize();
+        model.Restore(saved, id => itemDictionary != null ? itemDictionary.GetItem(id)?.maxStack ?? 0 : 0);
+        Refresh();
+    }
+    void Refresh()
+    {
+        for (int i = 0; i < slots.Count; i++)
         {
-            Instantiate(slotPrefab, inventoryUI.transform);
-        }
-        
-        foreach (InventorySaveData data in inventoryItems)
-        {
-            if(data.slotIndex < slotCount)
-            {
-                Slot slot = inventoryUI.transform.GetChild(data.slotIndex).GetComponent<Slot>();
-                GameObject itemPrefab = itemDictionary.GetItemPrefab(data.itemID);
-                if (itemPrefab != null)
-                {
-                    GameObject item = Instantiate(itemPrefab, slot.transform);
-                    item.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-                    slot.currentItem = item;
-                }
-            }
+            var entry = model.Get(i);
+            slots[i].Render(entry, entry != null && itemDictionary != null ? itemDictionary.GetItem(entry.itemID) : null);
         }
     }
 }

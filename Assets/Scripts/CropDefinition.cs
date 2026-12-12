@@ -5,7 +5,8 @@ using UnityEngine.Tilemaps;
 public class CropDefinition : ScriptableObject
 {
     public string cropId = "wheat";
-    public TileBase[] growthTiles;        // 0..N (last is harvestable)
-    public float secondsPerStage = 5f;    // time between stages
-    public int harvestYield = 1;          // how many wheat items you get
+    public TileBase[] growthTiles;
+    [Min(0.1f)] public float secondsPerStage = 5f;
+    [Min(1)] public int harvestYield = 1;
+    [Min(1)] public int harvestItemId = 4;
 }

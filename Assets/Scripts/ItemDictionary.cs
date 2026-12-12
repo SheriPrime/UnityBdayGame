@@ -3,32 +3,18 @@ using UnityEngine;
 
 public class ItemDictionary : MonoBehaviour
 {
-    public List<Item> itemPrefabs;
-    private Dictionary<int, GameObject> itemDictionary;
-    void Awake()
+    public List<Item> itemPrefabs = new List<Item>();
+    private readonly Dictionary<int, Item> items = new Dictionary<int, Item>();
+    void Awake() => Rebuild();
+    public void Rebuild()
     {
-        itemDictionary = new Dictionary<int, GameObject>();
-        for(int i = 0; i < itemPrefabs.Count; i++)
+        items.Clear();
+        foreach (var item in itemPrefabs)
         {
-            if (itemPrefabs[i] != null)
-            {
-                itemPrefabs[i].itemID = i + 1;
-            }
-
-            foreach(Item item in itemPrefabs)
-            {
-                itemDictionary[item.itemID] = item.gameObject;
-            }
+            if (item == null || item.itemID <= 0) { Debug.LogError("Item catalog contains a missing item or invalid ID.", this); continue; }
+            if (!items.TryAdd(item.itemID, item)) Debug.LogError($"Duplicate item ID {item.itemID}.", this);
         }
     }
-
-    public GameObject GetItemPrefab(int itemID)
-    {
-        itemDictionary.TryGetValue(itemID, out GameObject prefab);
-        if(prefab == null)
-        {
-            Debug.LogWarning($"Item with ID {itemID} not found in dictionary!");
-        }
-        return prefab; 
-    }
+    public Item GetItem(int id) { items.TryGetValue(id, out var item); return item; }
+    public GameObject GetItemPrefab(int id) => GetItem(id)?.gameObject;
 }

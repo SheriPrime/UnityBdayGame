@@ -1,0 +1,518 @@
+{
+  "palette": {
+    "chocolate": "#4A2F27",
+    "butter": "#F2C14E",
+    "meadow": "#8DB580",
+    "strawberry": "#E56B7F",
+    "cream": "#FFF8EE",
+    "pale": "#F9E3B4",
+    "gold": "#C99A2E",
+    "brown": "#7A5A4E",
+    "outline": "#5C4E92",
+    "navy": "#0F1B3D",
+    "indigo": "#2A2F6B",
+    "violet": "#5A3E78",
+    "moon": "#FFF3C4",
+    "firefly": "#FFF3A0",
+    "night": "#2F6B5A",
+    "hill": "#24485A",
+    "grass": "#3E8A6B"
+  },
+  "assets": [
+    {
+      "name": "cow_sheet",
+      "size": [
+        512,
+        320
+      ],
+      "frame": [
+        128,
+        80
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "village_cow",
+      "size": [
+        64,
+        40
+      ],
+      "frame": [
+        64,
+        40
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "cow_portrait",
+      "size": [
+        32,
+        32
+      ],
+      "frame": [
+        32,
+        32
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "firefly",
+      "size": [
+        32,
+        8
+      ],
+      "frame": [
+        8,
+        8
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "firefly_big",
+      "size": [
+        48,
+        12
+      ],
+      "frame": [
+        12,
+        12
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "firefly_trail",
+      "size": [
+        4,
+        4
+      ],
+      "frame": [
+        4,
+        4
+      ],
+      "kind": "pixel",
+      "alpha": "stepped",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "hold_trail_tile",
+      "size": [
+        8,
+        16
+      ],
+      "frame": [
+        8,
+        16
+      ],
+      "kind": "pixel",
+      "alpha": "stepped",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "ring_idle",
+      "size": [
+        36,
+        36
+      ],
+      "frame": [
+        36,
+        36
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "ring_hit_sheet",
+      "size": [
+        144,
+        36
+      ],
+      "frame": [
+        36,
+        36
+      ],
+      "kind": "pixel",
+      "alpha": "stepped",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "ripple_ring",
+      "size": [
+        72,
+        72
+      ],
+      "frame": [
+        72,
+        72
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "ripple_frames",
+      "size": [
+        1800,
+        72
+      ],
+      "frame": [
+        72,
+        72
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "arrow_up",
+      "size": [
+        16,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "arrow_left",
+      "size": [
+        16,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "arrow_down",
+      "size": [
+        16,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "arrow_right",
+      "size": [
+        16,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "moon",
+      "size": [
+        48,
+        48
+      ],
+      "frame": [
+        48,
+        48
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "moon_glow",
+      "size": [
+        128,
+        128
+      ],
+      "frame": [
+        128,
+        128
+      ],
+      "kind": "glow",
+      "alpha": "smooth",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "bucket_glow",
+      "size": [
+        64,
+        64
+      ],
+      "frame": [
+        64,
+        64
+      ],
+      "kind": "glow",
+      "alpha": "smooth",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "sky_gradient",
+      "size": [
+        1,
+        270
+      ],
+      "frame": [
+        1,
+        270
+      ],
+      "kind": "sky",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "sky_gradient_calm",
+      "size": [
+        1,
+        270
+      ],
+      "frame": [
+        1,
+        270
+      ],
+      "kind": "sky",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "star_sheet",
+      "size": [
+        12,
+        4
+      ],
+      "frame": [
+        4,
+        4
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "hill_far",
+      "size": [
+        480,
+        120
+      ],
+      "frame": [
+        480,
+        120
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "hill_near",
+      "size": [
+        480,
+        100
+      ],
+      "frame": [
+        480,
+        100
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "grass_blades",
+      "size": [
+        48,
+        24
+      ],
+      "frame": [
+        8,
+        8
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "bucket_sheet",
+      "size": [
+        288,
+        48
+      ],
+      "frame": [
+        48,
+        48
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "milk_drop",
+      "size": [
+        4,
+        6
+      ],
+      "frame": [
+        4,
+        6
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "sparkle",
+      "size": [
+        5,
+        5
+      ],
+      "frame": [
+        5,
+        5
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "icon_milk",
+      "size": [
+        16,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "icon_moon_milk",
+      "size": [
+        16,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "ui_card_9slice",
+      "size": [
+        24,
+        24
+      ],
+      "frame": [
+        24,
+        24
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 4,
+      "ppu": 16
+    },
+    {
+      "name": "ui_button_9slice",
+      "size": [
+        24,
+        24
+      ],
+      "frame": [
+        24,
+        24
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 4,
+      "ppu": 16
+    },
+    {
+      "name": "ui_calm_bar_frame",
+      "size": [
+        100,
+        8
+      ],
+      "frame": [
+        100,
+        8
+      ],
+      "kind": "pixel",
+      "alpha": "stepped",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "ui_calm_bar_fill",
+      "size": [
+        100,
+        8
+      ],
+      "frame": [
+        100,
+        8
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    }
+  ]
+}

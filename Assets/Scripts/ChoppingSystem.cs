@@ -1,145 +1,88 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using System.Collections.Generic;
-using System.Collections;
 
 public class ChoppingSystem : MonoBehaviour
 {
-    private Animator animator;
-    private bool isChopping = false;
-
-    // Detection settings
+    [System.Serializable]
+    public class TreeGroup { public string id; public Vector3Int[] cells; }
     public float detectionRange = 1.5f;
     public LayerMask treeLayer;
-
-    [Header("CRITICAL SETTINGS")]
     public Tilemap treeTilemap;
     public GameObject plankPrefab;
-
-    void Start()
+    [Min(0.1f)] public float chopDuration = 1f;
+    public TreeGroup[] trees = new TreeGroup[0];
+    private readonly Dictionary<Vector3Int, TreeGroup> treeByCell = new Dictionary<Vector3Int, TreeGroup>();
+    private readonly Dictionary<Vector3Int, TileBase> originalTiles = new Dictionary<Vector3Int, TileBase>();
+    private readonly HashSet<string> removed = new HashSet<string>();
+    private Animator animator;
+    private Coroutine chopping;
+    public bool IsChopping { get; private set; }
+    void Awake() { animator = GetComponent<Animator>(); InitializeTrees(); }
+    void InitializeTrees()
     {
-        animator = GetComponent<Animator>();
-        
-        if (treeTilemap == null) Debug.LogError("ERROR: You forgot to assign the Tree Tilemap in the Inspector!");
+        if (treeTilemap == null || treeByCell.Count > 0) return;
+        foreach (var tree in trees)
+        {
+            if (tree == null || string.IsNullOrEmpty(tree.id) || tree.cells == null) continue;
+            foreach (var cell in tree.cells)
+            {
+                if (!treeByCell.TryAdd(cell, tree)) { Debug.LogError($"Tree groups overlap at {cell}.", this); continue; }
+                originalTiles[cell] = treeTilemap.GetTile(cell);
+            }
+        }
     }
-
-    public bool IsChopping => isChopping;
-
     public void TryChop()
     {
-        if (treeTilemap == null || isChopping) return;
-
-        Vector2[] directions = { Vector2.right, Vector2.left, Vector2.up, Vector2.down };
-        string[] dirNames = { "right", "left", "up", "down" };
-        
-        for (int i = 0; i < directions.Length; i++)
+        if (GameplayState.WorldInputBlocked || IsChopping || treeTilemap == null) return;
+        var movement = GetComponent<CatMovement>();
+        Vector2 direction = movement != null ? movement.Facing : Vector2.down;
+        var hit = Physics2D.Raycast(transform.position, direction, detectionRange, treeLayer);
+        if (hit.collider == null) return;
+        var cell = treeTilemap.WorldToCell(hit.point + direction * 0.05f);
+        InitializeTrees();
+        if (!treeByCell.TryGetValue(cell, out var tree) || removed.Contains(tree.id) || !treeTilemap.HasTile(cell)) return;
+        IsChopping = true;
+        if (animator != null)
         {
-            // Visualize the ray in the scene view
-            Debug.DrawRay(transform.position, directions[i] * detectionRange, Color.red, 1.0f);
-
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, directions[i], detectionRange, treeLayer);
-            
-            if (hit.collider != null)
+            animator.ResetTrigger("chopRight"); animator.ResetTrigger("chopLeft");
+            animator.ResetTrigger("chopUp"); animator.ResetTrigger("chopDown");
+            animator.SetTrigger(direction.x > 0 ? "chopRight" : direction.x < 0 ? "chopLeft" : direction.y > 0 ? "chopUp" : "chopDown");
+        }
+        chopping = StartCoroutine(CompleteChop(tree, hit.point));
+    }
+    IEnumerator CompleteChop(TreeGroup tree, Vector3 dropPosition)
+    {
+        yield return new WaitForSeconds(Mathf.Max(0.1f, chopDuration));
+        // One identity, one removal, one reward — regardless of repeated input.
+        if (removed.Add(tree.id))
+        {
+            foreach (var cell in tree.cells) treeTilemap.SetTile(cell, null);
+            if (plankPrefab != null)
             {
-                Debug.Log($"Raycast Hit: {hit.collider.name} at distance {hit.distance}");
-
-                // START CHOP ANIMATION
-                StartChop(dirNames[i]);
-
-                // CALCULATE TILE POSITION
-                // We push the hit point slightly deeper into the tree (0.2f) to ensure we get inside the tile cell
-                Vector3 hitPosition = hit.point + (directions[i] * 0.2f);
-                Vector3Int cellPosition = treeTilemap.WorldToCell(hitPosition);
-
-                TileBase tile = treeTilemap.GetTile(cellPosition);
-
-                if (tile != null)
-                {
-                    Debug.Log($"Tile found at {cellPosition}. Destroying tree...");
-                    StartCoroutine(WaitForAnimation(cellPosition, hit.point));
-                }
-                else
-                {
-                    Debug.LogWarning($"Hit collider, but found NO TILE at cell {cellPosition}. Try adjusting the '0.2f' nudge value.");
-                }
-                
-                return; // Stop after finding the first tree
+                var drop = Instantiate(plankPrefab, dropPosition, Quaternion.identity);
+                var bounce = drop.GetComponent<ItemDropBounce>();
+                if (bounce == null) bounce = drop.AddComponent<ItemDropBounce>();
+                bounce.Play();
             }
         }
-        Debug.Log("Swung axe, but didn't hit anything on the Tree Layer.");
+        IsChopping = false; chopping = null;
     }
-
-    private void DestroyTree(Vector3Int startPos, Vector3 spawnPos)
+    void OnDisable()
     {
-        // FLOOD FILL ALGORITHM
-        // This finds all connected tree tiles and deletes them
-        List<Vector3Int> tilesToDelete = new List<Vector3Int>();
-        Queue<Vector3Int> queue = new Queue<Vector3Int>();
-
-        queue.Enqueue(startPos);
-        tilesToDelete.Add(startPos);
-
-        int safetyLoop = 0;
-
-        while (queue.Count > 0 && safetyLoop < 50)
-        {
-            Vector3Int current = queue.Dequeue();
-            safetyLoop++;
-
-            Vector3Int[] neighbors = {
-                current + Vector3Int.up, current + Vector3Int.down,
-                current + Vector3Int.left, current + Vector3Int.right
-            };
-
-            foreach (Vector3Int p in neighbors)
-            {
-                if (treeTilemap.HasTile(p) && !tilesToDelete.Contains(p))
-                {
-                    tilesToDelete.Add(p);
-                    queue.Enqueue(p);
-                }
-            }
-        }
-
-        // Delete the tiles
-        foreach (Vector3Int p in tilesToDelete)
-        {
-            treeTilemap.SetTile(p, null);
-        }
-
-        // Drop Plank
-        if (plankPrefab != null)
-        {
-            Instantiate(plankPrefab, spawnPos, Quaternion.identity);
-        }
+        if (chopping != null) StopCoroutine(chopping);
+        chopping = null; IsChopping = false;
     }
-
-    private IEnumerator WaitForAnimation(Vector3Int startPos, Vector3 spawnPos)
+    public List<string> Capture() => new List<string>(removed);
+    public void Restore(List<string> saved)
     {
-        Debug.Log("Waiting for chop animation to finish...");
-        yield return new WaitForSeconds(1f);
-        DestroyTree(startPos, spawnPos);
-    }
-
-    private void StartChop(string direction)
-    {
-        isChopping = true;
-        // Reset triggers to prevent stuck animations
-        animator.ResetTrigger("chopRight");
-        animator.ResetTrigger("chopLeft");
-        animator.ResetTrigger("chopUp");
-        animator.ResetTrigger("chopDown");
-
-        if (direction == "right") animator.SetTrigger("chopRight");
-        else if (direction == "left") animator.SetTrigger("chopLeft");
-        else if (direction == "up") animator.SetTrigger("chopUp");
-        else if (direction == "down") animator.SetTrigger("chopDown");
-        
-        Invoke("EndChop", 0.5f);
-    }
-    
-    private void EndChop()
-    {
-        isChopping = false;
+        OnDisable(); InitializeTrees(); removed.Clear();
+        if (treeTilemap == null) return;
+        foreach (var entry in originalTiles) treeTilemap.SetTile(entry.Key, entry.Value);
+        if (saved == null) return;
+        foreach (var id in saved) removed.Add(id);
+        foreach (var tree in trees)
+            if (tree != null && removed.Contains(tree.id)) foreach (var cell in tree.cells) treeTilemap.SetTile(cell, null);
     }
 }

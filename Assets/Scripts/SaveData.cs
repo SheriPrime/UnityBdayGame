@@ -4,7 +4,41 @@ using UnityEngine;
 [System.Serializable]
 public class SaveData
 {
+    public int version = 3;
+    public MilkMoon.MoonSaveData milkMoon = new MilkMoon.MoonSaveData();
+    public int coins;
+    public List<InventorySaveData> inventoryItems = new List<InventorySaveData>();
+    public List<SceneSaveData> scenes = new List<SceneSaveData>();
+    // Retained so existing versionless saves can be migrated.
     public Vector3 playerPosition;
     public string mapBoundary;
-    public List<InventorySaveData> inventoryItems;
+}
+
+[System.Serializable]
+public class SceneSaveData
+{
+    public string scene;
+    public Vector3 playerPosition;
+    public string boundaryId;
+    public List<CropSaveData> crops = new List<CropSaveData>();
+    public List<string> removedTrees = new List<string>();
+    public List<WorldPickupData> pickups = new List<WorldPickupData>();
+    public bool hasWorldSnapshot;
+}
+
+[System.Serializable]
+public class CropSaveData
+{
+    public Vector3Int cell;
+    public string cropId;
+    public int stage;
+    public float secondsRemaining;
+}
+
+[System.Serializable]
+public class WorldPickupData
+{
+    public int itemID;
+    public int quantity;
+    public Vector3 position;
 }

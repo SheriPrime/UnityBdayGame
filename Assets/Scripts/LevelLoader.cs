@@ -1,25 +1,33 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class LevelLoader : MonoBehaviour
 {
-    public Animator transition;          // Reference to the Animator (Crossfade or other)
-    public float transitionTime = 1f;    // Seconds the fade animation lasts
+    public Animator transition;
+    public float transitionTime = 1f;
     public void LoadNextLevel()
     {
-        int nextScene = SceneManager.GetActiveScene().buildIndex + 1;
-        StartCoroutine(LoadLevel(nextScene));
+        int next = SceneManager.GetActiveScene().buildIndex + 1;
+        if (next < SceneManager.sceneCountInBuildSettings) LoadScene(SceneUtility.GetScenePathByBuildIndex(next));
     }
-
-    private System.Collections.IEnumerator LoadLevel(int levelIndex)
+    public void LoadScene(string scene)
     {
-        // Play the start‑fade animation
-        transition.SetTrigger("Start");
-
-        // Wait for the animation to finish
-        yield return new WaitForSeconds(transitionTime);
-
-        // Load the target scene
-        SceneManager.LoadScene(levelIndex);
+        if (GameplayState.Transitioning || string.IsNullOrEmpty(scene)) return;
+        if (!Application.CanStreamedLevelBeLoaded(scene)) { Debug.LogError($"Scene is not included in the build: {scene}", this); return; }
+        GameplayState.Transitioning = true;
+        StartCoroutine(Load(scene));
     }
+    IEnumerator Load(string scene)
+    {
+        SaveController.SaveBeforeTravel();
+        if (NPC.Active != null) NPC.Active.closeButton();
+        if (transition != null) { transition.SetTrigger("Start"); yield return new WaitForSecondsRealtime(Mathf.Max(0, transitionTime)); }
+        Time.timeScale = 1;
+        GameplayState.MenuOpen = false;
+        var operation = SceneManager.LoadSceneAsync(scene);
+        if (operation != null) yield return operation;
+        GameplayState.Transitioning = false;
+    }
+    void OnDestroy() { GameplayState.Transitioning = false; GameplayState.MenuOpen = false; }
 }

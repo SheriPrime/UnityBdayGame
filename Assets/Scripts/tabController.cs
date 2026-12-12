@@ -1,24 +1,14 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class tabController : MonoBehaviour
 {
-    public Image[] tabImages;
+    public UnityEngine.UI.Image[] tabImages;
     public GameObject[] pages;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        ActivateTab(0);
-    }
-
+    void Start() => ActivateTab(0);
     public void ActivateTab(int index)
     {
-        for (int i = 0; i < tabImages.Length; i++)
-        {
-            pages[i].SetActive(false);
-            tabImages[i].color = Color.gray;
-        }
-        pages[index].SetActive(true);
-        tabImages[index].color = Color.white;
+        if (pages == null || tabImages == null || index < 0 || index >= pages.Length || index >= tabImages.Length) return;
+        for (int i = 0; i < pages.Length; i++) if (pages[i] != null) pages[i].SetActive(i == index);
+        for (int i = 0; i < tabImages.Length; i++) if (tabImages[i] != null) tabImages[i].color = i == index ? Color.white : Color.gray;
     }
 }

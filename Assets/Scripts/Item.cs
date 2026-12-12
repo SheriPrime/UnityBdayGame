@@ -1,17 +1,22 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Item : MonoBehaviour
 {
-    public int itemID;
+    [Min(1)] public int itemID;
     public string itemName;
-    
+    [Min(1)] public int maxStack = 99;
+    [Min(1)] public int quantity = 1;
+    public Sprite Icon
+    {
+        get
+        {
+            var image = GetComponent<UnityEngine.UI.Image>();
+            return image != null && image.sprite != null ? image.sprite : GetComponent<SpriteRenderer>()?.sprite;
+        }
+    }
     public virtual void pickup()
     {
-        Sprite itemIcon = GetComponent<Image>().sprite;
-        if(itemPickupUiController.instance != null)
-        {
-            itemPickupUiController.instance.ShowPopup(itemName, itemIcon);
-        }
+        if (itemPickupUiController.instance != null)
+            itemPickupUiController.instance.ShowPopup(quantity > 1 ? $"{itemName} x{quantity}" : itemName, Icon);
     }
 }

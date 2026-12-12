@@ -22,3 +22,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b5b88e165df74ab9fb3e957ecd2113b7, type: 2}
   secondsPerStage: 20
   harvestYield: 1
+  harvestItemId: 4

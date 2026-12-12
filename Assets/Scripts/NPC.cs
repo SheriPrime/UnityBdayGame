@@ -1,141 +1,90 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class NPC : MonoBehaviour, IInteractable
 {
     public npcDialogue dialogue;
     public GameObject dialogueUI;
     public TMP_Text dialogueText, nameText;
-    public Image npcPortrait;
-    public Sprite playerPortrait; // Add your player sprite here
+    public UnityEngine.UI.Image npcPortrait;
+    public Sprite playerPortrait;
     public string sceneToLoad;
     public LevelLoader levelLoader;
-    private bool isLoading = false;
-    private int currentLineIndex = 0;
-    private bool isDialogueActive, isTyping;
-
     public AudioSource audioSource;
-
-    public string GetInteractPrompt()
-    {
-        return "Press E to talk";
-    }
-
+    public static NPC Active { get; private set; }
+    private int currentLineIndex;
+    private bool isTyping;
+    private Coroutine lineRoutine;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetActive() => Active = null;
+    public string GetInteractPrompt() => "Press E to talk";
     public void Interact()
     {
-        if (dialogue == null && !isLoading)
-        {
-            isLoading = true;
-            StartCoroutine(LoadWithTransition());
-            return;
-        }
-
-        if (isDialogueActive)
-        {
-            ContinueDialogue();
-        }
-        else
-        {
-            StartDialogue();
-        }
-    }
-
-    void StartDialogue()
-    {
-        isDialogueActive = true;
-        currentLineIndex = 0;
+        if (GameplayState.MenuOpen || GameplayState.Transitioning || Active != null && Active != this) return;
+        if (dialogue == null || dialogue.LineCount == 0) { Travel(); return; }
+        if (Active == this) { ContinueDialogue(); return; }
+        if (dialogueUI == null || dialogueText == null) { Debug.LogError("Dialogue UI is not assigned.", this); return; }
+        Active = this; currentLineIndex = 0;
         dialogueUI.SetActive(true);
-        StartCoroutine(ShowCurrentDialogueLine());
+        ShowLine();
     }
-
-    void ContinueDialogue()
+    void ShowLine()
     {
-        if (isTyping)
-        {
-            StopAllCoroutines();
-            dialogueText.SetText(dialogue.dialogueLines[currentLineIndex]);
-            isTyping = false;
-        }
-        else
-        {
-            if (++currentLineIndex < dialogue.dialogueLines.Length)
-            {
-                StartCoroutine(ShowCurrentDialogueLine());
-            }
-            else
-            {
-                EndDialogue();
-            }
-        }
+        CancelLine();
+        var line = dialogue.GetLine(currentLineIndex);
+        if (line == null) { EndDialogue(); return; }
+        if (nameText != null) nameText.text = line.speaker == npcDialogue.Speaker.NPC ? dialogue.npcName : "You";
+        if (npcPortrait != null) npcPortrait.sprite = line.speaker == npcDialogue.Speaker.NPC ? dialogue.npcPortrait : playerPortrait;
+        dialogueText.text = line.text ?? "";
+        dialogueText.maxVisibleCharacters = 0;
+        dialogueText.ForceMeshUpdate();
+        lineRoutine = StartCoroutine(TypeLine(line));
     }
-
-    IEnumerator ShowCurrentDialogueLine()
+    IEnumerator TypeLine(npcDialogue.Line line)
     {
         isTyping = true;
-        dialogueText.SetText("");
-        
-        // Set speaker name and portrait
-        npcDialogue.Speaker currentSpeaker = dialogue.speakers[currentLineIndex];
-        if (currentSpeaker == npcDialogue.Speaker.NPC)
+        int count = dialogueText.textInfo.characterCount;
+        for (int i = 1; i <= count; i++)
         {
-            nameText.text = dialogue.npcName;
-            npcPortrait.sprite = dialogue.npcPortrait;
-        }
-        else
-        {
-            nameText.text = "You";
-            npcPortrait.sprite = playerPortrait;
-        }
-
-        foreach (char letter in dialogue.dialogueLines[currentLineIndex])
-        {
-            dialogueText.text += letter;
-            if (dialogue.typingSound != null)
-            {
-                audioSource.pitch = dialogue.voicePitch;
-                audioSource.PlayOneShot(dialogue.typingSound);
-            }
-            yield return new WaitForSeconds(dialogue.typingSpeed);
+            dialogueText.maxVisibleCharacters = i;
+            if (audioSource != null && dialogue.typingSound != null) { audioSource.pitch = dialogue.voicePitch; audioSource.PlayOneShot(dialogue.typingSound); }
+            if (dialogue.typingSpeed > 0) yield return new WaitForSecondsRealtime(dialogue.typingSpeed);
         }
         isTyping = false;
-
-        if (dialogue.autoAdvance.Length > currentLineIndex && dialogue.autoAdvance[currentLineIndex])
+        if (line.autoAdvance)
         {
-            yield return new WaitForSeconds(dialogue.autoAdvanceDelay);
-            ContinueDialogue();
+            yield return new WaitForSecondsRealtime(Mathf.Max(0, dialogue.autoAdvanceDelay));
+            while (GameplayState.MenuOpen) yield return null;
+            if (Active == this) { lineRoutine = null; ContinueDialogue(); }
         }
     }
-
-    public void EndDialogue()
+    void ContinueDialogue()
     {
-        isDialogueActive = false;
-        dialogueText.SetText("");
-        dialogueUI.SetActive(false);
-
-        StartCoroutine(LoadWithTransition());
+        bool wasTyping = isTyping;
+        CancelLine();
+        if (wasTyping) { dialogueText.maxVisibleCharacters = int.MaxValue; return; }
+        if (++currentLineIndex < dialogue.LineCount) ShowLine(); else EndDialogue();
     }
-
+    void CancelLine()
+    {
+        if (lineRoutine != null) StopCoroutine(lineRoutine);
+        lineRoutine = null; isTyping = false;
+    }
+    public void EndDialogue() { closeButton(); Travel(); }
     public void closeButton()
     {
-        isDialogueActive = false;
-        dialogueText.SetText("");
-        dialogueUI.SetActive(false);
-
-        currentLineIndex = 0;
-
-        if (!string.IsNullOrEmpty(sceneToLoad) && levelLoader != null && currentLineIndex == dialogue.dialogueLines.Length - 1)
-        {
-            StartCoroutine(LoadWithTransition());
-        }
+        // The shared panel's serialized button may point at a different NPC.
+        if (Active != null) Active.CloseOwnedDialogue();
     }
-
-    private IEnumerator LoadWithTransition()
+    void CloseOwnedDialogue()
     {
-        levelLoader.transition.SetTrigger("Start");
-        yield return new WaitForSeconds(levelLoader.transitionTime);
-        SceneManager.LoadScene(sceneToLoad);
+        CancelLine();
+        if (Active != this) return;
+        Active = null; currentLineIndex = 0;
+        if (dialogueText != null) { dialogueText.text = ""; dialogueText.maxVisibleCharacters = int.MaxValue; }
+        if (dialogueUI != null) dialogueUI.SetActive(false);
     }
+    void OnDisable() { if (Active == this) CloseOwnedDialogue(); else CancelLine(); }
+    void Travel() { if (levelLoader != null && !string.IsNullOrEmpty(sceneToLoad)) levelLoader.LoadScene(sceneToLoad); }
 }
