@@ -1,6 +1,6 @@
 # Glowing Cave of Cocoa
 
-Start in EnterLobby. Talk to the forager beside the house with E, accept with Enter, then approach the dropped lantern north of him. Use E at the lantern and at the cave exit. Walk over lit pods and sleeping fireflies. The forager offers Warmer hints and an optional extra glint after 45 seconds in Cave settings.
+Start in EnterLobby. Cross the bridge west of the house. The west fork leads to the cow. Follow the north fork to the forager, talk with E, accept with Enter, then approach the lantern at the cave mouth. Use E at the lantern and at the cave exit. Walk over lit pods and sleeping fireflies. The forager offers Warmer hints and an optional extra glint after 45 seconds in Cave settings.
 
 ## Scene and save data
 

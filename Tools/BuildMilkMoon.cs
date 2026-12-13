@@ -244,7 +244,6 @@ public static class BuildMilkMoon
         if(Find<CowInteractable>(scene)!=null)
         {
             var existing=Find<CowInteractable>(scene);
-            existing.transform.position=new Vector3(5,-1,0);
             existing.GetComponentInChildren<SpriteRenderer>().sortingLayerName="player";
             var oldCanvas=existing.panel.GetComponentInParent<Canvas>();
             if(oldCanvas==null||oldCanvas.name!="MilkMoonCanvas")throw new Exception("Unexpected village menu owner; refusing to replace it.");
@@ -257,10 +256,13 @@ public static class BuildMilkMoon
             PrefabUtility.SaveAsPrefabAsset(refreshed.gameObject,Root+"Prefabs/MilkMoonMenus.prefab");
             return;
         }
-        var g=G("Milk Moon Cow");g.transform.position=new Vector3(5,-1,0);var cow=g.AddComponent<CowInteractable>();cow.assets=a;cow.loader=loader;
-        Sprite("Friendly cow",S("village_cow"),Vector3.zero,6,g.transform).sortingLayerName="player";
-        var collider=g.AddComponent<BoxCollider2D>();collider.isTrigger=true;collider.size=new Vector2(5,3.5f);
-        var anchor=G("Return beside cow",g.transform);anchor.transform.localPosition=new Vector3(-2,-1,0);cow.returnAnchor=anchor.transform;
+        var g=G("Milk Moon Cow");g.transform.position=new Vector3(-26.5f,.25f,0);var cow=g.AddComponent<CowInteractable>();cow.assets=a;cow.loader=loader;
+        var sprite=Sprite("Friendly cow",S("village_cow"),Vector3.zero,-2,g.transform);
+        sprite.sortingLayerName="player";sprite.transform.localScale=Vector3.one*.5f;
+        var collider=g.AddComponent<BoxCollider2D>();collider.isTrigger=true;collider.size=new Vector2(2.75f,2.1f);
+        var body=g.AddComponent<CapsuleCollider2D>();
+        body.direction=CapsuleDirection2D.Horizontal;body.size=new Vector2(1.8f,.94f);
+        var anchor=G("Return beside cow",g.transform);anchor.transform.localPosition=new Vector3(0,-1.25f,0);cow.returnAnchor=anchor.transform;
         var rootUI=CanvasRoot();cow.panel=BuildPanel(rootUI);
         var bridge=g.AddComponent<VillageMoonBridge>();bridge.assets=a;bridge.cow=cow;
         PrefabUtility.SaveAsPrefabAsset(cow.panel.overlay.transform.parent.gameObject,Root+"Prefabs/MilkMoonMenus.prefab");

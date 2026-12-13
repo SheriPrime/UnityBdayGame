@@ -17,6 +17,18 @@ namespace CocoaCave
             double deadline=Time.realtimeSinceStartupAsDouble+10;
             while(!check()) { Check(Time.realtimeSinceStartupAsDouble<deadline,"Scene transition timed out");await Task.Delay(40); }
         }
+        static Vector2 Approach(Component door)
+        {
+            var boxes=door.GetComponentsInChildren<BoxCollider2D>();
+            var trigger=boxes.Single(c=>c.isTrigger);
+            var rock=boxes.Single(c=>!c.isTrigger);
+            Vector2 direction=door is Door ? Vector2.down : Vector2.up;
+            Vector2 point=(Vector2)trigger.bounds.center-direction*.5f;
+            Check(trigger.OverlapPoint(point) && !rock.OverlapPoint(point),"Clear approach to "+door.name);
+            Check(Physics2D.CapsuleCastAll(point,new Vector2(.8f,1.06f),CapsuleDirection2D.Vertical,0,direction,1f)
+                .Any(hit=>hit.collider==rock && hit.distance>0),"Solid cave wall at "+door.name);
+            return point;
+        }
         static int Reachable(CaveGameManager g)
         {
             var collider=Find<TilemapCollider2D>();
@@ -29,13 +41,16 @@ namespace CocoaCave
             {
                 var p=queue.Dequeue();
                 if(visited.Contains(p)||Math.Abs(p.x)>64||Math.Abs(p.y)>36)continue;
-                if(Physics2D.OverlapBoxAll((Vector2)p*.5f,new Vector2(.82f,1.14f),0).Contains(collider))continue;
+                if(Physics2D.OverlapBoxAll((Vector2)p*.5f,new Vector2(.82f,1.14f),0)
+                    .Any(c=>!c.isTrigger && c.attachedRigidbody==null || c==collider))continue;
                 visited.Add(p);
                 queue.Enqueue(p+Vector2Int.up);queue.Enqueue(p+Vector2Int.down);
                 queue.Enqueue(p+Vector2Int.left);queue.Enqueue(p+Vector2Int.right);
             }
-            foreach(var t in g.pods.Select(p=>p.shell.transform).Concat(g.motes.Select(m=>m.mote.transform)).Append(g.exit.transform))
+            foreach(var t in g.pods.Select(p=>p.shell.transform).Concat(g.motes.Select(m=>m.mote.transform)))
                 Check(visited.Any(v=>Vector2.Distance((Vector2)v*.5f,t.position)<.65f),"Unreachable "+t.name+" "+t.position);
+            var exit=Approach(g.exit);
+            Check(visited.Any(v=>Vector2.Distance((Vector2)v*.5f,exit)<.5f),"Unreachable cave exit");
             return visited.Count;
         }
         public static async Task<string> Loop()
@@ -60,7 +75,7 @@ namespace CocoaCave
                 panel.Close();
                 Check(Data.quest==ForagerCocoaQuest.Active,"Accept");
                 var player=GameObject.FindWithTag("Player");
-                player.GetComponent<Rigidbody2D>().position=new Vector2(-1.5f,0);
+                player.GetComponent<Rigidbody2D>().position=Approach(gate);
                 await Task.Delay(200);
                 Check(player.GetComponent<PlayerInteraction>().eKeyPrompt.activeSelf,"Entrance trigger");
                 gate.Interact();
@@ -96,7 +111,7 @@ namespace CocoaCave
                 await Task.Delay(160);
                 Check(Data.Count==i+1 && g.pods[i].Taken,"Missing pod "+i);
                 if(i!=2)continue;
-                Move(g.exit.transform);
+                g.cat.GetComponent<Rigidbody2D>().position=Approach(g.exit);
                 await Task.Delay(120);
                 Check(g.cat.GetComponent<PlayerInteraction>().eKeyPrompt.activeSelf,"Door prompt");
                 g.exit.Interact();

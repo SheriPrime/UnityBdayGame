@@ -108,11 +108,13 @@ namespace CocoaCave
                 return;
             }
             var cow=UnityEngine.Object.FindAnyObjectByType<MilkMoon.CowInteractable>();
-            var f=G("Cocoa forager",null,-2.55f,-2.65f).AddComponent<ForagerInteractable>();
-            f.face=Draw("Forager",S("forager"),f.transform,0,.48f,-2);
+            var f=G("Cocoa forager",null,-25.5f,15.25f).AddComponent<ForagerInteractable>();
+            f.face=Draw("Forager",S("forager"),f.transform,0,.125f,-2);
             f.face.sortingLayerName="player";
-            f.face.transform.localScale=Vector3.one*.8f;
-            Trigger(f.gameObject,2.7f,2.3f);
+            f.face.transform.localScale=Vector3.one*.5f;
+            Trigger(f.gameObject,2,2);
+            var body=f.gameObject.AddComponent<CapsuleCollider2D>();
+            body.size=new Vector2(.78f,1.04f);body.offset=Vector2.up*.125f;
             var menus=Prefab("Assets/MilkMoon/Prefabs/MilkMoonMenus.prefab");
             menus.transform.SetParent(cow.panel.transform.parent.parent,false);
             f.panel=menus.GetComponentInChildren<MilkMoon.ModalPanel>(true);
@@ -120,10 +122,13 @@ namespace CocoaCave
             f.panel.message.fontSize=7;
             PrefabUtility.RecordPrefabInstancePropertyModifications(f.panel.portrait);
             PrefabUtility.RecordPrefabInstancePropertyModifications(f.panel.message);
-            var door=G("Old cave",null,-1.2f,.45f).AddComponent<CaveEntrance>();
+            var door=G("Old cave",null,-22.5f,17.5f).AddComponent<CaveEntrance>();
             door.forager=f;door.loader=cow.loader;
-            Trigger(door.gameObject,2.2f,2);
-            Draw("Cave mouth",S("cave_mouth"),door.transform,0,.89f,-1).sortingLayerName="player";
+            Trigger(door.gameObject,1.9f,1.5f);
+            door.GetComponent<BoxCollider2D>().offset=Vector2.down*.9f;
+            var mouth=Draw("Cave mouth",S("cave_mouth"),door.transform,0,.89f,-1);
+            mouth.sortingLayerName="player";
+            mouth.gameObject.AddComponent<BoxCollider2D>().size=new Vector2(2.875f,2.375f);
             Draw("Dropped lantern",S("lantern"),door.transform,.95f,-.32f,-1).sortingLayerName="player";
         }
         static void Player()
@@ -151,7 +156,9 @@ namespace CocoaCave
             var loader=Prefab("Assets/MilkMoon/Prefabs/MilkMoonFade.prefab").GetComponent<LevelLoader>();
             var door=Draw("Return to daylight",S("cave_mouth"),null,0,-16.4f,4);
             game.exit=door.gameObject.AddComponent<Door>();
-            game.exit.levelLoader=loader;game.exit.sceneToLoad="EnterLobby";Trigger(door.gameObject,3,2.5f);
+            game.exit.levelLoader=loader;game.exit.sceneToLoad="EnterLobby";Trigger(door.gameObject,2.4f,1.2f);
+            door.GetComponent<BoxCollider2D>().offset=Vector2.up*1.35f;
+            door.gameObject.AddComponent<BoxCollider2D>().size=new Vector2(2.875f,2.375f);
             Draw("Left lantern",S("lantern"),door.transform,-1,0,5);
             Draw("Right lantern",S("lantern"),door.transform,1,0,5);
             var daylight=Draw("Daylight",S("cat_light_mask"),door.transform,0,0,6);
