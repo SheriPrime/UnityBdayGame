@@ -5,6 +5,7 @@ using UnityEngine;
 public class SaveData
 {
     public int version = 3;
+    public CocoaCave.CocoaSaveData cocoaCave = new CocoaCave.CocoaSaveData();
     public MilkMoon.MoonSaveData milkMoon = new MilkMoon.MoonSaveData();
     public int coins;
     public List<InventorySaveData> inventoryItems = new List<InventorySaveData>();

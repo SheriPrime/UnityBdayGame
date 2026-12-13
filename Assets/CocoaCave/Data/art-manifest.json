@@ -1,0 +1,297 @@
+{
+  "palette": {
+    "chocolate": "#4A2F27",
+    "butter": "#F2C14E",
+    "meadow": "#8DB580",
+    "strawberry": "#E56B7F",
+    "cream": "#FFF8EE",
+    "pale": "#F9E3B4",
+    "gold": "#C99A2E",
+    "brown": "#7A5A4E",
+    "violet": "#140B14",
+    "shadow": "#0B0712",
+    "wall": "#1E1328",
+    "wallLight": "#241530",
+    "mist": "#2A1B3A",
+    "glow": "#FFF3A0",
+    "firefly": "#FFF3C4",
+    "moss": "#5FD0BC",
+    "mossLight": "#8DEADA",
+    "lilac": "#B07BDB",
+    "lilacLight": "#CFC2E8",
+    "shell": "#8A4A2E",
+    "shellLight": "#9A5A36"
+  },
+  "assets": [
+    {
+      "name": "cave_wall_tiles",
+      "size": [
+        384,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "glow_mushroom_teal",
+      "size": [
+        48,
+        48
+      ],
+      "frame": [
+        16,
+        24
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "glow_mushroom_lilac",
+      "size": [
+        48,
+        48
+      ],
+      "frame": [
+        16,
+        24
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "spore_particle",
+      "size": [
+        4,
+        4
+      ],
+      "frame": [
+        4,
+        4
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "firefly_mote_dormant",
+      "size": [
+        16,
+        8
+      ],
+      "frame": [
+        8,
+        8
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "glint_pixel",
+      "size": [
+        2,
+        2
+      ],
+      "frame": [
+        2,
+        2
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "cocoa_pod_cave",
+      "size": [
+        16,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "ui_pod_counter_icon",
+      "size": [
+        16,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "chocolate",
+      "size": [
+        16,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "ui_light_bar_frame",
+      "size": [
+        16,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 5,
+      "ppu": 16
+    },
+    {
+      "name": "ui_light_bar_fill",
+      "size": [
+        8,
+        4
+      ],
+      "frame": [
+        8,
+        4
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "forager",
+      "size": [
+        32,
+        36
+      ],
+      "frame": [
+        32,
+        36
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "forager_portrait",
+      "size": [
+        32,
+        32
+      ],
+      "frame": [
+        32,
+        32
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "cave_mouth",
+      "size": [
+        48,
+        40
+      ],
+      "frame": [
+        48,
+        40
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "lantern",
+      "size": [
+        16,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "alpha": "binary",
+      "kind": "pixel",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "cat_light_mask",
+      "size": [
+        128,
+        128
+      ],
+      "frame": [
+        128,
+        128
+      ],
+      "alpha": "gradient",
+      "kind": "glow",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "dark_patch",
+      "size": [
+        128,
+        128
+      ],
+      "frame": [
+        128,
+        128
+      ],
+      "alpha": "gradient",
+      "kind": "glow",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "vignette",
+      "size": [
+        128,
+        128
+      ],
+      "frame": [
+        128,
+        128
+      ],
+      "alpha": "gradient",
+      "kind": "glow",
+      "border": 0,
+      "ppu": 16
+    }
+  ]
+}

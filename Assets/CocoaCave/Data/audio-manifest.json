@@ -1,0 +1,22 @@
+[
+  {
+    "name": "cave_ambience_loop",
+    "samples": 768000
+  },
+  {
+    "name": "pod_hint_chime_loop",
+    "samples": 240000
+  },
+  {
+    "name": "pod_collect_chime",
+    "samples": 48000
+  },
+  {
+    "name": "mushroom_recharge_hum",
+    "samples": 288000
+  },
+  {
+    "name": "low_light_cue",
+    "samples": 96000
+  }
+]

@@ -99,7 +99,10 @@ public static class BuildMilkMoon
             if(instance.TryGetComponent<SpriteRenderer>(out var sr))sr.sprite=a.moonMilk;if(instance.TryGetComponent<UnityEngine.UI.Image>(out var ui))ui.sprite=a.moonMilk;
             moon=PrefabUtility.SaveAsPrefabAsset(instance,Root+"Prefabs/MoonMilk.prefab");UnityEngine.Object.DestroyImmediate(instance);
         }
-        items.Add(moon.GetComponent<Item>());a.catalog=items.ToArray();a.moonMilkId=moon.GetComponent<Item>().itemID;
+        items.Add(moon.GetComponent<Item>());
+        // Non-village scenes restore the entire bag through this catalog.
+        items.AddRange(a.catalog?.Where(i=>i!=null && !items.Any(existing=>existing.itemID==i.itemID)).ToArray() ?? Array.Empty<Item>());
+        a.catalog=items.ToArray();a.moonMilkId=moon.GetComponent<Item>().itemID;
     }
     static GameObject G(string name,Transform parent=null){var g=new GameObject(name);if(parent!=null)g.transform.SetParent(parent,false);return g;}
     static SpriteRenderer Sprite(string name,Sprite sprite,Vector3 pos,int order,Transform parent=null)
@@ -245,8 +248,12 @@ public static class BuildMilkMoon
             existing.GetComponentInChildren<SpriteRenderer>().sortingLayerName="player";
             var oldCanvas=existing.panel.GetComponentInParent<Canvas>();
             if(oldCanvas==null||oldCanvas.name!="MilkMoonCanvas")throw new Exception("Unexpected village menu owner; refusing to replace it.");
+            var refreshed=CanvasRoot();
+            var forager=Find<CocoaCave.ForagerInteractable>(scene);
+            if(forager!=null && forager.panel!=null && forager.panel.transform.IsChildOf(oldCanvas.transform))
+                forager.panel.transform.parent.SetParent(refreshed.parent,false);
             UnityEngine.Object.DestroyImmediate(oldCanvas.gameObject);
-            var refreshed=CanvasRoot();existing.panel=BuildPanel(refreshed);
+            existing.panel=BuildPanel(refreshed);
             PrefabUtility.SaveAsPrefabAsset(refreshed.gameObject,Root+"Prefabs/MilkMoonMenus.prefab");
             return;
         }

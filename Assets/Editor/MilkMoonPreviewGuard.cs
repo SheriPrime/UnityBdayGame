@@ -13,7 +13,7 @@ public static class MilkMoonPreviewGuard
     static MilkMoonPreviewGuard(){EditorApplication.playModeStateChanged+=Changed;}
     static void Changed(PlayModeStateChange state)
     {
-        if(state==PlayModeStateChange.ExitingEditMode&&SceneManager.GetActiveScene().name=="MilkMoon"&&string.IsNullOrEmpty(SessionState.GetString(SaveKey,"")))
+        if(state==PlayModeStateChange.ExitingEditMode&&(SceneManager.GetActiveScene().name=="MilkMoon"||SceneManager.GetActiveScene().name=="CocoaCave")&&string.IsNullOrEmpty(SessionState.GetString(SaveKey,"")))
         {
             string path=Path.Combine(Application.temporaryCachePath,"milkmoon-preview-"+Guid.NewGuid().ToString("N")+".json");
             SessionState.SetString(SaveKey,path);SessionState.SetString(OwnedKey,path);
