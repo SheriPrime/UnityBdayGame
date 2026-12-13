@@ -3,6 +3,7 @@
 /[Aa]ssets/_Recovery/
 
 .utmp/
+/ignored
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
