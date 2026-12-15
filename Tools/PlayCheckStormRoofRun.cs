@@ -67,7 +67,12 @@ namespace StormRoofRun
             var advance=d.GetType().GetMethod("AdvanceFilm",flags);
             bool Hold(float dt,bool down)=>(bool)advance.Invoke(d,new object[]{dt,down});
             Check(!Hold(.6f,true)&&!Hold(.01f,false)&&!Hold(.7f,true)&&Hold(.31f,true),"Continuous one-second skip");
-            Set(d,"film",7f);
+            Set(d,"held",0f);
+            Set(d,"film",5.4f);
+            await Until(()=>Get<float>(d,"film")>=6.35f);
+            Check(!GameplayState.Transitioning&&Find<StormCanvas>().canvasRenderer.GetMesh().vertexCount>300,"Cat leap before fade");
+            await Until(()=>Get<float>(d,"film")>=7.3f);
+            Check(!GameplayState.Transitioning,"Show landing before travel");
             await Until(()=>Find<RoofRunGameManager>()&&!GameplayState.Transitioning);
             var g=Find<RoofRunGameManager>();
             var seed=g.Seed;
