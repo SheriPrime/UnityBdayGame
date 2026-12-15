@@ -37,6 +37,8 @@ public static class SaveFileStore
             candidate.milkMoon ??= new MilkMoon.MoonSaveData();
             candidate.milkMoon.results ??= new System.Collections.Generic.List<MilkMoon.RunRecord>();
             candidate.milkMoon.pending ??= new System.Collections.Generic.List<MilkMoon.PendingItem>();
+            candidate.storm ??= new StormRoofRun.StormSave();
+            candidate.storm.completed ??= new System.Collections.Generic.List<string>();
             candidate.version = 3;
             data = candidate;
             return true;

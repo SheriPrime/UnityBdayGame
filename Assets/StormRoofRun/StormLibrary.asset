@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8911c89ad1f32b580b0ca9c74cc4d09f, type: 3}
+  m_Name: StormLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::StormRoofRun.StormLibrary
+  atlas: {fileID: 2800000, guid: 6989b6d594e301852929b9f7c8d0db40, type: 3}
+  map: {fileID: 4900000, guid: 1d9038881abd3ab129b9073a06dc63dc, type: 3}
+  clips:
+  - {fileID: 8300000, guid: f550d4d2f55339585bf9cb031e9a84d2, type: 3}
+  - {fileID: 8300000, guid: ae63a68657fcf447eb5b8d0a56707b8c, type: 3}
+  - {fileID: 8300000, guid: ff5a351f7c8ed6bf193c97e9453758ee, type: 3}
+  - {fileID: 8300000, guid: 62f45928364aa261cba8d16487e47c38, type: 3}
+  - {fileID: 8300000, guid: 95dc30ba6ed6948e9b65fa24a1462abf, type: 3}
+  - {fileID: 8300000, guid: 2371e7e46456bfdee9cf9d5dbc0d3bd3, type: 3}
+  - {fileID: 8300000, guid: 8c79ac382a30d25b596280fa77e8e9c0, type: 3}
+  - {fileID: 8300000, guid: bfc2d3bdd2410d60ca4a008ede265101, type: 3}
+  - {fileID: 8300000, guid: 0eecd722ef7ca84a782324948c33bf2f, type: 3}
+  - {fileID: 8300000, guid: 9b9ed3e37bc6a7cc5bda0f49019aebfb, type: 3}
+  - {fileID: 8300000, guid: f7fef1e6fd92f117c8bb79067e86b2a2, type: 3}
+  - {fileID: 8300000, guid: ace1edbbfb98703388d139eedac3e8f9, type: 3}
+  - {fileID: 8300000, guid: 8d94de4db8868abdba353ada62976234, type: 3}
+  - {fileID: 8300000, guid: 31b5b3dff089f456687a0c2d1fb1f52a, type: 3}
+  - {fileID: 8300000, guid: a6f2b9586305d0c96aa242b40e03ef11, type: 3}
+  - {fileID: 8300000, guid: acda24d44b8c83bbfa6b121dbd5e8b13, type: 3}
+  - {fileID: 8300000, guid: bd23cc96e3a2cc416867088c0b4c0ee3, type: 3}
+  - {fileID: 8300000, guid: d5372b63f623a53448e43a884eede50b, type: 3}
+  - {fileID: 8300000, guid: 92b73d516baf8878da759c51e8206235, type: 3}
+  - {fileID: 8300000, guid: 0f132add8bd3f3d1d81701243b931412, type: 3}
+  - {fileID: 8300000, guid: ad1a0adeb2396990d831fc8c6072b60e, type: 3}
+  - {fileID: 8300000, guid: 0a4ed2805412f95b08b18750e3f529cb, type: 3}
+  - {fileID: 8300000, guid: 8e4adfbdbd3242794ae85425d70400c7, type: 3}
+  - {fileID: 8300000, guid: 1f17cea4c89b06cfa883e228a93835cf, type: 3}
+  - {fileID: 8300000, guid: 8160915dee96c4c258ae15fd62dee7fb, type: 3}
+  seeds: {fileID: 21300000, guid: 542ab56d78ce9d1169a9010ec0aad154, type: 3}
+  keeper: {fileID: 21300000, guid: 5fe9c0a0e757c6d5da7d045248da941d, type: 3}

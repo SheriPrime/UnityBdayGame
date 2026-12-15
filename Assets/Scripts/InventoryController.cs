@@ -45,6 +45,13 @@ public class InventoryController : MonoBehaviour
         Refresh();
         return true;
     }
+    public bool TryRemoveItem(int itemId, int quantity)
+    {
+        if (!Model.TryRemoveItem(itemId, quantity)) return false;
+        Refresh();
+        Changed?.Invoke();
+        return true;
+    }
     public bool RemoveItem(int index, int quantity = 1)
     {
         if (!Model.TryRemove(index, quantity)) return false;

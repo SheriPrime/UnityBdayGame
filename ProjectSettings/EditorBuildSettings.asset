@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/CocoaCave/Scenes/CocoaCave.unity
     guid: d17a4e09137ac6f009ac1a199336a61a
+  - enabled: 1
+    path: Assets/StormRoofRun/Scenes/RoofRun.unity
+    guid: a5f1eba92e62da55fabdd60c22fc6d99
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -1,0 +1,533 @@
+{
+  "parts": [
+    {
+      "name": "lightning_flash",
+      "x": 0,
+      "y": 0,
+      "w": 480,
+      "h": 270,
+      "alpha": false
+    },
+    {
+      "name": "far_village",
+      "x": 482,
+      "y": 0,
+      "w": 480,
+      "h": 112,
+      "alpha": true
+    },
+    {
+      "name": "house",
+      "x": 0,
+      "y": 272,
+      "w": 76,
+      "h": 92,
+      "alpha": true
+    },
+    {
+      "name": "cloud_layer_a",
+      "x": 78,
+      "y": 272,
+      "w": 480,
+      "h": 80,
+      "alpha": true
+    },
+    {
+      "name": "cloud_layer_b",
+      "x": 0,
+      "y": 366,
+      "w": 480,
+      "h": 80,
+      "alpha": true
+    },
+    {
+      "name": "nail_ring",
+      "x": 482,
+      "y": 366,
+      "w": 72,
+      "h": 72,
+      "alpha": true
+    },
+    {
+      "name": "nail_pulse_ring",
+      "x": 556,
+      "y": 366,
+      "w": 72,
+      "h": 72,
+      "alpha": true
+    },
+    {
+      "name": "nail_urgency_ring",
+      "x": 630,
+      "y": 366,
+      "w": 72,
+      "h": 72,
+      "alpha": true
+    },
+    {
+      "name": "roof_plain_strip",
+      "x": 704,
+      "y": 366,
+      "w": 96,
+      "h": 64,
+      "alpha": false
+    },
+    {
+      "name": "roof_far_strip",
+      "x": 802,
+      "y": 366,
+      "w": 96,
+      "h": 64,
+      "alpha": false
+    },
+    {
+      "name": "roof_damaged_base",
+      "x": 900,
+      "y": 366,
+      "w": 96,
+      "h": 64,
+      "alpha": false
+    },
+    {
+      "name": "crack_set_a",
+      "x": 0,
+      "y": 448,
+      "w": 96,
+      "h": 64,
+      "alpha": true
+    },
+    {
+      "name": "crack_patched_a",
+      "x": 98,
+      "y": 448,
+      "w": 96,
+      "h": 64,
+      "alpha": true
+    },
+    {
+      "name": "crack_set_b",
+      "x": 196,
+      "y": 448,
+      "w": 96,
+      "h": 64,
+      "alpha": true
+    },
+    {
+      "name": "crack_patched_b",
+      "x": 294,
+      "y": 448,
+      "w": 96,
+      "h": 64,
+      "alpha": true
+    },
+    {
+      "name": "crack_set_c",
+      "x": 392,
+      "y": 448,
+      "w": 96,
+      "h": 64,
+      "alpha": true
+    },
+    {
+      "name": "crack_patched_c",
+      "x": 490,
+      "y": 448,
+      "w": 96,
+      "h": 64,
+      "alpha": true
+    },
+    {
+      "name": "cat_run_back",
+      "x": 588,
+      "y": 448,
+      "w": 288,
+      "h": 48,
+      "alpha": true
+    },
+    {
+      "name": "cat_jump_back",
+      "x": 878,
+      "y": 448,
+      "w": 144,
+      "h": 48,
+      "alpha": true
+    },
+    {
+      "name": "cat_stumble_back",
+      "x": 0,
+      "y": 514,
+      "w": 144,
+      "h": 48,
+      "alpha": true
+    },
+    {
+      "name": "cat_scramble_back",
+      "x": 146,
+      "y": 514,
+      "w": 192,
+      "h": 48,
+      "alpha": true
+    },
+    {
+      "name": "cat_hammer_overlay",
+      "x": 340,
+      "y": 514,
+      "w": 192,
+      "h": 48,
+      "alpha": true
+    },
+    {
+      "name": "letters",
+      "x": 534,
+      "y": 514,
+      "w": 96,
+      "h": 48,
+      "alpha": true
+    },
+    {
+      "name": "roof_keeper",
+      "x": 632,
+      "y": 514,
+      "w": 32,
+      "h": 44,
+      "alpha": true
+    },
+    {
+      "name": "chimney",
+      "x": 666,
+      "y": 514,
+      "w": 24,
+      "h": 40,
+      "alpha": true
+    },
+    {
+      "name": "gap_dark",
+      "x": 692,
+      "y": 514,
+      "w": 96,
+      "h": 32,
+      "alpha": false
+    },
+    {
+      "name": "villager_portrait",
+      "x": 790,
+      "y": 514,
+      "w": 32,
+      "h": 32,
+      "alpha": true
+    },
+    {
+      "name": "nail_check",
+      "x": 824,
+      "y": 514,
+      "w": 24,
+      "h": 24,
+      "alpha": true
+    },
+    {
+      "name": "rain_streak_long",
+      "x": 850,
+      "y": 514,
+      "w": 2,
+      "h": 18,
+      "alpha": true
+    },
+    {
+      "name": "roof_edge",
+      "x": 854,
+      "y": 514,
+      "w": 96,
+      "h": 16,
+      "alpha": false
+    },
+    {
+      "name": "roof_vent",
+      "x": 952,
+      "y": 514,
+      "w": 16,
+      "h": 16,
+      "alpha": true
+    },
+    {
+      "name": "tarp_flap",
+      "x": 0,
+      "y": 564,
+      "w": 72,
+      "h": 16,
+      "alpha": true
+    },
+    {
+      "name": "barrel_lid",
+      "x": 74,
+      "y": 564,
+      "w": 16,
+      "h": 16,
+      "alpha": true
+    },
+    {
+      "name": "hammer",
+      "x": 92,
+      "y": 564,
+      "w": 16,
+      "h": 16,
+      "alpha": true
+    },
+    {
+      "name": "icon_seeds",
+      "x": 110,
+      "y": 564,
+      "w": 16,
+      "h": 16,
+      "alpha": true
+    },
+    {
+      "name": "ui_card_9slice",
+      "x": 128,
+      "y": 564,
+      "w": 16,
+      "h": 16,
+      "alpha": true
+    },
+    {
+      "name": "ui_button_9slice",
+      "x": 146,
+      "y": 564,
+      "w": 16,
+      "h": 16,
+      "alpha": true
+    },
+    {
+      "name": "ui_banner_9slice",
+      "x": 164,
+      "y": 564,
+      "w": 16,
+      "h": 16,
+      "alpha": true
+    },
+    {
+      "name": "ui_progress_frame",
+      "x": 182,
+      "y": 564,
+      "w": 16,
+      "h": 16,
+      "alpha": true
+    },
+    {
+      "name": "ui_progress_fill",
+      "x": 200,
+      "y": 564,
+      "w": 16,
+      "h": 16,
+      "alpha": true
+    },
+    {
+      "name": "tile_pile",
+      "x": 218,
+      "y": 564,
+      "w": 16,
+      "h": 12,
+      "alpha": true
+    },
+    {
+      "name": "patch",
+      "x": 236,
+      "y": 564,
+      "w": 22,
+      "h": 10,
+      "alpha": false
+    },
+    {
+      "name": "rain_streak",
+      "x": 260,
+      "y": 564,
+      "w": 2,
+      "h": 10,
+      "alpha": true
+    },
+    {
+      "name": "fallen_plank",
+      "x": 264,
+      "y": 564,
+      "w": 24,
+      "h": 8,
+      "alpha": true
+    },
+    {
+      "name": "nail_states",
+      "x": 290,
+      "y": 564,
+      "w": 32,
+      "h": 8,
+      "alpha": true
+    },
+    {
+      "name": "dust_puff",
+      "x": 324,
+      "y": 564,
+      "w": 18,
+      "h": 6,
+      "alpha": true
+    },
+    {
+      "name": "thatch_piece",
+      "x": 344,
+      "y": 564,
+      "w": 24,
+      "h": 6,
+      "alpha": true
+    },
+    {
+      "name": "spark",
+      "x": 370,
+      "y": 564,
+      "w": 5,
+      "h": 5,
+      "alpha": true
+    },
+    {
+      "name": "leaf_debris",
+      "x": 377,
+      "y": 564,
+      "w": 12,
+      "h": 4,
+      "alpha": true
+    },
+    {
+      "name": "white",
+      "x": 391,
+      "y": 564,
+      "w": 2,
+      "h": 2,
+      "alpha": false
+    },
+    {
+      "name": "straw_debris",
+      "x": 395,
+      "y": 564,
+      "w": 6,
+      "h": 2,
+      "alpha": false
+    }
+  ],
+  "widths": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "palette": [
+    "4A2F27",
+    "F2C14E",
+    "8DB580",
+    "E56B7F",
+    "FFF8EE",
+    "F9E3B4",
+    "C99A2E",
+    "7A5A4E",
+    "232E38",
+    "3A4A52",
+    "55707C",
+    "D8E4E8",
+    "7A5A42",
+    "9A7452",
+    "6E5038",
+    "4E3826",
+    "1A2228",
+    "5C6A6E",
+    "788A8E",
+    "161D20",
+    "5C4E92"
+  ]
+}

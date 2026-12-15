@@ -110,8 +110,10 @@ public static class GameplayRegressionChecks
         var expected = inventory.GetInventoryItems();
         inventory.SetInventoryItems(new List<InventorySaveData>()); farming.Restore(new List<CropSaveData>());
         saver.LoadGame();
-        yield return null;
+        // Check the restored snapshot before physics can pick up nearby dropped wood.
         Require(inventory.GetInventoryItems().Count == expected.Count && farming.Capture().Count == 1 && chop.Capture().Count == 1, "Save/load restores inventory and world together");
+        yield return null;
+        Require(RewardCount() == before + 1, "Reload keeps one wood across pickups and inventory");
     }
 
     [MenuItem("Tools/Wissgame/Run Regression Checks")]

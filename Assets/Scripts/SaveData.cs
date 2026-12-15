@@ -7,6 +7,7 @@ public class SaveData
     public int version = 3;
     public CocoaCave.CocoaSaveData cocoaCave = new CocoaCave.CocoaSaveData();
     public MilkMoon.MoonSaveData milkMoon = new MilkMoon.MoonSaveData();
+    public StormRoofRun.StormSave storm = new StormRoofRun.StormSave();
     public int coins;
     public List<InventorySaveData> inventoryItems = new List<InventorySaveData>();
     public List<SceneSaveData> scenes = new List<SceneSaveData>();

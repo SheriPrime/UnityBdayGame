@@ -40,6 +40,11 @@ public class TilemapFarming : MonoBehaviour
         if (!soilTilemap.HasTile(cell)) return false;
         if (!crops.TryGetValue(cell, out var state))
         {
+            if (inventory == null || !inventory.TryRemoveItem(StormRoofRun.StormSave.Seeds, 1))
+            {
+                itemPickupUiController.instance?.ShowPopup("Need seeds? Help fix roofs in the village!", null);
+                return true;
+            }
             crops[cell] = new CropState { definition = wheatCrop, stage = 0, nextStageTime = Time.time + Mathf.Max(0.1f, wheatCrop.secondsPerStage) };
             cropTilemap.SetTile(cell, wheatCrop.growthTiles[0]);
             return true;
