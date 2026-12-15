@@ -560,7 +560,7 @@ namespace Honeywick
             var scene=SceneManager.GetActiveScene();
             if(scene.name!="EnterLobby"||scene.isDirty||Application.isPlaying)throw new Exception("Open saved EnterLobby");
             Art();
-            template=GameObject.Find("bear").GetComponent<NPC>();
+            template=GameObject.Find("chicken").GetComponent<NPC>();
             var prior=Object.FindAnyObjectByType<HoneywickLife>();
             if(prior)Object.DestroyImmediate(prior.gameObject);
             root=new GameObject("Honeywick").transform;

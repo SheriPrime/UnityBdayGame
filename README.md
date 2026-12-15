@@ -13,7 +13,7 @@ A cozy 2D adventure built with Unity, where a small cat explores a village, tend
 - **Chopping and item collection** for gathering resources and earning coins
 - **Milk Moon**: a relaxing rhythm mini-game with adjustable timing, hold notes, settings, rewards, and cow interactions
 - **Glowing Cave of Cocoa**: an atmospheric exploration quest with light management, collectible cocoa pods, fireflies, and a forager
-- **Flappy-style and bunny platforming scenes**
+- **Flappy-style minigame**
 - Persistent cross-scene saves, backup recovery, and player-position restoration
 
 ## Built with
@@ -44,7 +44,7 @@ A cozy 2D adventure built with Unity, where a small cat explores a village, tend
 3. Open `Assets/Scenes/menu.unity`.
 4. Press **Play** in the Unity Editor.
 
-The build settings include the menu, village lobby, home, bunny game, Flappy-style scene, Milk Moon, and Cocoa Cave.
+The build settings include the menu, village lobby, home, Flappy-style scene, Milk Moon, Cocoa Cave, and Storm Roof Run.
 
 ## Controls
 
@@ -75,7 +75,6 @@ In the lobby, find the forager west of the house and accept her request. Enter t
 
 ### Mini-games
 
-- **Bunny game:** run, jump, and defeat enemies or collect coins.
 - **Flappy-style scene:** fly through the course with repeated flap input.
 
 ## Saving

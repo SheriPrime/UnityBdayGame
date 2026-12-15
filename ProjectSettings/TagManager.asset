@@ -4,15 +4,6 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Ground
-  - Water
-  - Enemy
-  - leftCollider
-  - rightCollider
-  - platform
-  - platformHeight
-  - coin
-  - Spike
   - Item
   layers:
   - Default
