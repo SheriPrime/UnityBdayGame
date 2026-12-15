@@ -6,6 +6,7 @@ A cozy 2D adventure built with Unity, where a small cat explores a village, tend
 
 ![Wissgame village preview](Exports/MilkMoon/milkmoon-village-final.png)
 
+
 ## Features
 
 - **Village exploration** with tile-based maps, NPC dialogue, shops, and scene transitions
@@ -13,6 +14,8 @@ A cozy 2D adventure built with Unity, where a small cat explores a village, tend
 - **Chopping and item collection** for gathering resources and earning coins
 - **Milk Moon**: a relaxing rhythm mini-game with adjustable timing, hold notes, settings, rewards, and cow interactions
 - **Glowing Cave of Cocoa**: an atmospheric exploration quest with light management, collectible cocoa pods, fireflies, and a forager
+- **Honeywick**: a lively eastern village area with residents, a bakery and farm stall, and wheat/egg trading
+- **Storm Roof Run**: a stormy rooftop runner where you switch lanes, jump gaps, and hammer down repairs to earn wheat seeds
 - **Flappy-style minigame**
 - Persistent cross-scene saves, backup recovery, and player-position restoration
 
@@ -36,8 +39,8 @@ A cozy 2D adventure built with Unity, where a small cat explores a village, tend
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/SheriPrime/UnityBdayGame.git
-   cd UnityBdayGame
+   git clone https://github.com/SheriPrime/wiss.git
+   cd wiss
    ```
 
 2. Open the repository folder in Unity Hub using Unity `6000.6.0f1`.
@@ -58,12 +61,18 @@ The build settings include the menu, village lobby, home, Flappy-style scene, Mi
 | Confirm UI actions | `Enter` or `Space` |
 | Navigate menu rows | Arrow keys, `Tab`, or `Shift+Tab` |
 | Milk Moon: hold directions | `W`, `A`, `S`, `D` or arrow keys |
+| Storm Roof Run: switch lanes | `A` / `D` or left / right arrow keys |
+| Storm Roof Run: jump | `W`, `Space`, or up arrow key |
+| Storm Roof Run: hammer repairs | `A`, `S`, `D`, `F` when prompted |
+| Storm Roof Run: pause | `Escape` |
 
 ## Gameplay
 
 ### Village
 
 Explore the lobby and home scenes, talk to NPCs, plant crops on tilled soil, harvest wheat, collect resources, and manage items in the inventory.
+
+Cross east into **Honeywick** to meet its residents and use the market counters: sell wheat at the baker's counter (2 coins each) or buy eggs at the farm stall (2 coins each).
 
 ### Milk Moon
 
@@ -72,6 +81,10 @@ Visit the cow in the village and offer ripe wheat to begin the rhythm mini-game.
 ### Glowing Cave of Cocoa
 
 In the lobby, find the forager west of the house and accept her request. Enter the cave through the north fork, collect cocoa pods within the lantern's light, and recharge or escape as needed. Fireflies and glowing mushrooms help reveal the cave and restore light.
+
+### Storm Roof Run
+
+Dash across village rooftops during a storm. Switch lanes and jump gaps to keep your run going, then hammer each repair prompt with `A`, `S`, `D`, and `F` before its timer runs out. Finishing a run awards wheat seeds for planting back in the village, with better rewards for repairing most of the roofs you attempt.
 
 ### Mini-games
 
@@ -97,7 +110,7 @@ For Unity Play Mode regression checks:
 2. Enter Play Mode.
 3. Run **Tools > Wissgame > Run Regression Checks**.
 
-Additional editor and scripted acceptance tools are available under `Tools/` and Unity's **Tools/Wissgame** menu. The `Exports/MilkMoon` folder contains generated screenshots and validation reports.
+Additional editor and scripted acceptance tools are available under `Tools/` and Unity's **Tools/Wissgame** menu, including authoring, checking, and Play Mode tools for Milk Moon, Cocoa Cave, Honeywick, and Storm Roof Run. The `Exports/MilkMoon` folder contains generated screenshots and validation reports.
 
 ## Project layout
 
@@ -107,6 +120,11 @@ Assets/
   Scripts/                Core gameplay, inventory, saving, and UI systems
   MilkMoon/               Rhythm mini-game scene, scripts, art, and audio
   CocoaCave/              Cocoa cave quest scene, scripts, art, and audio
+  Honeywick/              Eastern village life, dialogue, and market counters
+  StormRoofRun/           Rooftop runner scene, scripts, art, and audio
+  Editor/                 Unity editor tooling
+  Prefabs/                Shared prefabs
+  Tilemaps/               Tilemap assets
   Sprites/                Characters, tilemaps, and environment art
   Audio/                  Shared voice and effect audio
 Tests/
@@ -120,9 +138,10 @@ Exports/
 
 ## Asset notes
 
-Milk Moon and Cocoa Cave include authored/generated assets and local manifests:
+Milk Moon, Cocoa Cave, and Storm Roof Run include authored/generated assets and local manifests:
 
 - [Milk Moon assets](Assets/MilkMoon/ASSETS.md)
 - [Cocoa Cave assets](Assets/CocoaCave/ASSETS.md)
+- [Storm Roof Run assets](Assets/StormRoofRun/ASSETS.md)
 
 Existing third-party and example assets may ship with their own license or attribution requirements. Review the asset folders and included license text before redistribution.
