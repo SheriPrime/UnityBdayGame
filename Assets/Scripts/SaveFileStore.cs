@@ -19,7 +19,7 @@ public static class SaveFileStore
         try
         {
             var candidate = JsonUtility.FromJson<SaveData>(json);
-            if (candidate == null || candidate.version > 3 || candidate.version < 0 || candidate.inventoryItems == null || candidate.coins < 0) return false;
+            if (candidate == null || candidate.version > 4 || candidate.version < 0 || candidate.inventoryItems == null || candidate.coins < 0) return false;
             bool legacy = !json.Contains("\"version\"") || candidate.version < 2;
             if (candidate.scenes == null) candidate.scenes = new System.Collections.Generic.List<SceneSaveData>();
             if (legacy)
@@ -41,7 +41,10 @@ public static class SaveFileStore
             candidate.milkMoon.pending ??= new System.Collections.Generic.List<MilkMoon.PendingItem>();
             candidate.storm ??= new StormRoofRun.StormSave();
             candidate.storm.completed ??= new System.Collections.Generic.List<string>();
-            candidate.version = 3;
+            candidate.worldClock = DayNight.WorldClockSave.Migrate(
+                json.Contains("\"worldClock\"") ? candidate.version : 3, candidate.worldClock, candidate.birthdayOpeningSeen);
+            if (!float.IsFinite(candidate.worldClock.cycleSeconds) || candidate.worldClock.cycleSeconds < 0 || candidate.worldClock.day < 0) return false;
+            candidate.version = 4;
             data = candidate;
             return true;
         }

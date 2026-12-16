@@ -54,6 +54,8 @@ namespace MilkMoon
             var run=new RunRecord{runId=Guid.NewGuid().ToString("N"),wheatFed=wheat,returnScene=scene,returnSpawnPoint=point};
             Data.active=run;GameSession.Data.inventoryItems=model.Snapshot();
             if(inventory!=null)inventory.SetInventoryItems(GameSession.Data.inventoryItems);
+            // A village payment starts a visit. In-scene retries have no village inventory.
+            if (inventory != null && DayNight.WorldClock.IsNight) DayNight.WorldClock.MarkCowFed();
             MilkMoonSession.runId=run.runId;Save();return run;
         }
         public static RunRecord Complete(RunRecord run,float calm,int combo,MilkMoonAssets assets)

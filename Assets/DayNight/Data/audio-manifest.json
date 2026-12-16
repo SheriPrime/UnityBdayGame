@@ -1,0 +1,22 @@
+{
+  "village_day_ambience_loop": {
+    "samples": 960000,
+    "loop": true
+  },
+  "village_night_ambience_loop": {
+    "samples": 960000,
+    "loop": true
+  },
+  "cow_arrive_chime": {
+    "samples": 57600,
+    "loop": false
+  },
+  "rest_fade_chime": {
+    "samples": 48000,
+    "loop": false
+  },
+  "cow_hum_loop": {
+    "samples": 384000,
+    "loop": true
+  }
+}

@@ -1,0 +1,22 @@
+using DayNight;
+using System;
+static void Check(bool ok, string name) { if (!ok) throw new Exception(name); }
+var m = new ClockMath(270,60,150,60);
+var c = WorldClockSave.Migrate(3,null,false);
+Check(c.started && c.day == 0 && c.cycleSeconds == 20 && c.lastMoonNight == -1, "migration");
+Check(!new WorldClockSave().started, "opening");
+Check(m.At(269.99f)==Phase.Day && m.At(270)==Phase.Dusk && m.At(330)==Phase.Night && m.At(480)==Phase.Dawn,"boundaries");
+Check(m.Lamps(300)==0 && m.Lamps(330)==1 && m.Lamps(510)==0,"lamp times");
+Check(m.NightFactor(300)==.5f && m.NightFactor(510)==.5f,"smooth midpoint");
+m.Advance(c,520);
+Check(c.day==1 && c.cycleSeconds==0,"wrap");
+m.Jump(c,Phase.Night);
+c.lastMoonNight=c.day;
+m.Jump(c,Phase.Day);
+Check(c.day==2 && c.cycleSeconds==0,"morning");
+m.Jump(c,Phase.Dawn);
+m.Jump(c,Phase.Night);
+Check(c.day==3 && c.cycleSeconds==330,"rest from dawn");
+m.Advance(c,1080);
+Check(c.day==5 && c.cycleSeconds==330,"multiple cycles");
+Console.WriteLine("PASS clock migration, phase boundaries, blends, rest and wrap");

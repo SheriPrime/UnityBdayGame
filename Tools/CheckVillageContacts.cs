@@ -9,6 +9,9 @@ public static class CheckVillageContacts
     {
         if (!Application.isPlaying || !GameSession.SavePath.StartsWith("/tmp/cocoa-"))
             throw new Exception("Run in EnterLobby with an isolated save");
+        DayNight.WorldClock.Data.started=true;
+        DayNight.WorldClock.SetPhase(DayNight.Phase.Night);
+        UnityEngine.Object.FindAnyObjectByType<DayNight.NightCow>().Refresh();
         var player=GameObject.FindWithTag("Player");
         var body=player.GetComponent<Rigidbody2D>();
         var prompt=player.GetComponent<PlayerInteraction>().eKeyPrompt;

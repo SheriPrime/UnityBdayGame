@@ -19,12 +19,18 @@ public static class PlayCheckMilkMoon
     {
         Check(Application.isPlaying,"Enter play in the village");Check(GameSession.SavePath.Contains("milkmoon"),"An isolated save path is required");
         var inventory=UnityEngine.Object.FindAnyObjectByType<InventoryController>();var cow=UnityEngine.Object.FindAnyObjectByType<CowInteractable>();Check(cow!=null&&inventory!=null,"Village wiring");
+        GameSession.Data.birthdayOpeningSeen=true;
+        DayNight.WorldClock.Data.started=true;
+        DayNight.WorldClock.SetPhase(DayNight.Phase.Night);
+        await Until(()=>cow.enabled);
         inventory.SetInventoryItems(new System.Collections.Generic.List<InventorySaveData>());cow.Interact();Check(cow.panel.IsOpen&&cow.panel.message.text.Contains("hungry"),"Zero-wheat prompt");cow.panel.Close();
         Check(inventory.AddItem(4,3),"Wheat catalog");cow.Interact();Check(GameplayState.WorldInputBlocked,"Feeding blocks world input");cow.Feed();
         await Until(()=>SceneManager.GetActiveScene().name=="MilkMoon");await Until(()=>UnityEngine.Object.FindAnyObjectByType<MilkMoonGameManager>()?.Judge!=null);
+        float frozen=DayNight.WorldClock.Data.cycleSeconds;
         var m=UnityEngine.Object.FindAnyObjectByType<MilkMoonGameManager>();m.Resume();Check(!MilkMoonSession.Preview&&MilkMoonRewards.Count(4)==2,"One wheat consumed through fade");Check(Math.Abs(m.Judge.Calm.Value-15)<.01,"Entry calm");
         Check(UnityEngine.Object.FindObjectsByType<UnityEngine.EventSystems.EventSystem>().Length==1,"One EventSystem");
         m.Pause();double paused=m.conductor.SongTime;await Task.Delay(200);Check(Math.Abs(m.conductor.SongTime-paused)<.00001,"Pause freezes DSP-derived clock");m.Resume();await Task.Delay(200);Check(m.conductor.SongTime>paused+.1,"Resume advances transport");
+        Check(frozen==DayNight.WorldClock.Data.cycleSeconds,"Village clock frozen during song");
         // Jump transport, not score: ordinary manager Update expires every head and finalizes the no-input result.
         AdvanceToEnd(m);await Until(()=>m.State==MoonState.Finale||m.State==MoonState.Result);Check(m.Run.milkEarned==1&&m.Judge.Complete,"No-input finale reward");
         await Until(()=>m.State==MoonState.Result);Check(m.panel.IsOpen&&m.Run.maxCombo==0,"Result appears");
@@ -34,6 +40,11 @@ public static class PlayCheckMilkMoon
         inventory=UnityEngine.Object.FindAnyObjectByType<InventoryController>();cow=UnityEngine.Object.FindAnyObjectByType<CowInteractable>();
         Check(inventory.Model.Count(2)==2&&inventory.Model.Count(4)==1&&MilkMoonRewards.PendingCount==0,"Milk delivered after return");
         var player=GameObject.FindGameObjectWithTag("Player");Check(Vector3.Distance(player.transform.position,cow.returnAnchor.position)<.1,"Return anchor wins after restore");
+        Check(DayNight.WorldClock.Used && DayNight.WorldClock.IsNight,"Used night after return");
+        cow.Interact();Check(cow.panel.message.text.Contains("asleep"),"Sleeping cow");cow.panel.Close();
+        DayNight.WorldClock.SetPhase(DayNight.Phase.Day);
+        DayNight.WorldClock.SetPhase(DayNight.Phase.Night);
+        await Until(()=>cow.enabled);
         cow.Interact();cow.Feed();await Until(()=>SceneManager.GetActiveScene().name=="MilkMoon");await Until(()=>UnityEngine.Object.FindAnyObjectByType<MilkMoonGameManager>()?.Judge!=null);
         m=UnityEngine.Object.FindAnyObjectByType<MilkMoonGameManager>();m.Resume();AdvanceToEnd(m);await Until(()=>m.State==MoonState.Finale||m.State==MoonState.Result);
         Check(MilkMoonRewards.Count(4)==0,"Last wheat consumed");m.Retry();await Until(()=>SceneManager.GetActiveScene().name=="EnterLobby");await Task.Delay(200);

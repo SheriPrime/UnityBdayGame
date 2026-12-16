@@ -9,6 +9,7 @@ public class PlayerInteraction : MonoBehaviour
     private TilemapFarming farming;
     private ChoppingSystem chopping;
     private TMP_Text promptText;
+    public IInteractable Selected { get; private set; }
     void Start()
     {
         farming = FindAnyObjectByType<TilemapFarming>();
@@ -17,16 +18,18 @@ public class PlayerInteraction : MonoBehaviour
     }
     void Update()
     {
-        nearby.RemoveWhere(c => c == null || !c.gameObject.activeInHierarchy);
+        nearby.RemoveWhere(c => c == null || !c.isActiveAndEnabled);
         IInteractable selected = null;
         float best = float.MaxValue;
         foreach (var collider in nearby)
         {
             var candidate = collider.GetComponentInParent<IInteractable>();
             float distance = (collider.transform.position - transform.position).sqrMagnitude;
+            if (candidate is Behaviour behaviour && !behaviour.isActiveAndEnabled) continue;
             if (candidate != null && distance < best) { selected = candidate; best = distance; }
         }
-        if (eKeyPrompt != null) eKeyPrompt.SetActive(selected != null && !GameplayState.WorldInputBlocked);
+        Selected = GameplayState.WorldInputBlocked ? null : selected;
+        if (eKeyPrompt != null) eKeyPrompt.SetActive(Selected != null);
         if (promptText != null && selected != null) promptText.text = selected.GetInteractPrompt();
         if (GameplayState.ModalOpen || GameplayState.MenuOpen || GameplayState.Transitioning) return;
         bool interact = Input.GetKeyDown(KeyCode.E);

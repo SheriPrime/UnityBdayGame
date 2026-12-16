@@ -122,9 +122,23 @@ public static class GameplayRegressionChecks
         CheckInventory();
         CheckSaveMigration();
         CheckBackupRecovery();
+        CheckWorldClock();
         CheckDialogue();
         CheckAssets();
         Debug.Log("Wissgame regression checks passed: inventory capacity/atomicity/swaps/restore, legacy saves, backup recovery, dialogue migration, asset wiring.");
+    }
+
+    public static void CheckWorldClock()
+    {
+        Require(SaveFileStore.TryDeserialize("{\"version\":3,\"inventoryItems\":[]}", out var old)
+            && old.version == 4 && old.worldClock.started && old.worldClock.day == 0
+            && old.worldClock.cycleSeconds == 20 && old.worldClock.lastMoonNight == -1, "Version 3 clock migration");
+        old.worldClock.day = old.worldClock.lastMoonNight = 3;
+        old.worldClock.cowHintShown = true;
+        old.worldClock.cycleSeconds = 393.25f;
+        Require(SaveFileStore.TryDeserialize(JsonUtility.ToJson(old), out var saved)
+            && saved.worldClock.cowHintShown && saved.worldClock.lastMoonNight == 3
+            && saved.worldClock.cycleSeconds == 393.25f, "Sleeping cow and night round trip");
     }
 
     public static void CheckInventory()
@@ -156,7 +170,7 @@ public static class GameplayRegressionChecks
     {
         const string legacy = "{\"playerPosition\":{\"x\":2,\"y\":3,\"z\":0},\"mapBoundary\":\"Farm\",\"inventoryItems\":[{\"itemID\":3,\"slotIndex\":0}]}";
         Require(SaveFileStore.TryDeserialize(legacy, out var data), "Legacy save loads");
-        Require(data.version == 3 && data.inventoryItems[0].quantity == 1, "Legacy quantity migrates");
+        Require(data.version == 4 && data.inventoryItems[0].quantity == 1, "Legacy quantity migrates");
         Require(data.scenes[0].scene == "EnterLobby" && data.scenes[0].playerPosition.x == 2, "Legacy location migrates");
         Require(!SaveFileStore.TryDeserialize("{}", out _), "Incomplete save rejected");
         Require(!SaveFileStore.TryDeserialize("{\"version\":999,\"inventoryItems\":[]}", out _), "Future schema protected");

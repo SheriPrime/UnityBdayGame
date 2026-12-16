@@ -42,6 +42,21 @@ public class UIManager : MonoBehaviour
         Bind(closeSettings, Back);
         Bind(quieter, () => Adjust(-1));
         Bind(louder, () => Adjust(1));
+        var nights = Instantiate(display, display.transform.parent);
+        nights.name = "Brighter nights";
+        var label = nights.GetComponentInChildren<TMP_Text>(true);
+        label.fontSize = 27;
+        void RefreshNight() => label.text = "Brighter nights  " + (DayNight.WorldClock.Brighter ? "On" : "Off");
+        RefreshNight();
+        Bind(nights, () => { DayNight.WorldClock.Brighter = !DayNight.WorldClock.Brighter; RefreshNight(); });
+        var rows = new[] { display, nights, closeSettings };
+        for (int i=0; i<rows.Length; i++)
+        {
+            var rect = (RectTransform)rows[i].transform;
+            rect.anchoredPosition = new Vector2(0,-47-i*73);
+            rect.localScale = new Vector3(1,.76f,1);
+            rows[i].navigation = new Navigation { mode = Navigation.Mode.Automatic };
+        }
         Bind(display, () =>
         {
             fullscreen = !fullscreen;

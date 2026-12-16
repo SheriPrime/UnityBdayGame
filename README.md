@@ -74,9 +74,15 @@ Explore the lobby and home scenes, talk to NPCs, plant crops on tilled soil, har
 
 Cross east into **Honeywick** to meet its residents and use the market counters: sell wheat at the baker's counter (2 coins each) or buy eggs at the farm stall (2 coins each).
 
+### Day and night
+
+After the birthday opening, the village and home share a nine-minute cycle with 270 seconds of day, 60 of dusk, 150 of night and 60 of dawn. Menus, conversations, transitions and mini-games pause the clock. The home stays bright. Enable **Brighter nights** in the title settings for a lighter village.
+
+Press **E** beside the bed to rest until night or, at night, until morning. Resting at dawn takes you to the following night. Rest leaves crops and the furnace deadline unchanged.
+
 ### Milk Moon
 
-Visit the cow in the village and offer ripe wheat to begin the rhythm mini-game. Match the incoming directions, hold long notes, and watch the cow's calm meter. Results can award milk and Moon Milk, while wheat is consumed when a run begins.
+Look for the crescent sign in the west meadow at night and offer ripe wheat to begin the rhythm mini-game. Match the incoming directions, hold long notes, and watch the cow's calm meter. Results can award milk and Moon Milk, while wheat is consumed when a run begins. You can sing again during the visit for another wheat per song. Once you return to the village, the cow sleeps until dawn and will be ready again next night.
 
 ### Glowing Cave of Cocoa
 
@@ -93,11 +99,15 @@ Dash across village rooftops during a storm. Switch lanes and jump gaps to keep 
 ## Saving
 
 The game stores runtime progress in Unity's `Application.persistentDataPath` as `savefile.json`, with an automatic backup at `savefile.json.bak`.
+Version 4 saves track the phase time, day, opening gate, cow visit and night notice in `worldClock`. Version 3 saves start on day 0, 20 seconds into daytime.
+
 If the main save is missing, Play starts a new game with the birthday cutscene. A damaged main save can still recover from the backup. Finishing the opening or pressing Esc marks it as seen.
 
 In the Unity Editor, native Play Mode checks use a separate temporary save path and do not overwrite the player's save file.
 
 ## Testing
+
+Run `dotnet run --project Tests/DayNight/DayNight.Tests.csproj` for standalone clock tests. In Unity, open a clean EnterLobby and use the Pipeline script runner with `Tools/CheckDayNight.cs` and entry `CheckDayNight.Run`. For the Play Mode loop, set the Editor SessionState key `Wissgame.TestSavePath` to a fresh temporary JSON path containing `daynight-` before entering Play Mode. Run `Tools/PlayCheckDayNight.cs` with entry `PlayCheckDayNight.Run`. The **Tools/Wissgame/Day-Night** menu provides phase jumps and normal, 10× and 60× speeds.
 
 Run the standalone inventory model checks with .NET 8:
 
@@ -141,6 +151,7 @@ Exports/
 
 Milk Moon, Cocoa Cave, and Storm Roof Run include authored/generated assets and local manifests:
 
+- [Day and night assets](Assets/DayNight/ASSETS.md)
 - [Milk Moon assets](Assets/MilkMoon/ASSETS.md)
 - [Cocoa Cave assets](Assets/CocoaCave/ASSETS.md)
 - [Storm Roof Run assets](Assets/StormRoofRun/ASSETS.md)

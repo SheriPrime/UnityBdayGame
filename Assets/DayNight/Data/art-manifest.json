@@ -1,0 +1,54 @@
+{
+  "palette": [
+    "#5C4E92",
+    "#FFF8EE",
+    "#4A2F27",
+    "#E56B7F",
+    "#F2C14E",
+    "#F9E3B4",
+    "#C99A2E",
+    "#7A5A4E"
+  ],
+  "assets": {
+    "village_cow_sleep": {
+      "size": [
+        128,
+        40
+      ],
+      "frames": 2,
+      "alpha": "binary"
+    },
+    "pasture_sign": {
+      "size": [
+        16,
+        24
+      ],
+      "frames": 1,
+      "alpha": "binary"
+    },
+    "window_glow": {
+      "size": [
+        48,
+        16
+      ],
+      "frames": 3,
+      "alpha": "stepped"
+    },
+    "lamp_bulb_glow": {
+      "size": [
+        8,
+        8
+      ],
+      "frames": 1,
+      "alpha": "binary"
+    },
+    "lamp_light_cookie": {
+      "size": [
+        64,
+        64
+      ],
+      "frames": 1,
+      "alpha": "radial"
+    }
+  }
+}

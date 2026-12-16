@@ -83,6 +83,7 @@ public sealed class BirthdayMorning : MonoBehaviour
             if (skip || index == Story.Length - 1)
             {
                 GameSession.Data.birthdayOpeningSeen = true;
+                GameSession.Data.worldClock.started = true;
                 exit.LoadScene("EnterLobby");
                 leaving = GameplayState.Transitioning;
                 if (!leaving) enabled = false;
