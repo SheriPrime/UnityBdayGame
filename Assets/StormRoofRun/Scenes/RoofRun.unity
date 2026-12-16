@@ -277,7 +277,7 @@ MonoBehaviour:
   library: {fileID: 11400000, guid: 099ac87c811694cf7aae04526de04b5a, type: 2}
   loader: {fileID: 1274794986}
   rules:
-    target: 2500
+    target: 1200
     nail: 70
     roof: 60
     hop: 20

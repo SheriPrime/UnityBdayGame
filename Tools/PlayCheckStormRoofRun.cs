@@ -121,11 +121,11 @@ namespace StormRoofRun
             }
             Check(g.Repairs==1&&g.State==Phase.Running,"Repair");
             await Until(()=>Time.timeScale==1);
-            g.rules.target=g.Score;
+            Check(g.rules.target==1200,"Roof Run target");
+            Set(g,"points",(float)g.rules.target);
             await Until(()=>g.State==Phase.Result);
             Check(GameSession.Data.storm.pending==7,"Bonus");
             g.Restart();
-            g.rules.target=2500;
             index=Array.FindIndex(course.events,e=>e.type==Hazard.Repair);
             roof=course.events[index];
             Set(g,"cursor",index);Set(g,"distance",roof.start-.04f);

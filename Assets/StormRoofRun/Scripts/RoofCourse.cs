@@ -7,7 +7,7 @@ namespace StormRoofRun
     [Serializable]
     public sealed class RunRules
     {
-        public int target = 2500, nail = 70, roof = 60, hop = 20, bump = 100, fall = 200, miss = 150;
+        public int target = 1200, nail = 70, roof = 60, hop = 20, bump = 100, fall = 200, miss = 150;
         public float limit = 150, distanceRate = 8;
     }
 
