@@ -24,20 +24,65 @@ public static class GameSession
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Reset() { data = null; canWrite = true; CoinsChanged = null; }
 
+    static bool TryLoadExisting(out SaveData loaded)
+    {
+        string path = SavePath;
+        if (SaveFileStore.TryRead(path, out loaded)) return true;
+        // A deleted save starts a new game. Only recover a damaged primary.
+        if (!File.Exists(path) || !SaveFileStore.TryRead(path + ".bak", out loaded)) return false;
+        Debug.LogWarning("Recovered save from backup.");
+        return true;
+    }
+
     static void EnsureLoaded()
     {
-        if (data != null) return;
-        if (!SaveFileStore.TryRead(SavePath, out data))
+        if (data != null || TryLoadExisting(out data)) return;
+        canWrite = !File.Exists(SavePath);
+        data = new SaveData();
+        if (!canWrite) Debug.LogError("Save and backup could not be loaded. Original files are preserved; automatic disk saves are disabled for this session.");
+    }
+
+    public static void StartFromMenu()
+    {
+        // Startup services may have cached the save before the player clicked Play.
+        if (!File.Exists(SavePath))
         {
-            if (SaveFileStore.TryRead(SavePath + ".bak", out data)) Debug.LogWarning("Recovered save from backup.");
-            else
+            data = new SaveData();
+            canWrite = true;
+        }
+        EnsureLoaded();
+    }
+
+    public static bool CanContinue
+    {
+        get { EnsureLoaded(); return canWrite && File.Exists(SavePath); }
+    }
+
+    public static bool StartNewGame()
+    {
+        string path = SavePath;
+        if (File.Exists(path))
+        {
+            // Keep an independent copy after the rolling .bak changes.
+            string archive = path + "." + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fff") + ".previous";
+            try
             {
-                canWrite = !File.Exists(SavePath) && !File.Exists(SavePath + ".bak");
-                data = new SaveData();
-                if (!canWrite) Debug.LogError("Save and backup could not be loaded. Original files are preserved; automatic disk saves are disabled for this session.");
+                File.Copy(path, archive);
+                if (File.Exists(path + ".bak")) File.Copy(path + ".bak", archive + ".bak");
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"Could not archive previous game: {e.Message}");
+                return false;
             }
         }
+        var fresh = new SaveData();
+        if (!SaveFileStore.Write(path, fresh)) return false;
+        data = fresh;
+        canWrite = true;
+        return true;
     }
+
     public static bool AddCoins(int amount)
     {
         if (amount <= 0 || (long)Coins + amount > int.MaxValue) return false;
@@ -52,7 +97,7 @@ public static class GameSession
     public static bool Save() { EnsureLoaded(); return canWrite && SaveFileStore.Write(SavePath, data); }
     public static bool Reload()
     {
-        if (!SaveFileStore.TryRead(SavePath, out var loaded) && !SaveFileStore.TryRead(SavePath + ".bak", out loaded)) return false;
+        if (!TryLoadExisting(out var loaded)) return false;
         data = loaded; canWrite = true; CoinsChanged?.Invoke(Coins); return true;
     }
 }

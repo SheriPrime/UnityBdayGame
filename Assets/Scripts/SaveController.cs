@@ -54,6 +54,16 @@ public class SaveController : MonoBehaviour
         if (inventory != null) data.inventoryItems = inventory.GetInventoryItems();
     }
 
+    // The farm hill is enclosed. Older saves can be inside it or in its cliff tiles.
+    static bool OnFarmHill(Vector3 position)
+    {
+        if (position.x < 0 || position.x >= 8 || position.y < -4 || position.y > 1) return false;
+        if (position.y < -3) return position.x >= 2;
+        if (position.y < -1) return position.x >= 1;
+        if (position.y > 0) return position.x < 6;
+        return true;
+    }
+
     void Apply(SaveData data)
     {
         if (inventory != null) inventory.SetInventoryItems(data.inventoryItems);
@@ -62,8 +72,12 @@ public class SaveController : MonoBehaviour
         var player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
-            player.transform.position = state.playerPosition;
-            if (player.TryGetComponent<Rigidbody2D>(out var body)) { body.position = state.playerPosition; body.linearVelocity = Vector2.zero; }
+            var spawn = state.playerPosition;
+            if (state.scene == "EnterLobby" && OnFarmHill(spawn))
+                spawn = new Vector3(3.5f, 3f, spawn.z);
+
+            player.transform.position = spawn;
+            if (player.TryGetComponent<Rigidbody2D>(out var body)) { body.position = spawn; body.linearVelocity = Vector2.zero; }
         }
         var confiner = FindAnyObjectByType<CinemachineConfiner2D>();
         if (confiner != null && !string.IsNullOrEmpty(state.boundaryId))

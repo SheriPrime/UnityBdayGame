@@ -93,6 +93,7 @@ Dash across village rooftops during a storm. Switch lanes and jump gaps to keep 
 ## Saving
 
 The game stores runtime progress in Unity's `Application.persistentDataPath` as `savefile.json`, with an automatic backup at `savefile.json.bak`.
+If the main save is missing, Play starts a new game with the birthday cutscene. A damaged main save can still recover from the backup. Finishing the opening or pressing Esc marks it as seen.
 
 In the Unity Editor, native Play Mode checks use a separate temporary save path and do not overwrite the player's save file.
 

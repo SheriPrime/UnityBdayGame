@@ -35,6 +35,8 @@ public static class SaveFileStore
                 scene.pickups ??= new System.Collections.Generic.List<WorldPickupData>();
             }
             candidate.milkMoon ??= new MilkMoon.MoonSaveData();
+            // JsonUtility can serialize a null run as an empty record with a return point at (0, 0).
+            if (string.IsNullOrEmpty(candidate.milkMoon.active?.runId)) candidate.milkMoon.active = null;
             candidate.milkMoon.results ??= new System.Collections.Generic.List<MilkMoon.RunRecord>();
             candidate.milkMoon.pending ??= new System.Collections.Generic.List<MilkMoon.PendingItem>();
             candidate.storm ??= new StormRoofRun.StormSave();

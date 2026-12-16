@@ -9,6 +9,9 @@ public class SaveData
     public MilkMoon.MoonSaveData milkMoon = new MilkMoon.MoonSaveData();
     public StormRoofRun.StormSave storm = new StormRoofRun.StormSave();
     public int coins;
+    public bool birthdayOpeningSeen;
+    public bool furnaceLit;
+    public long cakeReadyUtcTicks;
     public List<InventorySaveData> inventoryItems = new List<InventorySaveData>();
     public List<SceneSaveData> scenes = new List<SceneSaveData>();
     // Retained so existing versionless saves can be migrated.

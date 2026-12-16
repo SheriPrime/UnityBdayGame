@@ -155,6 +155,7 @@ MonoBehaviour:
   - {fileID: 402411034095900578, guid: 157647fe749fa0d12a14d0f217a5e582, type: 3}
   - {fileID: 6602486473502500929, guid: 4d54bc7bf2e107a4fba2224164e54771, type: 3}
   - {fileID: 1999689790767664419, guid: c7acfeaa8208e8906b7c2344a1816b70, type: 3}
+  - {fileID: 5236373871831732392, guid: a5954a2012b398213bbba799dddc0442, type: 3}
   milkId: 2
   wheatId: 4
   moonMilkId: 5
