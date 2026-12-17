@@ -407,10 +407,10 @@ namespace Honeywick
             npc.dialogueUI=template.dialogueUI;npc.dialogueText=template.dialogueText;
             npc.nameText=template.nameText;npc.npcPortrait=template.npcPortrait;npc.playerPortrait=template.playerPortrait;
             string file=Root+"Data/Dialogue/Honeywick/SO_"+ProjectAssetPaths.FileStem(key)+".asset";
-            var text=AssetDatabase.LoadAssetAtPath<npcDialogue>(file);
-            if(!text){text=ScriptableObject.CreateInstance<npcDialogue>();AssetDatabase.CreateAsset(text,file);}
+            var text=AssetDatabase.LoadAssetAtPath<NpcDialogue>(file);
+            if(!text){text=ScriptableObject.CreateInstance<NpcDialogue>();AssetDatabase.CreateAsset(text,file);}
             text.npcName=name;text.npcPortrait=face;text.typingSpeed=.025f;
-            text.lines=lines.Select(s=>new npcDialogue.Line{text=s}).ToArray();
+            text.lines=lines.Select(s=>new NpcDialogue.Line{text=s}).ToArray();
             EditorUtility.SetDirty(text);npc.dialogue=text;
             Box(go,2.65f,2.35f,0,true);
         }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(CatMovement), typeof(ChoppingSystem))]
-public class movementCat : MonoBehaviour
+public class CatActionController : MonoBehaviour
 {
     private ChoppingSystem choppingSystem;
     private CatMovement catMovement;

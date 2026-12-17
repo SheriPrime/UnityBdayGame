@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class shopSlot : MonoBehaviour
+public class ShopSlot : MonoBehaviour
 {
     public GameObject currentItem;
     [Min(0)] public int itemPrice;

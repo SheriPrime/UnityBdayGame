@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [DefaultExecutionOrder(-200)]
-public class menuController : MonoBehaviour
+public class MenuController : MonoBehaviour
 {
     public GameObject menuUI;
     void Start() { if (menuUI != null) menuUI.SetActive(false); GameplayState.MenuOpen = false; }

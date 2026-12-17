@@ -110,14 +110,14 @@ public static class AuthorDayNight
         var hint=Add<RestPrompt>(label.gameObject);
         hint.view=view;hint.player=player;hint.label=text;
     }
-    static npcDialogue Hint(npcDialogue source,string name,string text)
+    static NpcDialogue Hint(NpcDialogue source,string name,string text)
     {
         string path=Root+"Data/DayNight/SO_"+name+".asset";
-        var copy=AssetDatabase.LoadAssetAtPath<npcDialogue>(path);
+        var copy=AssetDatabase.LoadAssetAtPath<NpcDialogue>(path);
         if(!copy){copy=Object.Instantiate(source);AssetDatabase.CreateAsset(copy,path);}
         copy.MigrateLines();
         var lines=copy.lines.ToList();
-        if(!lines.Any(l=>l.text==text))lines.Add(new npcDialogue.Line{text=text,speaker=npcDialogue.Speaker.NPC});
+        if(!lines.Any(l=>l.text==text))lines.Add(new NpcDialogue.Line{text=text,speaker=NpcDialogue.Speaker.NPC});
         copy.lines=lines.ToArray();
         EditorUtility.SetDirty(copy);
         return copy;

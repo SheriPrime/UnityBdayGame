@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ef3372f1d10bda5cdb4b47d067ab36a4, type: 3}
   m_Name: FernDay
-  m_EditorClassIdentifier: Assembly-CSharp::npcDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NpcDialogue
   npcName: Fern
   npcPortrait: {fileID: 21300000, guid: 7d9cc9f1c7d108f5bbdaed5302c20d62, type: 3}
   lines:

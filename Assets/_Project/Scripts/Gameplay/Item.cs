@@ -16,7 +16,7 @@ public class Item : MonoBehaviour
     }
     public virtual void pickup()
     {
-        if (itemPickupUiController.instance != null)
-            itemPickupUiController.instance.ShowPopup(quantity > 1 ? $"{itemName} x{quantity}" : itemName, Icon);
+        if (ItemPickupUIController.instance != null)
+            ItemPickupUIController.instance.ShowPopup(quantity > 1 ? $"{itemName} x{quantity}" : itemName, Icon);
     }
 }

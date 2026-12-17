@@ -59,7 +59,7 @@ namespace Honeywick
             storm.SendMessage("OnApplicationFocus",true);
             var clock=typeof(StormRoofRun.StormVillageDirector).GetField("elapsed",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
             var camera=Find<CinemachineConfiner2D>();
-            var driver=body.GetComponent<movementCat>();
+            var driver=body.GetComponent<CatActionController>();
             var move=body.GetComponent<CatMovement>();
             var input=typeof(CatMovement).GetField("input",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
             body.position=new Vector2(7.75f,3);

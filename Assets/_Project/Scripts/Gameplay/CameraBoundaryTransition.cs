@@ -2,7 +2,7 @@ using System;
 using Unity.Cinemachine;
 using UnityEngine;
 
-public class transition : MonoBehaviour
+public class CameraBoundaryTransition : MonoBehaviour
 {
     [SerializeField] PolygonCollider2D polygonCollider2D;
     CinemachineConfiner2D cmc2d;

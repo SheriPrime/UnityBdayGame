@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class NPC : MonoBehaviour, IInteractable
 {
-    public npcDialogue dialogue;
+    public NpcDialogue dialogue;
     public GameObject dialogueUI;
     public TMP_Text dialogueText, nameText;
     public UnityEngine.UI.Image npcPortrait;
@@ -34,14 +34,14 @@ public class NPC : MonoBehaviour, IInteractable
         CancelLine();
         var line = dialogue.GetLine(currentLineIndex);
         if (line == null) { EndDialogue(); return; }
-        if (nameText != null) nameText.text = line.speaker == npcDialogue.Speaker.NPC ? dialogue.npcName : "You";
-        if (npcPortrait != null) npcPortrait.sprite = line.speaker == npcDialogue.Speaker.NPC ? dialogue.npcPortrait : playerPortrait;
+        if (nameText != null) nameText.text = line.speaker == NpcDialogue.Speaker.NPC ? dialogue.npcName : "You";
+        if (npcPortrait != null) npcPortrait.sprite = line.speaker == NpcDialogue.Speaker.NPC ? dialogue.npcPortrait : playerPortrait;
         dialogueText.text = line.text ?? "";
         dialogueText.maxVisibleCharacters = 0;
         dialogueText.ForceMeshUpdate();
         lineRoutine = StartCoroutine(TypeLine(line));
     }
-    IEnumerator TypeLine(npcDialogue.Line line)
+    IEnumerator TypeLine(NpcDialogue.Line line)
     {
         isTyping = true;
         int count = dialogueText.textInfo.characterCount;

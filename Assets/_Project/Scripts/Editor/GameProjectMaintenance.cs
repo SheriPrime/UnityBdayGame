@@ -18,9 +18,9 @@ public static class GameProjectMaintenance
         var wheatItem = CreateWheat(wheat);
         UpdatePlayerPrefab();
         UpdateShopPrefab();
-        foreach (var guid in AssetDatabase.FindAssets("t:npcDialogue"))
+        foreach (var guid in AssetDatabase.FindAssets("t:NpcDialogue"))
         {
-            var dialogue = AssetDatabase.LoadAssetAtPath<npcDialogue>(AssetDatabase.GUIDToAssetPath(guid));
+            var dialogue = AssetDatabase.LoadAssetAtPath<NpcDialogue>(AssetDatabase.GUIDToAssetPath(guid));
             dialogue.MigrateLines(); EditorUtility.SetDirty(dialogue);
         }
         Scene originalActive = SceneManager.GetActiveScene();
@@ -31,7 +31,7 @@ public static class GameProjectMaintenance
             if (!alreadyLoaded) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
             foreach (var root in scene.GetRootGameObjects())
             {
-                foreach (var player in root.GetComponentsInChildren<movementCat>(true))
+                foreach (var player in root.GetComponentsInChildren<CatActionController>(true))
                 {
                     Ensure<CatMovement>(player.gameObject);
                     Ensure<ChoppingSystem>(player.gameObject);
@@ -139,7 +139,7 @@ public static class GameProjectMaintenance
         {
             var button = Ensure<UnityEngine.UI.Button>(slot);
             button.targetGraphic = slot.GetComponent<UnityEngine.UI.Image>();
-            var shop = slot.GetComponent<shopSlot>();
+            var shop = slot.GetComponent<ShopSlot>();
             if (shop != null) shop.updatePriceDisplay();
             PrefabUtility.SaveAsPrefabAsset(slot, path);
         }

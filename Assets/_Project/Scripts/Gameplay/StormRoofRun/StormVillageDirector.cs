@@ -40,7 +40,7 @@ namespace StormRoofRun
             if(Data.pending>0)
             {
                 GameSession.Save();
-                itemPickupUiController.instance?.ShowPopup("Seeds saved! Make room in your bag.",library.seeds);
+                ItemPickupUIController.instance?.ShowPopup("Seeds saved! Make room in your bag.",library.seeds);
             }
             neighbour.gameObject.SetActive(Data.introduced);
             ready=true;
@@ -50,7 +50,7 @@ namespace StormRoofRun
             int n=Data.Deliver(bag);
             if(n==0)return;
             GameSession.Save();
-            itemPickupUiController.instance?.ShowPopup("Wheat Seeds x"+n,library.seeds);
+            ItemPickupUIController.instance?.ShowPopup("Wheat Seeds x"+n,library.seeds);
             sound?.Play("seeds_gain");
         }
         void Awake()

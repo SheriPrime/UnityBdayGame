@@ -202,13 +202,13 @@ public static class GameplayRegressionChecks
 
     static void CheckDialogue()
     {
-        var dialogue = ScriptableObject.CreateInstance<npcDialogue>();
+        var dialogue = ScriptableObject.CreateInstance<NpcDialogue>();
         try
         {
             dialogue.dialogueLines = new[] { "Hello", "Goodbye" };
-            dialogue.speakers = new[] { npcDialogue.Speaker.Player };
+            dialogue.speakers = new[] { NpcDialogue.Speaker.Player };
             dialogue.MigrateLines();
-            Require(dialogue.LineCount == 2 && dialogue.GetLine(1).speaker == npcDialogue.Speaker.NPC, "Mismatched legacy dialogue arrays migrate safely");
+            Require(dialogue.LineCount == 2 && dialogue.GetLine(1).speaker == NpcDialogue.Speaker.NPC, "Mismatched legacy dialogue arrays migrate safely");
             Require(dialogue.GetLine(2) == null, "Dialogue bounds guarded");
         }
         finally { UnityEngine.Object.DestroyImmediate(dialogue); }

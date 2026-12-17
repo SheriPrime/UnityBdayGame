@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ef3372f1d10bda5cdb4b47d067ab36a4, type: 3}
   m_Name: directory
-  m_EditorClassIdentifier: Assembly-CSharp::npcDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NpcDialogue
   npcName: Honeywick
   npcPortrait: {fileID: 21300000, guid: ea3ebf097d014d4ef859214ad27b453e, type: 3}
   lines:

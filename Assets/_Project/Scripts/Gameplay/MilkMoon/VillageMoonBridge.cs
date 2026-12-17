@@ -31,7 +31,7 @@ namespace MilkMoon
             string notice=MilkMoonSession.ReturnNotice;
             MilkMoonSession.ReturnNotice=null;
             if(notice==null&&MilkMoonRewards.PendingCount>0)notice="Your milk is safe. Make a little room in your bag.";
-            if(notice!=null&&itemPickupUiController.instance!=null)itemPickupUiController.instance.ShowPopup(notice,null);
+            if(notice!=null&&ItemPickupUIController.instance!=null)ItemPickupUIController.instance.ShowPopup(notice,null);
         }
         void Deliver()=>MilkMoonRewards.Deliver(inventory,assets);
     }

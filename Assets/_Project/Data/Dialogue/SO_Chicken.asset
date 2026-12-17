@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ef3372f1d10bda5cdb4b47d067ab36a4, type: 3}
   m_Name: chicken
-  m_EditorClassIdentifier: Assembly-CSharp::npcDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NpcDialogue
   npcName: Chicken
   npcPortrait: {fileID: 3846301084710828275, guid: a138ddec2ac2a3a0389c6b47d2408f8f, type: 3}
   lines:

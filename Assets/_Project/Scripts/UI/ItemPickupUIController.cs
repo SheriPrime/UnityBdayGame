@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class itemPickupUiController : MonoBehaviour
+public class ItemPickupUIController : MonoBehaviour
 {
-    public static itemPickupUiController instance { get; private set; }
+    public static ItemPickupUIController instance { get; private set; }
     public GameObject popupPrefab;
     public int maxPopups = 5;
     public float popupDuration = 2f;

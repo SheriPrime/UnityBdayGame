@@ -62982,7 +62982,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 61611eec34e7df394b91e136269f315f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::menuController
+  m_EditorClassIdentifier: Assembly-CSharp::MenuController
   menuUI: {fileID: 920377154}
 --- !u!1 &266686523
 GameObject:
@@ -80117,7 +80117,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c1c53417095a6eae18e9ffd8a25c422e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::transition
+  m_EditorClassIdentifier: Assembly-CSharp::CameraBoundaryTransition
   polygonCollider2D: {fileID: 410122248}
   direction: 0
 --- !u!61 &955074557
@@ -80592,7 +80592,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 2058535003}
-          m_TargetAssemblyTypeName: tabController, Assembly-CSharp
+          m_TargetAssemblyTypeName: TabController, Assembly-CSharp
           m_MethodName: ActivateTab
           m_Mode: 3
           m_Arguments:
@@ -81056,7 +81056,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c1c53417095a6eae18e9ffd8a25c422e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::transition
+  m_EditorClassIdentifier: Assembly-CSharp::CameraBoundaryTransition
   polygonCollider2D: {fileID: 319291859}
   direction: 1
 --- !u!1 &999734421
@@ -84425,7 +84425,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 2058535003}
-          m_TargetAssemblyTypeName: tabController, Assembly-CSharp
+          m_TargetAssemblyTypeName: TabController, Assembly-CSharp
           m_MethodName: ActivateTab
           m_Mode: 3
           m_Arguments:
@@ -84793,7 +84793,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: tabController, Assembly-CSharp
+          m_TargetAssemblyTypeName: TabController, Assembly-CSharp
           m_MethodName: ActivateTab
           m_Mode: 3
           m_Arguments:
@@ -89487,7 +89487,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c1c53417095a6eae18e9ffd8a25c422e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::transition
+  m_EditorClassIdentifier: Assembly-CSharp::CameraBoundaryTransition
   polygonCollider2D: {fileID: 1960471873}
   direction: 1
 --- !u!61 &1360315340
@@ -116651,7 +116651,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c1c53417095a6eae18e9ffd8a25c422e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::transition
+  m_EditorClassIdentifier: Assembly-CSharp::CameraBoundaryTransition
   polygonCollider2D: {fileID: 1494909037}
   direction: 0
 --- !u!61 &1544309253
@@ -117459,7 +117459,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c1c53417095a6eae18e9ffd8a25c422e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::transition
+  m_EditorClassIdentifier: Assembly-CSharp::CameraBoundaryTransition
   polygonCollider2D: {fileID: 1960471873}
   direction: 0
 --- !u!61 &1562109647
@@ -120000,7 +120000,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 2058535003}
-          m_TargetAssemblyTypeName: tabController, Assembly-CSharp
+          m_TargetAssemblyTypeName: TabController, Assembly-CSharp
           m_MethodName: ActivateTab
           m_Mode: 3
           m_Arguments:
@@ -122655,7 +122655,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c1c53417095a6eae18e9ffd8a25c422e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::transition
+  m_EditorClassIdentifier: Assembly-CSharp::CameraBoundaryTransition
   polygonCollider2D: {fileID: 1494909037}
   direction: 1
 --- !u!61 &1765347941
@@ -122979,7 +122979,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 2058535003}
-          m_TargetAssemblyTypeName: tabController, Assembly-CSharp
+          m_TargetAssemblyTypeName: TabController, Assembly-CSharp
           m_MethodName: ActivateTab
           m_Mode: 3
           m_Arguments:

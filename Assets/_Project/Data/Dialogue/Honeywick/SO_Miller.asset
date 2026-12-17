@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ef3372f1d10bda5cdb4b47d067ab36a4, type: 3}
   m_Name: miller
-  m_EditorClassIdentifier: Assembly-CSharp::npcDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NpcDialogue
   npcName: Oat
   npcPortrait: {fileID: 21300000, guid: 43c265dcc2707ea3cb4311a10a5202db, type: 3}
   lines:

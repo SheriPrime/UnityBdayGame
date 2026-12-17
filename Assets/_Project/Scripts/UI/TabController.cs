@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class tabController : MonoBehaviour
+public class TabController : MonoBehaviour
 {
     public UnityEngine.UI.Image[] tabImages;
     public GameObject[] pages;

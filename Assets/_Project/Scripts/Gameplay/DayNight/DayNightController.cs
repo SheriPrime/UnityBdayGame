@@ -34,8 +34,8 @@ namespace DayNight
         void Restore(SaveController s) { mix = Target; Apply(); }
         void Change(Phase p)
         {
-            if (p != Phase.Night || WorldClock.Data.cowHintShown || !itemPickupUiController.instance) return;
-            itemPickupUiController.instance.ShowPopup("A soft moo drifts over the western meadow.", null);
+            if (p != Phase.Night || WorldClock.Data.cowHintShown || !ItemPickupUIController.instance) return;
+            ItemPickupUIController.instance.ShowPopup("A soft moo drifts over the western meadow.", null);
             WorldClock.Data.cowHintShown = true;
             SaveController.SaveBeforeTravel();
         }

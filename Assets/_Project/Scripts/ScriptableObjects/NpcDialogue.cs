@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New NPC Dialogue", menuName = "Dialogue/NPC Dialogue")]
-public class npcDialogue : ScriptableObject
+public class NpcDialogue : ScriptableObject
 {
     public enum Speaker { NPC, Player }
     [System.Serializable]

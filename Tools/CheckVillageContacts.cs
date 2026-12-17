@@ -15,7 +15,7 @@ public static class CheckVillageContacts
         var player=GameObject.FindWithTag("Player");
         var body=player.GetComponent<Rigidbody2D>();
         var prompt=player.GetComponent<PlayerInteraction>().eKeyPrompt;
-        var controller=player.GetComponent<movementCat>();
+        var controller=player.GetComponent<CatActionController>();
         var movement=player.GetComponent<CatMovement>();
         var input=typeof(CatMovement).GetField("input",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
         var cow=UnityEngine.Object.FindAnyObjectByType<MilkMoon.CowInteractable>();

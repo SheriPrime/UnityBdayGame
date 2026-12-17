@@ -42,7 +42,7 @@ public class TilemapFarming : MonoBehaviour
         {
             if (inventory == null || !inventory.TryRemoveItem(StormRoofRun.StormSave.Seeds, 1))
             {
-                itemPickupUiController.instance?.ShowPopup("Need seeds? Help fix roofs in the village!", null);
+                ItemPickupUIController.instance?.ShowPopup("Need seeds? Help fix roofs in the village!", null);
                 return true;
             }
             crops[cell] = new CropState { definition = wheatCrop, stage = 0, nextStageTime = Time.time + Mathf.Max(0.1f, wheatCrop.secondsPerStage) };
@@ -53,11 +53,11 @@ public class TilemapFarming : MonoBehaviour
         if (inventory == null) inventory = FindAnyObjectByType<InventoryController>();
         if (inventory == null || !inventory.AddItem(state.definition.harvestItemId, state.definition.harvestYield))
         {
-            if (itemPickupUiController.instance != null) itemPickupUiController.instance.ShowPopup("Inventory full — crop kept", null);
+            if (ItemPickupUIController.instance != null) ItemPickupUIController.instance.ShowPopup("Inventory full — crop kept", null);
             return true;
         }
-        if (itemPickupUiController.instance != null)
-            itemPickupUiController.instance.ShowPopup($"{state.definition.cropId} x{state.definition.harvestYield}", cropTilemap.GetSprite(cell));
+        if (ItemPickupUIController.instance != null)
+            ItemPickupUIController.instance.ShowPopup($"{state.definition.cropId} x{state.definition.harvestYield}", cropTilemap.GetSprite(cell));
         cropTilemap.SetTile(cell, null);
         crops.Remove(cell);
         return true;
