@@ -86319,7 +86319,7 @@ MonoBehaviour:
   nameText: {fileID: 725397945}
   npcPortrait: {fileID: 1095607030}
   playerPortrait: {fileID: 7595986285605212588, guid: fb8be8f44e689b60393bc6460206b48b, type: 3}
-  sceneToLoad: FlappyBird
+  sceneToLoad: 
   levelLoader: {fileID: 1778421070017973570}
   audioSource: {fileID: 1234372065}
 --- !u!212 &1234372068

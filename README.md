@@ -16,7 +16,6 @@ A cozy 2D adventure built with Unity, where a small cat explores a village, tend
 - **Glowing Cave of Cocoa**: an atmospheric exploration quest with light management, collectible cocoa pods, fireflies, and a forager
 - **Honeywick**: a lively eastern village area with residents, a bakery and farm stall, and wheat/egg trading
 - **Storm Roof Run**: a stormy rooftop runner where you switch lanes, jump gaps, and hammer down repairs to earn wheat seeds
-- **Flappy-style minigame**
 - Persistent cross-scene saves, backup recovery, and player-position restoration
 
 ## Built with
@@ -47,14 +46,14 @@ A cozy 2D adventure built with Unity, where a small cat explores a village, tend
 3. Open `Assets/Scenes/menu.unity`.
 4. Press **Play** in the Unity Editor.
 
-The build settings include the menu, village lobby, home, Flappy-style scene, Milk Moon, Cocoa Cave, and Storm Roof Run.
+The build settings include the menu, village lobby, home, Milk Moon, Cocoa Cave, and Storm Roof Run.
 
 ## Controls
 
 | Action | Control |
 | --- | --- |
 | Move | `WASD` or arrow keys |
-| Jump / flap | `Space` |
+| Jump (Storm Roof Run) | `Space` |
 | Interact / dialogue / lantern | `E` |
 | Chop | `F` |
 | Open or close menu | `Escape` |
@@ -91,10 +90,6 @@ In the lobby, find the forager west of the house and accept her request. Enter t
 ### Storm Roof Run
 
 Dash across village rooftops during a storm. Switch lanes and jump gaps to keep your run going, then hammer each repair prompt with `A`, `S`, `D`, and `F` before its timer runs out. Finishing a run awards wheat seeds for planting back in the village, with better rewards for repairing most of the roofs you attempt.
-
-### Mini-games
-
-- **Flappy-style scene:** fly through the course with repeated flap input.
 
 ## Saving
 

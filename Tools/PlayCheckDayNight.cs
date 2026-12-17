@@ -30,7 +30,7 @@ public static class PlayCheckDayNight
         Check(!cow.solid.enabled && !cow.area.enabled && !cow.cow.enabled && !cow.art.enabled,"Hidden day");
         cow.cow.Interact();
         Check(!cow.cow.panel.IsOpen,"Day blocked");
-        foreach(string name in new[]{"menu","CocoaCave","StormRoofRun","FlappyBird","MilkMoon"})
+        foreach(string name in new[]{"menu","CocoaCave","StormRoofRun","MilkMoon"})
             Check(!WorldClock.CanTick(name),"Frozen "+name);
         GameplayState.ModalOpen=true;
         float hold=c.cycleSeconds;
