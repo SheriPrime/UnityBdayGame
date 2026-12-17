@@ -15,7 +15,7 @@ using Object=UnityEngine.Object;
 
 public static class AuthorDayNight
 {
-    const string Root="Assets/DayNight/";
+    const string Root=ProjectAssetPaths.Root;
     static Material unlit,lit;
     static int[] layers;
     static GameObject Child(Transform parent,string name,Vector3 pos)
@@ -26,7 +26,7 @@ public static class AuthorDayNight
         return child.gameObject;
     }
     static T Add<T>(GameObject go) where T:Component => go.TryGetComponent<T>(out var found) ? found : go.AddComponent<T>();
-    static Sprite[] Frames(string name) => AssetDatabase.LoadAllAssetsAtPath(Root+"Art/"+name+".png").OfType<Sprite>().OrderBy(s=>s.name).ToArray();
+    static Sprite[] Frames(string name) => AssetDatabase.LoadAllAssetsAtPath(ProjectAssetPaths.Art("DayNight", name)).OfType<Sprite>().OrderBy(s=>s.name).ToArray();
     static SpriteRenderer Draw(Transform parent,string name,Vector3 pos,Sprite sprite,int order=2)
     {
         var r=Add<SpriteRenderer>(Child(parent,name,pos));
@@ -39,7 +39,7 @@ public static class AuthorDayNight
     static AudioSource Sound(Transform parent,string name,bool loop,bool local=false)
     {
         var src=Add<AudioSource>(Child(parent,name,Vector3.zero));
-        src.clip=AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/"+name+".ogg");
+        src.clip=AssetDatabase.LoadAssetAtPath<AudioClip>(ProjectAssetPaths.Audio("DayNight", name));
         src.playOnAwake=false;
         src.loop=loop;
         src.spatialBlend=local?1:0;
@@ -53,9 +53,12 @@ public static class AuthorDayNight
         AssetDatabase.Refresh();
         var factory=new SpriteDataProviderFactories();
         factory.Init();
-        foreach(var path in Directory.GetFiles(Root+"Art","*.png"))
+        foreach(var path in Directory.GetFiles(Root+"Art/Sprites/DayNight","*.png"))
         {
             string id=Path.GetFileNameWithoutExtension(path);
+            // Preserve existing sprite slice names and IDs on reimport.
+            if (id=="WindowGlow") id="window_glow";
+            if (id=="VillageCowSleep") id="village_cow_sleep";
             var t=(TextureImporter)AssetImporter.GetAtPath(path);
             t.textureType=TextureImporterType.Sprite;
             t.textureCompression=TextureImporterCompression.Uncompressed;
@@ -109,7 +112,7 @@ public static class AuthorDayNight
     }
     static npcDialogue Hint(npcDialogue source,string name,string text)
     {
-        string path=Root+"Data/"+name+".asset";
+        string path=Root+"Data/DayNight/SO_"+name+".asset";
         var copy=AssetDatabase.LoadAssetAtPath<npcDialogue>(path);
         if(!copy){copy=Object.Instantiate(source);AssetDatabase.CreateAsset(copy,path);}
         copy.MigrateLines();
@@ -125,13 +128,13 @@ public static class AuthorDayNight
         if(EditorApplication.isPlayingOrWillChangePlaymode||village.name!="EnterLobby"||village.isDirty||SceneManager.sceneCount!=1)
             throw new Exception("Start from the saved village alone in Edit Mode.");
         Import();
-        string path=Root+"Data/Resources/DayNightSettings.asset";
+        string path=Root+"Data/DayNight/Resources/DayNightSettings.asset";
         var cfg=DayNightSettings.Load();
         if(!cfg){cfg=ScriptableObject.CreateInstance<DayNightSettings>();AssetDatabase.CreateAsset(cfg,path);}
         layers=SortingLayer.layers.Select(l=>l.id).ToArray();
         var sprites=Object.FindObjectsByType<SpriteRenderer>();
         var moon=MilkMoonAssets.Load();
-        unlit=AssetDatabase.LoadAssetAtPath<Material>("Assets/MilkMoon/Data/PixelSprites.mat");
+        unlit=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Materials/Mat_PixelSprites.mat");
         lit=sprites.First(s=>s.sharedMaterial && s.sharedMaterial.shader.name.Contains("Sprite-Lit")).sharedMaterial;
         var root=GameObject.Find("Day and night") ?? new GameObject("Day and night");
         var world=Add<DayNightController>(root);
@@ -209,7 +212,7 @@ public static class AuthorDayNight
         hints.night=Hint(npc.dialogue,"FernNight","The moon is out. She likes company tonight.");
         EditorSceneManager.MarkSceneDirty(village);
         EditorSceneManager.SaveScene(village);
-        var home=EditorSceneManager.OpenScene("Assets/Scenes/home.unity",OpenSceneMode.Additive);
+        var home=EditorSceneManager.OpenScene("Assets/_Project/Scenes/home.unity",OpenSceneMode.Additive);
         SceneManager.SetActiveScene(home);
         var bed=home.GetRootGameObjects().FirstOrDefault(g=>g.name=="Bed rest")??new GameObject("Bed rest");
         bed.transform.position=new Vector3(4.5f,2.79f);
@@ -225,7 +228,7 @@ public static class AuthorDayNight
         Add<UnityEngine.UI.GraphicRaycaster>(canvas.gameObject);
         if(!rest.panel)
         {
-            var menu=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/MilkMoon/Prefabs/MilkMoonMenus.prefab"),canvas.transform);
+            var menu=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/UI/MilkMoonMenus.prefab"),canvas.transform);
             rest.panel=menu.GetComponentInChildren<ModalPanel>(true);
         }
         Prompt(rest.panel,home.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<PlayerInteraction>()).First(),

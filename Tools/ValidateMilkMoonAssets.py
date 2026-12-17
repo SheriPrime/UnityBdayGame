@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-from pathlib import Path
+from AssetPaths import AssetPaths
 import json
 import numpy as np
 from PIL import Image
-ROOT=Path(__file__).resolve().parents[1]/'Assets/MilkMoon'
+paths = AssetPaths("MilkMoon")
 def validate():
- doc=json.loads((ROOT/'Data/art-manifest.json').read_text());palette={tuple(bytes.fromhex(v[1:])) for v in doc['palette'].values()};errors=[]
+ doc=json.loads((paths.manifests/'ArtManifest.json').read_text());palette={tuple(bytes.fromhex(v[1:])) for v in doc['palette'].values()};errors=[]
  for item in doc['assets']:
-  im=Image.open(ROOT/'Art'/(item['name']+'.png')).convert('RGBA');a=np.array(im)
+  im=Image.open(paths.texture(item['name'])).convert('RGBA');a=np.array(im)
   if list(im.size)!=item['size']:errors.append(item['name']+': size')
   fw,fh=item['frame']
   if im.width%fw or im.height%fh:errors.append(item['name']+': frames')
@@ -25,8 +25,8 @@ def validate():
    if np.min(a[:,:,3])!=255:errors.append(item['name']+': opaque sky')
  try:
   import soundfile as sf
-  for entry in json.loads((ROOT/'Data/audio-manifest.json').read_text()):
-   samples,rate=sf.read(ROOT/'Audio'/(entry['name']+'.ogg'))
+  for entry in json.loads((paths.manifests/'AudioManifest.json').read_text()):
+   samples,rate=sf.read(paths.clip(entry['name']))
    if rate!=48000 or len(samples)!=entry['samples'] or samples.shape[1]!=2:errors.append(entry['name']+': audio format/length')
    if np.max(np.abs(samples))>.2512:errors.append(entry['name']+': peak above -12 dBFS')
  except ImportError:errors.append('soundfile is required for audio validation')

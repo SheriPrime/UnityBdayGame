@@ -43,7 +43,7 @@ A cozy 2D adventure built with Unity, where a small cat explores a village, tend
    ```
 
 2. Open the repository folder in Unity Hub using Unity `6000.6.0f1`.
-3. Open `Assets/Scenes/menu.unity`.
+3. Open `Assets/_Project/Scenes/menu.unity`.
 4. Press **Play** in the Unity Editor.
 
 The build settings include the menu, village lobby, home, Milk Moon, Cocoa Cave, and Storm Roof Run.
@@ -122,18 +122,20 @@ Additional editor and scripted acceptance tools are available under `Tools/` and
 
 ```text
 Assets/
-  Scenes/                 Main village and mini-game scenes
-  Scripts/                Core gameplay, inventory, saving, and UI systems
-  MilkMoon/               Rhythm mini-game scene, scripts, art, and audio
-  CocoaCave/              Cocoa cave quest scene, scripts, art, and audio
-  Honeywick/              Eastern village life, dialogue, and market counters
-  StormRoofRun/           Rooftop runner scene, scripts, art, and audio
-  Editor/                 Unity editor tooling
-  Prefabs/                Shared prefabs
-  Tilemaps/               Tilemap assets
-  Sprites/                Characters, tilemaps, and environment art
-  Audio/                  Shared voice and effect audio
+  _Project/
+    Scenes/               Village, home, menu and mini-games
+    Scripts/              Core, gameplay, UI, ScriptableObjects and Editor tools
+    Art/                  Sprites, animations, materials and tilemaps
+    Audio/                Music and sound effects
+    Data/                 Feature settings, dialogue, manifests and Resources
+    Prefabs/              Characters, items and UI
+    Settings/             Input, rendering and scene templates
+    UI/                   Fonts
+  Scripts/                Slot and UIManager
+  Prefabs/                Slot and dialogue panel
+  Sprites/                External packs and retained art
 Tests/
+  DayNight/               Standalone clock regression executable
   InventoryModel/         Standalone inventory regression executable
 Tools/
   *.cs                    Editor authoring, build, and acceptance utilities
@@ -146,9 +148,9 @@ Exports/
 
 Milk Moon, Cocoa Cave, and Storm Roof Run include authored/generated assets and local manifests:
 
-- [Day and night assets](Assets/DayNight/ASSETS.md)
-- [Milk Moon assets](Assets/MilkMoon/ASSETS.md)
-- [Cocoa Cave assets](Assets/CocoaCave/ASSETS.md)
-- [Storm Roof Run assets](Assets/StormRoofRun/ASSETS.md)
+- [Day and night assets](Assets/_Project/Data/DayNight/Assets.md)
+- [Milk Moon assets](Assets/_Project/Data/MilkMoon/Assets.md)
+- [Cocoa Cave assets](Assets/_Project/Data/CocoaCave/Assets.md)
+- [Storm Roof Run assets](Assets/_Project/Data/StormRoofRun/Assets.md)
 
 Existing third-party and example assets may ship with their own license or attribution requirements. Review the asset folders and included license text before redistribution.

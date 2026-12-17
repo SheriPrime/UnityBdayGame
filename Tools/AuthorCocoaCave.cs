@@ -15,13 +15,13 @@ namespace CocoaCave
 {
     public static class AuthorCocoaCave
     {
-        const string Root="Assets/CocoaCave/", ScenePath=Root+"Scenes/CocoaCave.unity";
+        const string Root=ProjectAssetPaths.Root, ScenePath=Root+"Scenes/CocoaCave.unity";
         static readonly System.Random rng = new System.Random(302);
         static Material unlit;
         static CaveGameManager game;
         static T Load<T>(string path) where T:UnityEngine.Object => AssetDatabase.LoadAssetAtPath<T>(path);
-        static Sprite S(string name) => Load<Sprite>(Root+"Art/"+name+".png");
-        static Sprite[] Frames(string name) => AssetDatabase.LoadAllAssetsAtPath(Root+"Art/"+name+".png").OfType<Sprite>().OrderBy(s=>s.name).ToArray();
+        static Sprite S(string name) => Load<Sprite>(ProjectAssetPaths.Art("CocoaCave", name));
+        static Sprite[] Frames(string name) => AssetDatabase.LoadAllAssetsAtPath(ProjectAssetPaths.Art("CocoaCave", name)).OfType<Sprite>().OrderBy(s=>s.name).ToArray();
         static GameObject G(string name,Transform parent=null,float x=0,float y=0)
         {
             var g=new GameObject(name);
@@ -47,7 +47,7 @@ namespace CocoaCave
         public static string Author()
         {
             if(EditorApplication.isPlaying || SceneManager.GetActiveScene().isDirty) throw new Exception("Save edits before authoring.");
-            unlit=Load<Material>("Assets/MilkMoon/Data/PixelSprites.mat");
+            unlit=Load<Material>("Assets/_Project/Art/Materials/Mat_PixelSprites.mat");
             if(!unlit || Frames("cave_wall_tiles").Length!=24) throw new Exception("Check sprite imports");
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             game=G("Glowing Cave of Cocoa").AddComponent<CaveGameManager>();
@@ -65,7 +65,7 @@ namespace CocoaCave
             EditorUtility.SetDirty(moon);
             foreach(string name in new[]{"home","EnterLobby"})
             {
-                var world=EditorSceneManager.OpenScene("Assets/Scenes/"+name+".unity");
+                var world=EditorSceneManager.OpenScene(Root+"Scenes/"+name+".unity");
                 foreach(var dict in UnityEngine.Object.FindObjectsByType<ItemDictionary>(FindObjectsInactive.Include))
                 {
                     foreach(var item in items) if(!dict.itemPrefabs.Any(i=>i.itemID==item.itemID)) dict.itemPrefabs.Add(item);
@@ -85,10 +85,10 @@ namespace CocoaCave
         }
         static Item ItemPrefab(string name,int id,string sprite)
         {
-            string path=Root+"Prefabs/"+name+".prefab";
+            string path=Root+"Prefabs/Items/"+name.Replace(" ", "")+".prefab";
             var existing=Load<GameObject>(path);
             if(existing) return existing.GetComponent<Item>();
-            var obj=Prefab("Assets/Prefabs/milk var.prefab");
+            var obj=Prefab("Assets/_Project/Prefabs/Items/Milk.prefab");
             obj.name=name;
             var item=obj.GetComponent<Item>();
             item.itemID=id;item.itemName=name;item.maxStack=99;item.quantity=1;
@@ -115,7 +115,7 @@ namespace CocoaCave
             Trigger(f.gameObject,2,2);
             var body=f.gameObject.AddComponent<CapsuleCollider2D>();
             body.size=new Vector2(.78f,1.04f);body.offset=Vector2.up*.125f;
-            var menus=Prefab("Assets/MilkMoon/Prefabs/MilkMoonMenus.prefab");
+            var menus=Prefab("Assets/_Project/Prefabs/UI/MilkMoonMenus.prefab");
             menus.transform.SetParent(cow.panel.transform.parent.parent,false);
             f.panel=menus.GetComponentInChildren<MilkMoon.ModalPanel>(true);
             f.panel.portrait.sprite=S("forager_portrait");
@@ -133,7 +133,7 @@ namespace CocoaCave
         }
         static void Player()
         {
-            var p=Prefab("Assets/Prefabs/player.prefab");
+            var p=Prefab("Assets/_Project/Prefabs/Characters/Player.prefab");
             game.cat=p.transform;
             p.transform.position=new Vector3(0,-14);
             var sr=p.GetComponent<SpriteRenderer>();
@@ -153,7 +153,7 @@ namespace CocoaCave
             pp.assetsPPU=16;pp.refResolutionX=480;pp.refResolutionY=270;
             pp.cropFrame=PixelPerfectCamera.CropFrame.Windowbox;
             pp.gridSnapping=PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
-            var loader=Prefab("Assets/MilkMoon/Prefabs/MilkMoonFade.prefab").GetComponent<LevelLoader>();
+            var loader=Prefab("Assets/_Project/Prefabs/UI/MilkMoonFade.prefab").GetComponent<LevelLoader>();
             var door=Draw("Return to daylight",S("cave_mouth"),null,0,-16.4f,4);
             game.exit=door.gameObject.AddComponent<Door>();
             game.exit.levelLoader=loader;game.exit.sceneToLoad="EnterLobby";Trigger(door.gameObject,2.4f,1.2f);
@@ -169,7 +169,7 @@ namespace CocoaCave
         {
             var grid=G("Chambers").AddComponent<Grid>();
             var tiles=Frames("cave_wall_tiles").Select((s,i)=>{
-                string path=Root+"Data/"+s.name+".asset";
+                string path=Root+"Art/Tilemaps/Tiles/CaveWall/CaveWall_"+i.ToString("D2")+".asset";
                 var tile=Load<Tile>(path);
                 if(!tile){tile=ScriptableObject.CreateInstance<Tile>();AssetDatabase.CreateAsset(tile,path);}
                 tile.sprite=s;tile.colliderType=Tile.ColliderType.Grid;
@@ -268,7 +268,7 @@ namespace CocoaCave
             }).ToArray();
             game.sparks=G("Gather sparkles").AddComponent<MilkMoon.SparklePool>();
             game.sparks.particles=Enumerable.Range(0,24).Select(i=>Draw("Spark",S("glint_pixel"),game.sparks.transform,0,0,35)).ToArray();
-            AudioClip Clip(string name)=>Load<AudioClip>(Root+"Audio/"+name+".ogg");
+            AudioClip Clip(string name)=>Load<AudioClip>(ProjectAssetPaths.Audio("CocoaCave", name));
             AudioSource Loop(string name,float volume=0)
             {
                 var source=G(name).AddComponent<AudioSource>();

@@ -13,7 +13,7 @@ namespace Honeywick
 {
     public static class AuthorHoneywick
     {
-        const string Root="Assets/Honeywick/";
+        const string Root=ProjectAssetPaths.Root;
         const int ink=0x51384a, dark=0x75494a, wood=0xa6674f, light=0xd99763, sun=0xffcf80,
             paper=0xffedbe, cream=0xfff6d7, red=0xd95758, blue=0x547c91, sea=0x76ced1, leaf=0x548750,
             lime=0x92bd59, pine=0x426557, stone=0xa59588, grey=0x79737b, shadow=0x99ac59;
@@ -53,7 +53,7 @@ namespace Honeywick
         }
         static void Save(string name)
         {
-            string file=Root+"Art/"+name+".png";
+            string file=ProjectAssetPaths.Art("Honeywick", name);
             System.IO.File.WriteAllBytes(file,tex.EncodeToPNG());Object.DestroyImmediate(tex);
             AssetDatabase.ImportAsset(file,ImportAssetOptions.ForceSynchronousImport);
             var t=(TextureImporter)AssetImporter.GetAtPath(file);
@@ -406,7 +406,7 @@ namespace Honeywick
             var npc=go.AddComponent<NPC>();
             npc.dialogueUI=template.dialogueUI;npc.dialogueText=template.dialogueText;
             npc.nameText=template.nameText;npc.npcPortrait=template.npcPortrait;npc.playerPortrait=template.playerPortrait;
-            string file=Root+"Dialogue/"+key+".asset";
+            string file=Root+"Data/Dialogue/Honeywick/SO_"+ProjectAssetPaths.FileStem(key)+".asset";
             var text=AssetDatabase.LoadAssetAtPath<npcDialogue>(file);
             if(!text){text=ScriptableObject.CreateInstance<npcDialogue>();AssetDatabase.CreateAsset(text,file);}
             text.npcName=name;text.npcPortrait=face;text.typingSpeed=.025f;
@@ -433,7 +433,7 @@ namespace Honeywick
                 var cell=new Vector3Int(x,y);
                 if(!water.HasTile(cell))water.SetTile(cell,waterTile);
             }
-            var grass=Enumerable.Range(0,23).Select(i=>AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Tilemaps/Tiles/grass/Grass_"+i+".asset")).ToArray();
+            var grass=Enumerable.Range(0,23).Select(i=>AssetDatabase.LoadAssetAtPath<TileBase>(Root+"Art/Tilemaps/Tiles/Grass/Grass_"+i.ToString("D2")+".asset")).ToArray();
             for(int x=14;x<50;x++)for(int y=-21;y<8;y++)
             {
                 int tile=(y==7?0:y==-21?20:10)+(x==14?0:x==49?2:1);

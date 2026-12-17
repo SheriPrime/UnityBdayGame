@@ -1,13 +1,12 @@
 """Rebuild with Python, Pillow, numpy and ffmpeg from the project root."""
 import json,random,sys
-from pathlib import Path
+from AssetPaths import AssetPaths
 from PIL import Image,ImageDraw
 sys.dont_write_bytecode=True
 import StormAudio
 
-root=Path('Assets/StormRoofRun')
-art=root/'Art'
-art.mkdir(parents=True,exist_ok=True)
+paths = AssetPaths("StormRoofRun")
+paths.prepare()
 palette='4A2F27 F2C14E 8DB580 E56B7F FFF8EE F9E3B4 C99A2E 7A5A4E 232E38 3A4A52 55707C D8E4E8 7A5A42 9A7452 6E5038 4E3826 1A2228 5C6A6E 788A8E 161D20 5C4E92'.split()
 brown,gold,green,pink,cream,butter,amber,tan,night,slate,sky,rain,wood,light,far,shade,gap,grey,lip,ink,purple=['#'+x for x in palette]
 assets={}
@@ -86,7 +85,7 @@ for k in range(3):
 start('barrel_lid',16,16);oval(0,0,16,16,night);oval(1,1,14,14,amber);oval(3,3,10,10,wood)
 for x in [5,9]:box(x,4,1,8,shade)
 # Adapt the project's back walk cycle. Snap fur and shadow to the storm palette.
-cat=Image.open('Assets/Sprites/Character/Cat/Basic Charakter Spritesheet.png').convert('RGBA')
+cat=Image.open('Assets/_Project/Art/Sprites/Characters/Cat/CatSpriteSheet.png').convert('RGBA')
 for action,n in [('run',6),('jump',3),('stumble',3),('scramble',4)]:
     start('cat_'+action+'_back',48*n,48)
     for i in range(n):
@@ -181,13 +180,13 @@ x=y=row=0
 meta=[]
 for name,pic in sorted(assets.items(),key=lambda item:-item[1].height):
     w,h=pic.size
-    pic.save(art/(name+'.png'))
+    pic.save(paths.texture(name))
     if x+w>1024:x=0;y+=row+2;row=0
     assert y+h<=1024
     atlas.paste(pic,(x,y))
     meta.append(dict(name=name,x=x,y=y,w=w,h=h,alpha=pic.getextrema()[3][0]==0))
     row=max(h,row);x+=w+2
-atlas.save(art/'atlas.png')
-(art/'atlas.json').write_text(json.dumps(dict(parts=meta,widths=widths,palette=palette),indent=2))
+atlas.save(paths.texture('atlas'))
+(paths.manifests/'Atlas.json').write_text(json.dumps(dict(parts=meta,widths=widths,palette=palette),indent=2))
 if '--art-only' not in sys.argv:StormAudio.generate()
-(root/'ASSETS.md').write_text('# Storm Roof Run assets\n\nRun `python3 Tools/GenerateStormRoofRunAssets.py` at the project root. Uses the existing cat walk sheet. The generated atlas contains all art below.\n\n## Art at 16 PPU\n\n'+''.join(f'- {n}.png ({p.width} × {p.height})\n' for n,p in sorted(assets.items()))+'\n## Audio\n\n'+''.join(f'- {p.name}\n' for p in sorted((root/'Audio').glob('*.ogg'))))
+paths.notes.write_text('# Storm Roof Run assets\n\nRun `python3 Tools/GenerateStormRoofRunAssets.py` at the project root. Uses the existing cat walk sheet. The generated atlas contains all art below.\n\n## Art at 16 PPU\n\n'+''.join(f'- {paths.texture(n).name} ({p.width} × {p.height})\n' for n,p in sorted(assets.items()))+'\n## Audio\n\n'+''.join(f'- {p.name}\n' for p in sorted([*paths.sfx.glob('*.ogg'), *paths.music.glob('*.ogg')],key=lambda p:p.name)))

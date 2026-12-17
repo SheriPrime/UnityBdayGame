@@ -1,9 +1,10 @@
 """Run with Pillow, numpy and ffmpeg from any directory."""
-from pathlib import Path
+from AssetPaths import AssetPaths
 import json, random, subprocess
 from PIL import Image, ImageDraw
 import numpy as np
-root=Path(__file__).resolve().parents[1]/'Assets/CocoaCave'
+paths = AssetPaths("CocoaCave")
+paths.prepare()
 rng=random.Random(117)
 brown,gold,leaf,pink,cream,pale,trim,tan,deep,night,rock,slate,mist,light,warm,teal,mint,lilac,lily,shell,ridge=[
  '#'+h for h in '4A2F27 F2C14E 8DB580 E56B7F FFF8EE F9E3B4 C99A2E 7A5A4E 140B14 0B0712 1E1328 241530 2A1B3A FFF3A0 FFF3C4 5FD0BC 8DEADA B07BDB CFC2E8 8A4A2E 9A5A36'.split()]
@@ -13,7 +14,7 @@ def new(w,h,c=None):
  global im,d
  im=Image.new('RGBA',(w,h),c);d=ImageDraw.Draw(im)
 def save(name,frame=None,soft=False,border=0):
- im.save(root/'Art'/(name+'.png'))
+ im.save(paths.texture(name))
  assets.append(dict(name=name,size=im.size,frame=frame or im.size,alpha='gradient' if soft else 'binary',kind='glow' if soft else 'pixel',border=border,ppu=16))
 def oval(box,c,out=None):d.ellipse(box,c,out)
 def box(b,c,out=None):d.rectangle(b,c,out)
@@ -119,7 +120,7 @@ save('lantern')
 y,x=np.mgrid[-1:1:128j,-1:1:128j];r=np.hypot(x,y);a=np.arctan2(y,x)
 for name,c,v in [('cat_light_mask',light,(1-r)**2*(r<1)),('dark_patch',night,1.6-2*r+.13*np.sin(5*a+9*r)+.09*np.cos(7*a)),('vignette',lilac,(r-.75)*1.6)]:
  new(128,128,c);im.putalpha(Image.fromarray((255*np.clip(v,0,1)).astype('uint8')));save(name,soft=True)
-(root/'Data/art-manifest.json').write_text(json.dumps(dict(palette=palette,assets=assets),indent=2)+'\n')
+(paths.manifests/'ArtManifest.json').write_text(json.dumps(dict(palette=palette,assets=assets),indent=2)+'\n')
 audio_entries=[]
 def audio(name,seconds,notes,air=False):
  t=np.arange(int(seconds*48000))/48000
@@ -132,11 +133,11 @@ def audio(name,seconds,notes,air=False):
   v+=np.convolve(noise,np.hanning(200)/120,'same')*(.4+.2*np.cos(t*2*np.pi/seconds))
  v*=min(1,.21/np.max(np.abs(v)))
  audio_entries.append(dict(name=name,samples=len(v)))
- subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar','48000','-ac','2','-i','-','-c:a','libvorbis','-q:a','6',str(root/'Audio'/(name+'.ogg'))],input=np.repeat(v,2).astype('<f4').tobytes(),check=True)
+ subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar','48000','-ac','2','-i','-','-c:a','libvorbis','-q:a','6',str(paths.clip(name))],input=np.repeat(v,2).astype('<f4').tobytes(),check=True)
 audio('cave_ambience_loop',16,[(0,110,16,.06),(8,165,16,.04),(3,780,.35,.09),(3.4,520,.5,.04),(12,640,.4,.08)],True)
 audio('pod_hint_chime_loop',5,[(0,330,3,.32),(2,494,2,.14),(3,247,3,.22)])
 audio('pod_collect_chime',1,[(0,523,.38,.4),(.11,659,.43,.34),(.22,988,.64,.2)])
 audio('mushroom_recharge_hum',6,[(0,220,6,.2),(3,330,6,.15)])
 audio('low_light_cue',2,[(0,294,1,.27),(.45,220,1.4,.28)])
 
-(root/'Data/audio-manifest.json').write_text(json.dumps(audio_entries,indent=2)+'\n')
+(paths.manifests/'AudioManifest.json').write_text(json.dumps(audio_entries,indent=2)+'\n')

@@ -29,7 +29,7 @@ public static class CheckDayNight
                 prev=actual;
             }
         }
-        var home=EditorSceneManager.OpenScene("Assets/Scenes/home.unity",OpenSceneMode.Additive);
+        var home=EditorSceneManager.OpenScene("Assets/_Project/Scenes/home.unity",OpenSceneMode.Additive);
         try
         {
             var bed=home.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<RestInteractable>()).Single();

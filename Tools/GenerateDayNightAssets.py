@@ -1,18 +1,17 @@
 """Recreate the village's night sprites and ambience from palette primitives and oscillators."""
-from pathlib import Path
+from AssetPaths import AssetPaths
 import json
 import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw
 
-root = Path(__file__).resolve().parents[1]/'Assets/DayNight'
-for folder in ('Art','Audio','Data'):
-    (root/folder).mkdir(parents=True,exist_ok=True)
+paths = AssetPaths("DayNight")
+paths.prepare()
 palette = ['#5C4E92','#FFF8EE','#4A2F27','#E56B7F','#F2C14E','#F9E3B4','#C99A2E','#7A5A4E']
 ink,cream,brown,pink,gold,pale,ochre,wood = palette
 art = {}
 def save(name,im,frames=1,alpha='binary'):
-    im.save(root/'Art'/(name+'.png'))
+    im.save(paths.texture(name))
     art[name]=dict(size=im.size,frames=frames,alpha=alpha)
 
 sheet=Image.new('RGBA',(128,40))
@@ -64,7 +63,7 @@ y,x=np.indices((64,64))
 im=Image.new('RGBA',(64,64),gold)
 im.putalpha(Image.fromarray((255*np.clip(1-((x-31.5)**2+(y-31.5)**2)/992.25,0,1)**2).astype('uint8')))
 save('lamp_light_cookie',im,1,'radial')
-(root/'Data/art-manifest.json').write_text(json.dumps(dict(palette=palette,assets=art),indent=2)+'\n')
+(paths.manifests/'ArtManifest.json').write_text(json.dumps(dict(palette=palette,assets=art),indent=2)+'\n')
 
 sr=48000
 rng=np.random.default_rng(543)
@@ -77,7 +76,7 @@ def write(name,s,loop=False):
         s[:n]*=np.sin(np.linspace(0,np.pi/2,n))**2
         s[-n:]*=np.sin(np.linspace(np.pi/2,0,n))**2
     stereo=np.column_stack((s,s*.96))
-    sf.write(root/'Audio'/(name+'.ogg'),stereo,sr,format='OGG',subtype='VORBIS')
+    sf.write(paths.clip(name),stereo,sr,format='OGG',subtype='VORBIS')
     audio[name]=dict(samples=len(s),loop=loop)
 for night in (False,True):
     t=np.arange(20*sr)/sr
@@ -102,4 +101,4 @@ for i,hz in enumerate([130.81,164.81,196,146.83]):
     u=t-2*i
     s+=.09*np.sin(np.pi*np.clip(u/2,0,1))**2*(wave(hz,u)+.2*wave(2*hz,u))
 write('cow_hum_loop',s,True)
-(root/'Data/audio-manifest.json').write_text(json.dumps(audio,indent=2)+'\n')
+(paths.manifests/'AudioManifest.json').write_text(json.dumps(audio,indent=2)+'\n')

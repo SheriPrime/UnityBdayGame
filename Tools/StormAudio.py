@@ -1,9 +1,9 @@
 """Procedural audio for Storm Roof Run. Requires numpy and ffmpeg."""
 import subprocess
-from pathlib import Path
+from AssetPaths import AssetPaths
 import numpy as np
 
-root=Path("Assets/StormRoofRun/Audio")
+paths = AssetPaths("StormRoofRun")
 rate=24000
 rng=np.random.default_rng(82)
 def write(name,a,music=False):
@@ -12,7 +12,7 @@ def write(name,a,music=False):
     a*=10**(peak/20)/max(abs(a).max(),.0001)
     args=['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(rate),'-ac','1','-i','-']
     if music: args+=['-af','loudnorm=I=-16:TP=-2:LRA=7']
-    subprocess.run(args+['-ar',str(rate),'-c:a','libvorbis','-q:a','5',str(root/(name+'.ogg'))],input=a.tobytes(),check=True)
+    subprocess.run(args+['-ar',str(rate),'-c:a','libvorbis','-q:a','5',str(paths.clip(name))],input=a.tobytes(),check=True)
 
 def tone(freq,length,decay=3,bend=0):
     t=np.arange(round(rate*length))/rate
@@ -23,7 +23,7 @@ def noise(n,k):
     return np.convolve(rng.normal(size=n),np.ones(k)/np.sqrt(k),'same')
 
 def generate():
-    root.mkdir(parents=True,exist_ok=True)
+    paths.prepare()
     for calm in [0,1]:
         beat=60/(96 if calm else 128)
         song=np.zeros(round(rate*beat*4*(16 if calm else 64)))

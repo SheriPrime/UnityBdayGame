@@ -5,6 +5,6 @@
     <RollForward>Major</RollForward>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../Assets/DayNight/Scripts/ClockMath.cs" Link="ClockMath.cs"/>
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/DayNight/ClockMath.cs" Link="ClockMath.cs"/>
   </ItemGroup>
 </Project>

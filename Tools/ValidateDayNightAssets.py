@@ -1,15 +1,15 @@
-from pathlib import Path
+from AssetPaths import AssetPaths
 import json
 import numpy as np
 from PIL import Image
 import soundfile as sf
 
-root=Path(__file__).resolve().parents[1]/'Assets/DayNight'
-art=json.loads((root/'Data/art-manifest.json').read_text())
+paths = AssetPaths("DayNight")
+art=json.loads((paths.manifests/'ArtManifest.json').read_text())
 palette={tuple(bytes.fromhex(c[1:])) for c in art['palette']}
 assert len(art['assets'])==5
 for name,spec in art['assets'].items():
-    pixels=np.array(Image.open(root/'Art'/(name+'.png')).convert('RGBA'))
+    pixels=np.array(Image.open(paths.texture(name)).convert('RGBA'))
     assert list(pixels.shape[1::-1])==spec['size'],name
     assert pixels.shape[1]%spec['frames']==0,name
     a=pixels[:,:,3]
@@ -21,10 +21,10 @@ for name,spec in art['assets'].items():
     frames=np.split(pixels,spec['frames'],axis=1)
     assert all(f[:,:,3].any() for f in frames),name
     if len(frames)>1: assert not np.array_equal(frames[0],frames[1]),name
-audio=json.loads((root/'Data/audio-manifest.json').read_text())
+audio=json.loads((paths.manifests/'AudioManifest.json').read_text())
 assert len(audio)==5
 for name,spec in audio.items():
-    samples,sr=sf.read(root/'Audio'/(name+'.ogg'))
+    samples,sr=sf.read(paths.clip(name))
     assert sr==48000 and samples.shape==(spec['samples'],2),name
     assert .005<np.max(abs(samples))<=10**(-12/20),name
     if spec['loop']:

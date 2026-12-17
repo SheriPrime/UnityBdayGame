@@ -16,7 +16,7 @@ using MilkMoon;
 
 public static class BuildMilkMoon
 {
-    const string Root="Assets/MilkMoon/";
+    const string Root=ProjectAssetPaths.Root;
     static MilkMoonAssets a;
     static Material material;
     static Color Cream=new Color32(255,248,238,255), Butter=new Color32(242,193,78,255), Chocolate=new Color32(74,47,39,255);
@@ -26,24 +26,24 @@ public static class BuildMilkMoon
     {
         if(EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("Exit play before building Milk Moon.");
         var original=SceneManager.GetActiveScene();if(original.isDirty)throw new Exception("The open scene has unsaved edits; save them before rebuilding Milk Moon.");
-        Directory.CreateDirectory(Root+"Data/Resources");AssetDatabase.Refresh();Import();
-        a=AssetDatabase.LoadAssetAtPath<MilkMoonAssets>(Root+"Data/Resources/MilkMoonAssets.asset");
-        if(a==null){a=ScriptableObject.CreateInstance<MilkMoonAssets>();AssetDatabase.CreateAsset(a,Root+"Data/Resources/MilkMoonAssets.asset");}
+        Directory.CreateDirectory(Root+"Data/MilkMoon/Resources");AssetDatabase.Refresh();Import();
+        a=AssetDatabase.LoadAssetAtPath<MilkMoonAssets>(Root+"Data/MilkMoon/Resources/MilkMoonAssets.asset");
+        if(a==null){a=ScriptableObject.CreateInstance<MilkMoonAssets>();AssetDatabase.CreateAsset(a,Root+"Data/MilkMoon/Resources/MilkMoonAssets.asset");}
         AssignAssets();
-        material=AssetDatabase.LoadAssetAtPath<Material>(Root+"Data/PixelSprites.mat");
-        if(material==null){material=new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default"));AssetDatabase.CreateAsset(material,Root+"Data/PixelSprites.mat");}
-        var village=SceneManager.GetSceneByPath("Assets/Scenes/EnterLobby.unity");bool hadVillage=village.IsValid()&&village.isLoaded;
-        if(!hadVillage)village=EditorSceneManager.OpenScene("Assets/Scenes/EnterLobby.unity",OpenSceneMode.Additive);
+        material=AssetDatabase.LoadAssetAtPath<Material>(Root+"Art/Materials/Mat_PixelSprites.mat");
+        if(material==null){material=new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default"));AssetDatabase.CreateAsset(material,Root+"Art/Materials/Mat_PixelSprites.mat");}
+        var village=SceneManager.GetSceneByPath("Assets/_Project/Scenes/EnterLobby.unity");bool hadVillage=village.IsValid()&&village.isLoaded;
+        if(!hadVillage)village=EditorSceneManager.OpenScene("Assets/_Project/Scenes/EnterLobby.unity",OpenSceneMode.Additive);
         SceneManager.SetActiveScene(village);
         var sourceLoader=Find<LevelLoader>(village);if(sourceLoader==null)throw new Exception("Village fade loader is missing.");
-        var fadePrefab=PrefabUtility.SaveAsPrefabAsset(sourceLoader.gameObject,Root+"Prefabs/MilkMoonFade.prefab");
+        var fadePrefab=PrefabUtility.SaveAsPrefabAsset(sourceLoader.gameObject,Root+"Prefabs/UI/MilkMoonFade.prefab");
         var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);SceneManager.SetActiveScene(scene);
         BuildScene(fadePrefab);
         EditorSceneManager.SaveScene(scene,Root+"Scenes/MilkMoon.unity");
         SceneManager.SetActiveScene(village);BuildVillage(village,sourceLoader);
         EditorSceneManager.SaveScene(village);
         // All scenes that already have an item catalog must recognize the new item.
-        var home=EditorSceneManager.OpenScene("Assets/Scenes/home.unity",OpenSceneMode.Additive);
+        var home=EditorSceneManager.OpenScene("Assets/_Project/Scenes/home.unity",OpenSceneMode.Additive);
         foreach(var root in home.GetRootGameObjects())foreach(var cat in root.GetComponentsInChildren<ItemDictionary>(true))SyncCatalog(cat);
         EditorSceneManager.SaveScene(home);EditorSceneManager.CloseScene(home,true);
         var scenes=EditorBuildSettings.scenes.ToList();if(!scenes.Any(s=>s.path==Root+"Scenes/MilkMoon.unity"))scenes.Add(new EditorBuildSettingsScene(Root+"Scenes/MilkMoon.unity",true));EditorBuildSettings.scenes=scenes.ToArray();
@@ -54,11 +54,11 @@ public static class BuildMilkMoon
     static T Find<T>(Scene scene) where T:Component => scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<T>(true)).FirstOrDefault();
     static void Import()
     {
-        var manifest=Newtonsoft.Json.JsonConvert.DeserializeObject<ArtManifest>(File.ReadAllText(Root+"Data/art-manifest.json"));
+        var manifest=Newtonsoft.Json.JsonConvert.DeserializeObject<ArtManifest>(File.ReadAllText(Root+"Data/MilkMoon/Manifests/ArtManifest.json"));
         var factory=new SpriteDataProviderFactories();factory.Init();
         foreach(var e in manifest.assets)
         {
-            string path=Root+"Art/"+e.name+".png";var importer=(TextureImporter)AssetImporter.GetAtPath(path);
+            string path=ProjectAssetPaths.Art("MilkMoon", e.name);var importer=(TextureImporter)AssetImporter.GetAtPath(path);
             importer.textureType=TextureImporterType.Sprite;importer.spritePixelsPerUnit=16;importer.filterMode=e.kind=="pixel"?FilterMode.Point:FilterMode.Bilinear;importer.textureCompression=TextureImporterCompression.Uncompressed;importer.mipmapEnabled=false;importer.isReadable=false;importer.alphaIsTransparency=true;importer.maxTextureSize=2048;
             bool multi=e.size[0]!=e.frame[0]||e.size[1]!=e.frame[1];importer.spriteImportMode=multi?SpriteImportMode.Multiple:SpriteImportMode.Single;
             var settings=new TextureImporterSettings();importer.ReadTextureSettings(settings);settings.spriteMeshType=SpriteMeshType.FullRect;settings.spriteBorder=Vector4.one*e.border;importer.SetTextureSettings(settings);
@@ -74,30 +74,31 @@ public static class BuildMilkMoon
             }
             importer.SaveAndReimport();
         }
-        foreach(var file in Directory.GetFiles(Root+"Audio","*.ogg"))
-        {var importer=(AudioImporter)AssetImporter.GetAtPath(file);var settings=importer.defaultSampleSettings;settings.loadType=Path.GetFileName(file).StartsWith("mm_lullaby")?AudioClipLoadType.Streaming:AudioClipLoadType.DecompressOnLoad;settings.compressionFormat=AudioCompressionFormat.Vorbis;settings.quality=.8f;settings.sampleRateSetting=AudioSampleRateSetting.PreserveSampleRate;importer.defaultSampleSettings=settings;importer.SaveAndReimport();}
+        foreach(var file in new[]{Root+"Audio/Music/MilkMoon",Root+"Audio/SFX/MilkMoon","Assets/MilkMoon/Audio"}.SelectMany(dir=>Directory.GetFiles(dir,"*.ogg")))
+        {var importer=(AudioImporter)AssetImporter.GetAtPath(file);var settings=importer.defaultSampleSettings;settings.loadType=Path.GetFileName(file).StartsWith("BGM_")?AudioClipLoadType.Streaming:AudioClipLoadType.DecompressOnLoad;settings.compressionFormat=AudioCompressionFormat.Vorbis;settings.quality=.8f;settings.sampleRateSetting=AudioSampleRateSetting.PreserveSampleRate;importer.defaultSampleSettings=settings;importer.SaveAndReimport();}
     }
-    static Sprite S(string name)=>AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Art/"+name+".png");
-    static Sprite[] Frames(string name)=>AssetDatabase.LoadAllAssetsAtPath(Root+"Art/"+name+".png").OfType<Sprite>().OrderBy(s=>s.name).ToArray();
-    static AudioClip Audio(string name)=>AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/"+name+".ogg");
+    static Sprite S(string name)=>AssetDatabase.LoadAssetAtPath<Sprite>(ProjectAssetPaths.Art("MilkMoon", name));
+    static Sprite[] Frames(string name)=>AssetDatabase.LoadAllAssetsAtPath(ProjectAssetPaths.Art("MilkMoon", name)).OfType<Sprite>().OrderBy(s=>s.name).ToArray();
+    static AudioClip Audio(string name)=>AssetDatabase.LoadAssetAtPath<AudioClip>(ProjectAssetPaths.Audio("MilkMoon", name));
     static void AssignAssets()
     {
-        a.font=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Sprites/NormalFont SDF.asset");
+        a.font=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/_Project/UI/Fonts/NormalFontSDF.asset");
         a.cow=Frames("cow_sheet");a.firefly=Frames("firefly");a.fireflyBig=Frames("firefly_big");a.ringsHit=Frames("ring_hit_sheet");a.ripples=Frames("ripple_frames");a.stars=Frames("star_sheet");a.grass=Frames("grass_blades");a.buckets=Frames("bucket_sheet");
         a.arrows=new[]{S("arrow_up"),S("arrow_down"),S("arrow_left"),S("arrow_right")};a.ring=S("ring_idle");a.moon=S("moon");a.moonGlow=S("moon_glow");a.sky=S("sky_gradient");a.calmSky=S("sky_gradient_calm");a.farHill=S("hill_far");a.nearHill=S("hill_near");a.sparkle=S("sparkle");a.trail=S("firefly_trail");a.holdTrail=S("hold_trail_tile");a.bucketGlow=S("bucket_glow");a.milkDrop=S("milk_drop");a.milk=S("icon_milk");a.moonMilk=S("icon_moon_milk");a.card=S("ui_card_9slice");a.button=S("ui_button_9slice");a.barFrame=S("ui_calm_bar_frame");a.barFill=S("ui_calm_bar_fill");a.portrait=S("cow_portrait");
         string[] dirs={"up","down","left","right"};a.notesPerfect=dirs.Select(d=>Audio("note_"+d+"_perfect")).ToArray();a.notesGood=dirs.Select(d=>Audio("note_"+d+"_good")).ToArray();
         a.miss=Audio("miss_soft");a.tier=Audio("tier_up_chime");a.sigh=Audio("cow_sigh");a.fill=Audio("milk_fill");a.complete=Audio("bucket_complete");a.click=Audio("ui_click");a.confirm=Audio("ui_confirm");a.hold=Audio("hold_loop");a.crickets=Audio("crickets_loop");a.breeze=Audio("night_breeze_loop");
-        a.song=AssetDatabase.LoadAssetAtPath<SongPattern>(Root+"Data/Lullaby.asset");if(a.song==null){a.song=ScriptableObject.CreateInstance<SongPattern>();AssetDatabase.CreateAsset(a.song,Root+"Data/Lullaby.asset");}
+        a.song=AssetDatabase.LoadAssetAtPath<SongPattern>(Root+"Data/MilkMoon/SO_Lullaby.asset");if(a.song==null){a.song=ScriptableObject.CreateInstance<SongPattern>();AssetDatabase.CreateAsset(a.song,Root+"Data/MilkMoon/SO_Lullaby.asset");}
         a.song.GenerateDemoPattern();a.song.layers=new[]{Audio("mm_lullaby_base"),Audio("mm_lullaby_pad"),Audio("mm_lullaby_bass"),Audio("mm_lullaby_chimes")};EditorUtility.SetDirty(a.song);
         var error=a.song.Validate();if(error!=null)throw new Exception(error);
-        var items=AssetDatabase.FindAssets("t:Prefab",new[]{"Assets/Prefabs"}).Select(g=>AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g))).Select(g=>g.GetComponent<Item>()).Where(i=>i!=null).GroupBy(i=>i.itemID).Select(g=>g.First()).ToList();
-        var moon=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Prefabs/MoonMilk.prefab");
+        var items=new[]{"Item","Milk","Wood","Wheat","BirthdayCake"}
+            .Select(name=>AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Prefabs/Items/"+name+".prefab")).Select(g=>g.GetComponent<Item>()).Where(i=>i!=null).GroupBy(i=>i.itemID).Select(g=>g.First()).ToList();
+        var moon=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Prefabs/Items/MoonMilk.prefab");
         if(moon==null)
         {
             int id=5;while(items.Any(i=>i.itemID==id))id++;
             var instance=(GameObject)PrefabUtility.InstantiatePrefab(items.First(i=>i.itemID==2).gameObject);instance.name="Moon Milk";var item=instance.GetComponent<Item>();item.itemID=id;item.itemName="Moon Milk";item.quantity=1;item.maxStack=99;
             if(instance.TryGetComponent<SpriteRenderer>(out var sr))sr.sprite=a.moonMilk;if(instance.TryGetComponent<UnityEngine.UI.Image>(out var ui))ui.sprite=a.moonMilk;
-            moon=PrefabUtility.SaveAsPrefabAsset(instance,Root+"Prefabs/MoonMilk.prefab");UnityEngine.Object.DestroyImmediate(instance);
+            moon=PrefabUtility.SaveAsPrefabAsset(instance,Root+"Prefabs/Items/MoonMilk.prefab");UnityEngine.Object.DestroyImmediate(instance);
         }
         items.Add(moon.GetComponent<Item>());
         // Non-village scenes restore the entire bag through this catalog.
@@ -111,7 +112,7 @@ public static class BuildMilkMoon
     {var s=G(name,parent).AddComponent<AudioSource>();s.playOnAwake=false;s.clip=clip;s.loop=loop;s.spatialBlend=0;return s;}
     static AnimatorController CowAnimator()
     {
-        string path=Root+"Data/Cow.controller";var existing=AssetDatabase.LoadAssetAtPath<AnimatorController>(path);if(existing!=null)return existing;
+        string path=Root+"Art/Animations/Cow/AC_Cow.controller";var existing=AssetDatabase.LoadAssetAtPath<AnimatorController>(path);if(existing!=null)return existing;
         var controller=AnimatorController.CreateAnimatorControllerAtPath(path);
         string[] names={"Restless","Settled","Sleepy","Sigh","Lie"};
         for(int state=0;state<5;state++)
@@ -119,7 +120,7 @@ public static class BuildMilkMoon
             var clip=new AnimationClip{name=names[state],frameRate=state==0?3:2};int start=state==4?15:state*4,count=state==3?3:state==4?1:4;
             var keys=new ObjectReferenceKeyframe[count+1];for(int i=0;i<=count;i++)keys[i]=new ObjectReferenceKeyframe{time=i/clip.frameRate,value=a.cow[start+i%count]};
             AnimationUtility.SetObjectReferenceCurve(clip,new EditorCurveBinding{path="",type=typeof(SpriteRenderer),propertyName="m_Sprite"},keys);
-            var set=AnimationUtility.GetAnimationClipSettings(clip);set.loopTime=state<3;AnimationUtility.SetAnimationClipSettings(clip,set);AssetDatabase.CreateAsset(clip,Root+"Data/Cow"+names[state]+".anim");
+            var set=AnimationUtility.GetAnimationClipSettings(clip);set.loopTime=state<3;AnimationUtility.SetAnimationClipSettings(clip,set);AssetDatabase.CreateAsset(clip,Root+"Art/Animations/Cow/Anim_Cow"+names[state]+".anim");
             controller.layers[0].stateMachine.AddState(names[state]).motion=clip;
         }return controller;
     }
@@ -253,7 +254,7 @@ public static class BuildMilkMoon
                 forager.panel.transform.parent.SetParent(refreshed.parent,false);
             UnityEngine.Object.DestroyImmediate(oldCanvas.gameObject);
             existing.panel=BuildPanel(refreshed);
-            PrefabUtility.SaveAsPrefabAsset(refreshed.gameObject,Root+"Prefabs/MilkMoonMenus.prefab");
+            PrefabUtility.SaveAsPrefabAsset(refreshed.gameObject,Root+"Prefabs/UI/MilkMoonMenus.prefab");
             return;
         }
         var g=G("Milk Moon Cow");g.transform.position=new Vector3(-26.5f,.25f,0);var cow=g.AddComponent<CowInteractable>();cow.assets=a;cow.loader=loader;
@@ -265,6 +266,6 @@ public static class BuildMilkMoon
         var anchor=G("Return beside cow",g.transform);anchor.transform.localPosition=new Vector3(0,-1.25f,0);cow.returnAnchor=anchor.transform;
         var rootUI=CanvasRoot();cow.panel=BuildPanel(rootUI);
         var bridge=g.AddComponent<VillageMoonBridge>();bridge.assets=a;bridge.cow=cow;
-        PrefabUtility.SaveAsPrefabAsset(cow.panel.overlay.transform.parent.gameObject,Root+"Prefabs/MilkMoonMenus.prefab");
+        PrefabUtility.SaveAsPrefabAsset(cow.panel.overlay.transform.parent.gameObject,Root+"Prefabs/UI/MilkMoonMenus.prefab");
     }
 }

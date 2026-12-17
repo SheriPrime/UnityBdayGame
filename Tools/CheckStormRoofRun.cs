@@ -76,7 +76,7 @@ namespace StormRoofRun
             Check(data.pending==0&&data.Complete("1",true,9,10)==7&&data.Complete("1",true,9,10)==0&&
                 data.Complete("2",true,8,10)==5&&data.Complete("3",false,4,4)==2,"Reward tiers");
             Check(SaveFileStore.TryDeserialize("{\"version\":3,\"inventoryItems\":[]}",out var old)&&old.storm!=null&&old.storm.pending==0,"Old save");
-            foreach(var guid in AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets/StormRoofRun/Art"}))
+            foreach(var guid in AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets/StormRoofRun/Art","Assets/_Project/Art/Sprites/StormRoofRun"}))
             {
                 var path=AssetDatabase.GUIDToAssetPath(guid);
                 var tex=(TextureImporter)AssetImporter.GetAtPath(path);

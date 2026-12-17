@@ -11,36 +11,36 @@ namespace StormRoofRun
 {
     public static class AuthorStormRoofRun
     {
-        const string Root="Assets/StormRoofRun/", Path=Root+"Scenes/RoofRun.unity";
+        const string Root=ProjectAssetPaths.Root, Path=Root+"Scenes/RoofRun.unity";
         static T Load<T>(string path) where T:Object=>AssetDatabase.LoadAssetAtPath<T>(path);
         public static string Main()
         {
             var village=SceneManager.GetActiveScene();
             if(village.name!="EnterLobby"||village.isDirty||Application.isPlaying)throw new Exception("Open saved EnterLobby first");
-            var lib=Load<StormLibrary>(Root+"StormLibrary.asset");
+            var lib=Load<StormLibrary>(Root+"Data/StormRoofRun/SO_StormLibrary.asset");
             if(!lib)
             {
                 lib=ScriptableObject.CreateInstance<StormLibrary>();
-                AssetDatabase.CreateAsset(lib,Root+"StormLibrary.asset");
+                AssetDatabase.CreateAsset(lib,Root+"Data/StormRoofRun/SO_StormLibrary.asset");
             }
-            lib.atlas=Load<Texture2D>(Root+"Art/atlas.png");
-            lib.map=Load<TextAsset>(Root+"Art/atlas.json");
-            lib.seeds=Load<Sprite>(Root+"Art/icon_seeds.png");
-            lib.keeper=Load<Sprite>(Root+"Art/roof_keeper.png");
-            lib.clips=AssetDatabase.FindAssets("t:AudioClip",new[]{Root+"Audio"}).Select(g=>Load<AudioClip>(AssetDatabase.GUIDToAssetPath(g))).OrderBy(a=>a.name).ToArray();
+            lib.atlas=Load<Texture2D>(Root+"Art/Sprites/StormRoofRun/Atlas.png");
+            lib.map=Load<TextAsset>(Root+"Data/StormRoofRun/Manifests/Atlas.json");
+            lib.seeds=Load<Sprite>(Root+"Art/Sprites/StormRoofRun/IconSeeds.png");
+            lib.keeper=Load<Sprite>(Root+"Art/Sprites/StormRoofRun/RoofKeeper.png");
+            lib.clips=AssetDatabase.FindAssets("t:AudioClip",new[]{Root+"Audio/SFX/StormRoofRun",Root+"Audio/Music/StormRoofRun"}).Select(g=>Load<AudioClip>(AssetDatabase.GUIDToAssetPath(g))).OrderBy(a=>a.name).ToArray();
             if(!lib.seeds||!lib.map||!lib.atlas||lib.clips.Length!=25)throw new Exception("Missing library assets");
             EditorUtility.SetDirty(lib);
             var moon=MilkMoon.MilkMoonAssets.Load();
             var item=moon.catalog.FirstOrDefault(i=>i.itemID==8);
             if(!item)
             {
-                var obj=(GameObject)PrefabUtility.InstantiatePrefab(Load<GameObject>("Assets/Prefabs/wheat.prefab"));
+                var obj=(GameObject)PrefabUtility.InstantiatePrefab(Load<GameObject>("Assets/_Project/Prefabs/Items/Wheat.prefab"));
                 obj.name="Wheat Seeds";
                 var seed=obj.GetComponent<Item>();
                 seed.itemID=8;seed.quantity=1;seed.itemName=obj.name;seed.maxStack=99;
                 if(obj.TryGetComponent<Image>(out var icon))icon.sprite=lib.seeds;
                 if(obj.TryGetComponent<SpriteRenderer>(out var sr))sr.sprite=lib.seeds;
-                item=PrefabUtility.SaveAsPrefabAsset(obj,Root+"Prefabs/Wheat Seeds.prefab").GetComponent<Item>();
+                item=PrefabUtility.SaveAsPrefabAsset(obj,Root+"Prefabs/Items/WheatSeeds.prefab").GetComponent<Item>();
                 Object.DestroyImmediate(obj);
                 moon.catalog=moon.catalog.Append(item).ToArray();EditorUtility.SetDirty(moon);
             }
@@ -64,7 +64,7 @@ namespace StormRoofRun
                 director.transform.position=new Vector3(-8.5f,-3.5f,0);
                 var portrait=new GameObject("Roof keeper").AddComponent<SpriteRenderer>();
                 portrait.transform.SetParent(director.transform,false);
-                portrait.sprite=Load<Sprite>(Root+"Art/villager_portrait.png");
+                portrait.sprite=Load<Sprite>(Root+"Art/Sprites/StormRoofRun/VillagerPortrait.png");
                 portrait.sortingLayerName="player";portrait.sortingOrder=15;
                 portrait.transform.localScale=Vector3.one*.72f;
                 var trigger=portrait.gameObject.AddComponent<BoxCollider2D>();
@@ -73,7 +73,7 @@ namespace StormRoofRun
             }
             director.library=lib;director.loader=loader;
             EditorSceneManager.MarkSceneDirty(village);EditorSceneManager.SaveScene(village);
-            var home=EditorSceneManager.OpenScene("Assets/Scenes/home.unity",OpenSceneMode.Additive);
+            var home=EditorSceneManager.OpenScene("Assets/_Project/Scenes/home.unity",OpenSceneMode.Additive);
             if(Register(home))EditorSceneManager.SaveScene(home);
             EditorSceneManager.CloseScene(home,true);
             var run=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);

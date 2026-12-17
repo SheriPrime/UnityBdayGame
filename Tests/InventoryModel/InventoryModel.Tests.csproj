@@ -6,8 +6,8 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../Assets/Scripts/InventoryModel.cs" Link="InventoryModel.cs" />
-    <Compile Include="../../Assets/Scripts/InventorySaveData.cs" Link="InventorySaveData.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/InventoryModel.cs" Link="InventoryModel.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/InventorySaveData.cs" Link="InventorySaveData.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 </Project>
