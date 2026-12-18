@@ -15,12 +15,26 @@ public class LevelLoader : MonoBehaviour
     {
         if (GameplayState.Transitioning || string.IsNullOrEmpty(scene)) return;
         if (!Application.CanStreamedLevelBeLoaded(scene)) { Debug.LogError($"Scene is not included in the build: {scene}", this); return; }
+        BeginTransition(scene, true);
+    }
+
+    public bool TryReturnToMenu(SaveController saver)
+    {
+        if (GameplayState.Transitioning || !Application.CanStreamedLevelBeLoaded("menu")) return false;
+        if (!saver.TrySaveGame()) return false;
+        Time.timeScale = 1f;
+        BeginTransition("menu", false);
+        return true;
+    }
+
+    void BeginTransition(string scene, bool saveBeforeTravel)
+    {
         GameplayState.Transitioning = true;
+        if (saveBeforeTravel) SaveController.SaveBeforeTravel();
         StartCoroutine(Load(scene));
     }
     IEnumerator Load(string scene)
     {
-        SaveController.SaveBeforeTravel();
         if (NPC.Active != null) NPC.Active.closeButton();
         if (transition != null) { transition.SetTrigger("Start"); yield return new WaitForSecondsRealtime(Mathf.Max(0, transitionTime)); }
         Time.timeScale = 1;

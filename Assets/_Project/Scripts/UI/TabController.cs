@@ -4,7 +4,8 @@ public class TabController : MonoBehaviour
 {
     public UnityEngine.UI.Image[] tabImages;
     public GameObject[] pages;
-    void Start() => ActivateTab(0);
+    void Start() => ShowPlayer();
+    public void ShowPlayer() => ActivateTab(0);
     public void ActivateTab(int index)
     {
         if (pages == null || tabImages == null || index < 0 || index >= pages.Length || index >= tabImages.Length) return;

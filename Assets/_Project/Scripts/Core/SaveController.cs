@@ -16,7 +16,23 @@ public class SaveController : MonoBehaviour
         ready = true;
         Restored?.Invoke(this);
     }
-    public void SaveGame() { Capture(); GameSession.Save(); }
+    public void SaveGame() => TrySaveGame();
+
+    public bool TrySaveGame()
+    {
+        try
+        {
+            return TryCapture() && GameSession.Save();
+        }
+        catch (System.Exception error)
+        {
+            Debug.LogException(error, this);
+            return false;
+        }
+    }
+
+    private bool savedForQuit;
+    public bool TrySaveForQuit() => savedForQuit = TrySaveGame();
     public void LoadGame() { if (GameSession.Reload()) { Apply(GameSession.Data); Restored?.Invoke(this); } }
     public static void SaveBeforeTravel()
     {
@@ -24,13 +40,15 @@ public class SaveController : MonoBehaviour
         GameSession.Save();
     }
     void OnApplicationPause(bool paused) { if (paused && ready) SaveGame(); }
-    void OnApplicationQuit() { if (ready) SaveGame(); }
+    void OnApplicationQuit() { if (ready && !savedForQuit) SaveGame(); }
 
-    public void Capture()
+    public void Capture() => TryCapture();
+
+    private bool TryCapture()
     {
-        if (!ready) return;
+        if (!ready) return false;
         var player = GameObject.FindGameObjectWithTag("Player");
-        if (player == null) return;
+        if (player == null) return false;
         var state = new SceneSaveData { scene = gameObject.scene.name, playerPosition = player.transform.position };
         var confiner = FindAnyObjectByType<CinemachineConfiner2D>();
         if (confiner != null && confiner.BoundingShape2D != null)
@@ -52,6 +70,7 @@ public class SaveController : MonoBehaviour
         data.scenes.RemoveAll(s => s.scene == state.scene);
         data.scenes.Add(state);
         if (inventory != null) data.inventoryItems = inventory.GetInventoryItems();
+        return true;
     }
 
     // The farm hill is enclosed. Older saves can be inside it or in its cliff tiles.
