@@ -61863,6 +61863,8 @@ GameObject:
   - component: {fileID: 205281135}
   - component: {fileID: 205281134}
   - component: {fileID: 205281133}
+  - component: {fileID: 205281137}
+  - component: {fileID: 205281136}
   m_Layer: 0
   m_Name: Pip
   m_TagString: Untagged
@@ -61999,6 +62001,57 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.72, y: 0.76}
   m_EdgeRadius: 0
+--- !u!114 &205281136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 205281131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8c95326cbb802e1ca2977f35c06d9fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Honeywick.VillageRoamer
+  range:
+    serializedVersion: 2
+    x: -2.65
+    y: -1.24
+    width: 3.66
+    height: 3.05
+  speed: 1.05
+  restSeconds: {x: 0.8, y: 2.2}
+  greetingDistance: 1.85
+  art: {fileID: 1453211720}
+  player: {fileID: 844132892}
+  poses: {fileID: 11400000, guid: cd564a7b09e7994c0accb172ffb4f511, type: 2}
+--- !u!50 &205281137
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 205281131}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &206687309
 GameObject:
   m_ObjectHideFlags: 0
@@ -65901,6 +65954,8 @@ GameObject:
   - component: {fileID: 322435331}
   - component: {fileID: 322435329}
   - component: {fileID: 322435330}
+  - component: {fileID: 322435333}
+  - component: {fileID: 322435332}
   m_Layer: 0
   m_Name: Roof keeper
   m_TagString: Untagged
@@ -66029,6 +66084,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1274794987}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &322435332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322435328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8c95326cbb802e1ca2977f35c06d9fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Honeywick.VillageRoamer
+  range:
+    serializedVersion: 2
+    x: -0.18
+    y: -1.16
+    width: 1.78
+    height: 1.42
+  speed: 0.75
+  restSeconds: {x: 1.4, y: 4.2}
+  greetingDistance: 1.85
+  art: {fileID: 322435329}
+  player: {fileID: 844132892}
+  poses: {fileID: 11400000, guid: ed8be1aeb6d2062ef9a1a07e3268d5a1, type: 2}
+--- !u!50 &322435333
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322435328}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1001 &322875620
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74812,6 +74918,8 @@ GameObject:
   - component: {fileID: 592001162}
   - component: {fileID: 592001164}
   - component: {fileID: 592001165}
+  - component: {fileID: 592001167}
+  - component: {fileID: 592001166}
   m_Layer: 0
   m_Name: Cocoa forager
   m_TagString: Untagged
@@ -74933,6 +75041,57 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.125}
   m_Size: {x: 0.78, y: 1.04}
   m_Direction: 0
+--- !u!114 &592001166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592001161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8c95326cbb802e1ca2977f35c06d9fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Honeywick.VillageRoamer
+  range:
+    serializedVersion: 2
+    x: -0.78
+    y: -1.25
+    width: 2.72
+    height: 2.48
+  speed: 0.74
+  restSeconds: {x: 1.4, y: 4.2}
+  greetingDistance: 1.85
+  art: {fileID: 1129947461}
+  player: {fileID: 844132892}
+  poses: {fileID: 11400000, guid: 7b6a2de0d53e48a8199bf292b1a9584b, type: 2}
+--- !u!50 &592001167
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592001161}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &596136520
 GameObject:
   m_ObjectHideFlags: 0
@@ -86716,6 +86875,8 @@ GameObject:
   - component: {fileID: 1054987642}
   - component: {fileID: 1054987641}
   - component: {fileID: 1054987640}
+  - component: {fileID: 1054987644}
+  - component: {fileID: 1054987643}
   m_Layer: 0
   m_Name: Oat
   m_TagString: Untagged
@@ -86852,6 +87013,57 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.72, y: 0.76}
   m_EdgeRadius: 0
+--- !u!114 &1054987643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1054987638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8c95326cbb802e1ca2977f35c06d9fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Honeywick.VillageRoamer
+  range:
+    serializedVersion: 2
+    x: -2.9
+    y: -2.1
+    width: 4.4
+    height: 2.55
+  speed: 0.84
+  restSeconds: {x: 1.4, y: 4.2}
+  greetingDistance: 1.85
+  art: {fileID: 450444958}
+  player: {fileID: 844132892}
+  poses: {fileID: 11400000, guid: 583c05d8a5912cf61a438dbfce33b3d4, type: 2}
+--- !u!50 &1054987644
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1054987638}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &1062380743
 GameObject:
   m_ObjectHideFlags: 0
@@ -90291,6 +90503,8 @@ GameObject:
   - component: {fileID: 1201663917}
   - component: {fileID: 1201663916}
   - component: {fileID: 1201663919}
+  - component: {fileID: 1201663921}
+  - component: {fileID: 1201663920}
   m_Layer: 0
   m_Name: Fern
   m_TagString: Untagged
@@ -90442,6 +90656,57 @@ MonoBehaviour:
   villager: {fileID: 1201663917}
   day: {fileID: 11400000, guid: 4a71094b2f4f76a6da76fc675a80dfb9, type: 2}
   night: {fileID: 11400000, guid: 8b01dc19c95dee20eb2bd1cd91e21602, type: 2}
+--- !u!114 &1201663920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1201663914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8c95326cbb802e1ca2977f35c06d9fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Honeywick.VillageRoamer
+  range:
+    serializedVersion: 2
+    x: -3.5
+    y: -2.9
+    width: 4.65
+    height: 2.93
+  speed: 0.68
+  restSeconds: {x: 1.4, y: 4.2}
+  greetingDistance: 1.85
+  art: {fileID: 1988697958}
+  player: {fileID: 844132892}
+  poses: {fileID: 11400000, guid: 3f6494ccc6eb6a26782f2c9107adec1f, type: 2}
+--- !u!50 &1201663921
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1201663914}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &1204969786
 GameObject:
   m_ObjectHideFlags: 0
@@ -91328,6 +91593,8 @@ GameObject:
   - component: {fileID: 1234372065}
   - component: {fileID: 1234372070}
   - component: {fileID: 1234372071}
+  - component: {fileID: 1234372073}
+  - component: {fileID: 1234372072}
   m_Layer: 0
   m_Name: chicken
   m_TagString: Untagged
@@ -91576,6 +91843,57 @@ MonoBehaviour:
   audioSource: {fileID: 1234372065}
   library: {fileID: 11400000, guid: 3ee84b79ccaf98bdc8d2c94621ec00fe, type: 2}
   panel: {fileID: 1729847935}
+--- !u!114 &1234372072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234372064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8c95326cbb802e1ca2977f35c06d9fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Honeywick.VillageRoamer
+  range:
+    serializedVersion: 2
+    x: -0.9
+    y: -0.83
+    width: 1.78
+    height: 1.22
+  speed: 0.62
+  restSeconds: {x: 1.4, y: 4.2}
+  greetingDistance: 1.4
+  art: {fileID: 1234372068}
+  player: {fileID: 844132892}
+  poses: {fileID: 11400000, guid: 0407a5ebe3d26648cbbe292d9bbd4ace, type: 2}
+--- !u!50 &1234372073
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234372064}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &1235159022
 GameObject:
   m_ObjectHideFlags: 0
@@ -118074,6 +118392,8 @@ GameObject:
   - component: {fileID: 1397043547}
   - component: {fileID: 1397043546}
   - component: {fileID: 1397043545}
+  - component: {fileID: 1397043549}
+  - component: {fileID: 1397043548}
   m_Layer: 0
   m_Name: Clover
   m_TagString: Untagged
@@ -118210,6 +118530,57 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.72, y: 0.76}
   m_EdgeRadius: 0
+--- !u!114 &1397043548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1397043543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8c95326cbb802e1ca2977f35c06d9fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Honeywick.VillageRoamer
+  range:
+    serializedVersion: 2
+    x: -1.5
+    y: -0.38
+    width: 2.12
+    height: 0.84
+  speed: 0.65
+  restSeconds: {x: 1.4, y: 4.2}
+  greetingDistance: 1.85
+  art: {fileID: 210423366}
+  player: {fileID: 844132892}
+  poses: {fileID: 11400000, guid: 0e6437190589f8de6bea8f21ee5a31ea, type: 2}
+--- !u!50 &1397043549
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1397043543}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &1397824638
 GameObject:
   m_ObjectHideFlags: 0
@@ -135658,6 +136029,8 @@ GameObject:
   - component: {fileID: 1858344836}
   - component: {fileID: 1858344835}
   - component: {fileID: 1858344834}
+  - component: {fileID: 1858344838}
+  - component: {fileID: 1858344837}
   m_Layer: 0
   m_Name: Bram
   m_TagString: Untagged
@@ -135794,6 +136167,57 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.72, y: 0.76}
   m_EdgeRadius: 0
+--- !u!114 &1858344837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1858344832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8c95326cbb802e1ca2977f35c06d9fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Honeywick.VillageRoamer
+  range:
+    serializedVersion: 2
+    x: -0.68
+    y: -1.4
+    width: 2.15
+    height: 1.8
+  speed: 0.71
+  restSeconds: {x: 1.4, y: 4.2}
+  greetingDistance: 1.85
+  art: {fileID: 1351108357}
+  player: {fileID: 844132892}
+  poses: {fileID: 11400000, guid: 0ed575a7be2b400bcbd50adf168956aa, type: 2}
+--- !u!50 &1858344838
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1858344832}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &1860422774
 GameObject:
   m_ObjectHideFlags: 0

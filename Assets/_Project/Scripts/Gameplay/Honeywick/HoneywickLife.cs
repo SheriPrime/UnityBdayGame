@@ -2,14 +2,14 @@ using UnityEngine;
 
 namespace Honeywick
 {
-    // Idle movement stays on the pixel grid. Only the artwork moves, never interaction zones.
+    // Ambient village animation. VillageRoamer handles walking and idle poses.
     public sealed class HoneywickLife : MonoBehaviour
     {
         public Transform sails, player;
         public Transform[] residents, smoke, spray, butterflies;
         public Rect village = new Rect(14,-21,36,29);
         public bool Visiting => player && (village.Contains(player.position) || new Rect(49.5f,-11,4,2).Contains(player.position));
-        Vector3[] rest, stacks, jets, flowers;
+        Vector3[] stacks, jets, flowers;
 
         static Vector3[] Positions(Transform[] objects)
         {
@@ -19,7 +19,7 @@ namespace Honeywick
         }
         void Awake()
         {
-            rest=Positions(residents);stacks=Positions(smoke);
+            stacks=Positions(smoke);
             jets=Positions(spray);flowers=Positions(butterflies);
         }
         static float Snap(float x)=>Mathf.Round(x*16)/16;
@@ -28,12 +28,6 @@ namespace Honeywick
             if(!player||player.position.x<4)return;
             float t=Time.time;
             sails.localRotation=Quaternion.Euler(0,0,-Mathf.Floor(t*12)*3);
-            for(int i=0;i<residents.Length;i++)
-            {
-                var p=rest[i];
-                p.y+=Mathf.Sin(i*2+t*3)>.3f?1f/16:0;
-                residents[i].localPosition=p;
-            }
             for(int i=0;i<smoke.Length;i++)
             {
                 float a=Mathf.Repeat(t*.56f+i*.34f,1);

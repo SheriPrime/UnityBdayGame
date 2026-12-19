@@ -115,6 +115,7 @@ namespace CocoaCave
             Trigger(f.gameObject,2,2);
             var body=f.gameObject.AddComponent<CapsuleCollider2D>();
             body.size=new Vector2(.78f,1.04f);body.offset=Vector2.up*.125f;
+            VillageRoamerEditor.Configure(f.gameObject,GameObject.FindWithTag("Player").transform);
             var menus=Prefab("Assets/_Project/Prefabs/UI/MilkMoonMenus.prefab");
             menus.transform.SetParent(cow.panel.transform.parent.parent,false);
             f.panel=menus.GetComponentInChildren<MilkMoon.ModalPanel>(true);

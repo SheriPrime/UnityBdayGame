@@ -70,6 +70,7 @@ namespace StormRoofRun
                 var trigger=portrait.gameObject.AddComponent<BoxCollider2D>();
                 trigger.size=new Vector2(3.5f,3.5f);trigger.isTrigger=true;
                 director.neighbour=portrait;
+                VillageRoamerEditor.Configure(portrait.gameObject,GameObject.FindWithTag("Player").transform);
             }
             director.library=lib;director.loader=loader;
             EditorSceneManager.MarkSceneDirty(village);EditorSceneManager.SaveScene(village);

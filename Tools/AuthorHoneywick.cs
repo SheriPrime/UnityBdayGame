@@ -421,6 +421,7 @@ namespace Honeywick
             residents.Add(art.transform);
             Box(go,.72f,.76f,0);
             Talk(go,id,name,lines,sprites[id]);
+            VillageRoamerEditor.Configure(go,GameObject.FindWithTag("Player").transform);
         }
         static void Terrain()
         {
