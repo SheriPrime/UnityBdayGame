@@ -104,6 +104,12 @@ The project uses Unity's 2D Universal Render Pipeline, Tilemaps, Cinemachine, Te
 
 Keep Unity's `.meta` files with their assets. Some shared scripts, prefabs, and source art still live outside `Assets/_Project`. The [Python path helper](Tools/AssetPaths.py) and [Unity editor path helper](Assets/_Project/Scripts/Editor/ProjectAssetPaths.cs) map logical asset names to files.
 
+### Village walking areas
+
+In EnterLobby, select a villager such as Pip and enable Scene view Gizmos. Drag the green rectangle edges or edit **Village Roamer → Range**. The area uses offsets from the character's saved position, which is also their home. Each walker takes short trips, pauses and returns home. Adjust **Speed**, **Rest Seconds** and **Greeting Distance** per character.
+
+Use **Animation preview** in the Village Roamer Inspector to see idle and directional walk cycles outside Play Mode. The **Poses** asset holds each character's frames and stride length in world units. The hen uses the same side-view waddle in every direction. To regenerate the artwork after editing the original sprites, run `AuthorVillagePoses.Bake` from `Tools/AuthorVillagePoses.cs` with the saved EnterLobby scene open.
+
 ### Run the checks
 
 From the repository root, use the .NET 8 SDK to run the three standalone test executables. Their assertions run through `dotnet run`.
