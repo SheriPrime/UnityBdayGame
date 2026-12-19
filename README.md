@@ -48,6 +48,14 @@ A cozy 2D adventure built with Unity, where a small cat explores a village, tend
 
 The build settings include the menu, village lobby, home, Milk Moon, Cocoa Cave, and Storm Roof Run.
 
+### Optional Linux launcher for AngieBar users
+
+On GNOME, AngieBar's periodic status refresh can delay frame presentation. If you see these pauses, copy [the launcher](Tools/Play-WISS-with-AngieBar-paused.sh) next to `WISS.x86_64` and run `./Play-WISS-with-AngieBar-paused.sh`. The launcher temporarily pauses AngieBar for the desktop session while WISS runs. It leaves an already disabled extension alone. The ordinary executable never changes desktop settings.
+
+For Play Mode, open the project in Unity, then run `./Tools/Play-WISS-with-AngieBar-paused.sh --editor` from the repository with Unity CLI and Pipeline connected. Keep the terminal open until you stop Play Mode.
+
+The launcher uses a systemd user service to restore the extension on exit, including after a crash. Use one session at a time. If the desktop session itself ends unexpectedly, run `gnome-extensions enable AngieBar@garrati.com` after logging back in.
+
 ## Controls
 
 | Action | Control |
