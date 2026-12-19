@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6a85f1c8059845659fbde6694bb1ede, type: 3}
+  m_Name: Round3
+  m_EditorClassIdentifier: Assembly-CSharp::SunriseNest.RoundDefinition
+  title: Passing clouds
+  seconds: 90
+  sweepDegrees: 26
+  baseAngle: -91
+  warmSeconds: 3
+  minLight: 0.05
+  travelLimit: 2
+  mirrorLength: 1.5
+  eggRadius: 0.55
+  jarRadius: 0.6
+  reflectivity: 0.9
+  windowOrigin: {x: -0.6, y: 2.5}
+  eggs:
+  - {x: -10.15, y: -0.714}
+  - {x: -2.05, y: -5.65}
+  - {x: 4.5, y: -5.757}
+  - {x: 8.95, y: -0.714}
+  mirrors:
+  - position: {x: -5.65, y: 4.65}
+    startAngle: 45
+  - position: {x: -8, y: 4.65}
+    startAngle: 60
+  - position: {x: -10.35, y: 4.65}
+    startAngle: 120
+  jars:
+  - position: {x: 5.65, y: 4.65}
+    splitDegrees: 30
+  - position: {x: 8, y: 4.65}
+    splitDegrees: 30
+  - position: {x: 10.35, y: 4.65}
+    splitDegrees: 30
+  blockers:
+  - serializedVersion: 2
+    x: -6.8
+    y: -0.01
+    width: 2
+    height: 1.5
+  cloudEvents:
+  - start: 14
+    duration: 4
+    strength: 0.35
+    warnSeconds: 1.5
+  - start: 39
+    duration: 4
+    strength: 0.35
+    warnSeconds: 1.5
+  - start: 65
+    duration: 4
+    strength: 0.35
+    warnSeconds: 1.5

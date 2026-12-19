@@ -1,0 +1,116 @@
+[
+  {
+    "name": "harp_c4",
+    "samples": 57600,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "harp_d4",
+    "samples": 57600,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "harp_e4",
+    "samples": 57600,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "harp_g4",
+    "samples": 57600,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "harp_a4",
+    "samples": 57600,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "mirror_turn",
+    "samples": 12960,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "prism_split",
+    "samples": 12960,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "egg_crack",
+    "samples": 12960,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "hatch_chime",
+    "samples": 62208,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "chick_peep_a",
+    "samples": 12960,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "chick_peep_b",
+    "samples": 12960,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "round_clear",
+    "samples": 62208,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "ui_click",
+    "samples": 12960,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "ui_confirm",
+    "samples": 12960,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "cloud_whoosh",
+    "samples": 96000,
+    "channels": 2,
+    "loop": false
+  },
+  {
+    "name": "sn_morning_base",
+    "samples": 2194286,
+    "channels": 2,
+    "loop": true
+  },
+  {
+    "name": "sn_morning_pad",
+    "samples": 2194286,
+    "channels": 2,
+    "loop": true
+  },
+  {
+    "name": "sn_morning_chimes",
+    "samples": 2194286,
+    "channels": 2,
+    "loop": true
+  },
+  {
+    "name": "coop_morning_loop",
+    "samples": 960000,
+    "channels": 2,
+    "loop": true
+  }
+]

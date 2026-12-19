@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a72ea2082a7cbe1ad97d3faa9ba082a4, type: 3}
+  m_Name: SunriseLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::SunriseNest.SunriseLibrary
+  rounds:
+  - {fileID: 11400000, guid: 3e1ecc5d7dc783a5c9d1e63c708cc367, type: 2}
+  - {fileID: 11400000, guid: 25414260ceb653f398643b69d0f389fc, type: 2}
+  - {fileID: 11400000, guid: 90e8e182f9c9a859483460425bdd239e, type: 2}
+  textures:
+  - {fileID: 2800000, guid: ab40d81c4ef64abe3b1a641147657eeb, type: 3}
+  - {fileID: 2800000, guid: 6cd36e7119ba5ffd5a6ce9bf49b7e4f7, type: 3}
+  - {fileID: 2800000, guid: 6b170695820fbbb2496bb16285bf58a2, type: 3}
+  - {fileID: 2800000, guid: f72d23071e65cf48cbdfaaf7a2690fa7, type: 3}
+  - {fileID: 2800000, guid: 12217bc98041a9afab155f2d84cca4c2, type: 3}
+  - {fileID: 2800000, guid: af5f8480faa98522f956a5a501ac8002, type: 3}
+  - {fileID: 2800000, guid: ecc00af677e6bc98c84943000168a066, type: 3}
+  - {fileID: 2800000, guid: 36033a906ff59cbd7b62bff7ed513fd4, type: 3}
+  - {fileID: 2800000, guid: b2413cd5a86c46ccfab880a65de308fb, type: 3}
+  - {fileID: 2800000, guid: 24707aafa0edd10159a766e3add9ea08, type: 3}
+  - {fileID: 2800000, guid: a9701f2404c62ecbb9d1b51b7e60fe54, type: 3}
+  - {fileID: 2800000, guid: 71418ef86c9e7c020899f194ab67af47, type: 3}
+  - {fileID: 2800000, guid: e9c9d7bbeebdbe4aaa38b8117886366b, type: 3}
+  - {fileID: 2800000, guid: 9bb8da1e9c8036b1c9e48b65cd3323bf, type: 3}
+  - {fileID: 2800000, guid: 04f9f467004f9657f9a9331e6f9f5fb8, type: 3}
+  - {fileID: 2800000, guid: 752ca418a8fe9bbb08f7126cb341f32e, type: 3}
+  - {fileID: 2800000, guid: 15a20b532d651014d8af71c88b9b3969, type: 3}
+  - {fileID: 2800000, guid: 99be5c225de99396da0cbca553cee915, type: 3}
+  - {fileID: 2800000, guid: cbc5a0c5edea069f7b7daadf33373fb5, type: 3}
+  - {fileID: 2800000, guid: d4b22155f6968f9a886064208578ce2c, type: 3}
+  - {fileID: 2800000, guid: b04906609b639bc60ad0bfe50679b88f, type: 3}
+  - {fileID: 2800000, guid: 6b4894af8b960ef59a9f0f9d025446d7, type: 3}
+  - {fileID: 2800000, guid: e021ebbc86f0f4799939e29c9928c369, type: 3}
+  - {fileID: 2800000, guid: 23cd92da0b2b2f24ca15ffff04c25ad8, type: 3}
+  - {fileID: 2800000, guid: a89be8e69d1ee39b3a3bf4cb64f4c281, type: 3}
+  clips:
+  - {fileID: 8300000, guid: ca304da5648f83840afa8100010fac35, type: 3}
+  - {fileID: 8300000, guid: 6a059f9a7177c86298fba23ec099467e, type: 3}
+  - {fileID: 8300000, guid: 6299b7481727a01ceaf4e6776b41104b, type: 3}
+  - {fileID: 8300000, guid: 9b91becefa760ee72a446fb7e8b4ee7c, type: 3}
+  - {fileID: 8300000, guid: b14ac7374c86cde09ace4c7c4ed73c27, type: 3}
+  - {fileID: 8300000, guid: bd35904e6dd9e7904b99f39ea65fa708, type: 3}
+  - {fileID: 8300000, guid: 539f34e26014e23dea29bc6c8befd419, type: 3}
+  - {fileID: 8300000, guid: 5f736f0ac9471710eb8c5bb9e0d53f56, type: 3}
+  - {fileID: 8300000, guid: ad78ba47748c4feff9d133bca1237d43, type: 3}
+  - {fileID: 8300000, guid: d06fa6c1733b4844d978e07140024ca9, type: 3}
+  - {fileID: 8300000, guid: fc77551d9db7920bea43c73d5cae3086, type: 3}
+  - {fileID: 8300000, guid: 50302921d354e99e4a5c57bdd89475ca, type: 3}
+  - {fileID: 8300000, guid: 92dff5e2272e3f53d8b5cd04a7961d65, type: 3}
+  - {fileID: 8300000, guid: c3066b78ac2ecfd2b86dc5f83a4eb125, type: 3}
+  - {fileID: 8300000, guid: c59d89667fd88bca5aef935cd942a884, type: 3}
+  - {fileID: 8300000, guid: 9e64878e429b7c08f85b70a8e96c0b39, type: 3}
+  - {fileID: 8300000, guid: f0595d9b885166406837a73b187dbe6a, type: 3}
+  - {fileID: 8300000, guid: eb35383b31add7789b96df7e85df25f1, type: 3}
+  - {fileID: 8300000, guid: fa345e6b22ab12fde92bf93d88d2fab5, type: 3}
+  shared: {fileID: 11400000, guid: 2f72ba44686db9c8b8a611ebdec6a4d1, type: 2}
+  lightMaterial: {fileID: 2100000, guid: c1ec2d4c36a96e00eb2d951b09b88fc4, type: 2}
+  eggId: 1
+  rewards: 01000000020000000300000004000000i
+  reach: 1.4
+  repeatDelay: 0.35
+  repeatRate: 4

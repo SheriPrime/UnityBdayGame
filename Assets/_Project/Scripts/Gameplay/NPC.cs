@@ -18,8 +18,8 @@ public class NPC : MonoBehaviour, IInteractable
     private Coroutine lineRoutine;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetActive() => Active = null;
-    public string GetInteractPrompt() => "Press E to talk";
-    public void Interact()
+    public virtual string GetInteractPrompt() => "Press E to talk";
+    public virtual void Interact()
     {
         if (GameplayState.MenuOpen || GameplayState.Transitioning || Active != null && Active != this) return;
         if (dialogue == null || dialogue.LineCount == 0) { Travel(); return; }

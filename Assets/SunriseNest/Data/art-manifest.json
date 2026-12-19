@@ -1,0 +1,396 @@
+{
+  "palette": [
+    "#4A2F27",
+    "#F2C14E",
+    "#8DB580",
+    "#FFF8EE",
+    "#F9E3B4",
+    "#C99A2E",
+    "#7A5A4E",
+    "#5C4E92",
+    "#A9D3DC",
+    "#C9D3D6",
+    "#E8B96A",
+    "#8A6A4A",
+    "#6E5236",
+    "#8FB4CC",
+    "#DDEBEF"
+  ],
+  "assets": [
+    {
+      "name": "coop_room",
+      "size": [
+        480,
+        270
+      ],
+      "frame": [
+        480,
+        270
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "window_frame",
+      "size": [
+        96,
+        72
+      ],
+      "frame": [
+        96,
+        72
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "window_sky_cool",
+      "size": [
+        1,
+        72
+      ],
+      "frame": [
+        1,
+        72
+      ],
+      "kind": "sky",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "window_sky_gold",
+      "size": [
+        1,
+        72
+      ],
+      "frame": [
+        1,
+        72
+      ],
+      "kind": "sky",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "nest",
+      "size": [
+        48,
+        28
+      ],
+      "frame": [
+        48,
+        28
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "nest_front",
+      "size": [
+        48,
+        28
+      ],
+      "frame": [
+        48,
+        28
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "egg_sheet",
+      "size": [
+        96,
+        20
+      ],
+      "frame": [
+        16,
+        20
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "chick_sheet",
+      "size": [
+        64,
+        16
+      ],
+      "frame": [
+        16,
+        16
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "hen_sheet",
+      "size": [
+        192,
+        32
+      ],
+      "frame": [
+        32,
+        32
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "hen_portrait",
+      "size": [
+        32,
+        32
+      ],
+      "frame": [
+        32,
+        32
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "mirror_sheet",
+      "size": [
+        768,
+        32
+      ],
+      "frame": [
+        32,
+        32
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "mirror_outline_sheet",
+      "size": [
+        768,
+        32
+      ],
+      "frame": [
+        32,
+        32
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "prism_jar",
+      "size": [
+        24,
+        32
+      ],
+      "frame": [
+        24,
+        32
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "hay_bale",
+      "size": [
+        32,
+        24
+      ],
+      "frame": [
+        32,
+        24
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "hatch_puff",
+      "size": [
+        120,
+        24
+      ],
+      "frame": [
+        24,
+        24
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "jar_glint",
+      "size": [
+        32,
+        8
+      ],
+      "frame": [
+        8,
+        8
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "dust_mote",
+      "size": [
+        6,
+        3
+      ],
+      "frame": [
+        3,
+        3
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "feather",
+      "size": [
+        15,
+        3
+      ],
+      "frame": [
+        5,
+        3
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "sun_disc",
+      "size": [
+        24,
+        24
+      ],
+      "frame": [
+        24,
+        24
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "ui_sun_bar_frame",
+      "size": [
+        100,
+        8
+      ],
+      "frame": [
+        100,
+        8
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "ui_sun_bar_fill",
+      "size": [
+        100,
+        8
+      ],
+      "frame": [
+        100,
+        8
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "ui_egg_icon",
+      "size": [
+        12,
+        12
+      ],
+      "frame": [
+        12,
+        12
+      ],
+      "kind": "pixel",
+      "alpha": "binary",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "window_light_pool",
+      "size": [
+        64,
+        64
+      ],
+      "frame": [
+        64,
+        64
+      ],
+      "kind": "glow",
+      "alpha": "stepped",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "cloud_shadow",
+      "size": [
+        128,
+        64
+      ],
+      "frame": [
+        128,
+        64
+      ],
+      "kind": "glow",
+      "alpha": "stepped",
+      "border": 0,
+      "ppu": 16
+    },
+    {
+      "name": "beam_tile",
+      "size": [
+        8,
+        16
+      ],
+      "frame": [
+        8,
+        16
+      ],
+      "kind": "pixel",
+      "alpha": "stepped",
+      "border": 0,
+      "ppu": 16
+    }
+  ]
+}

@@ -71976,7 +71976,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1234372066}
+      - m_Target: {fileID: 1234372071}
         m_TargetAssemblyTypeName: NPC, Assembly-CSharp
         m_MethodName: closeButton
         m_Mode: 1
@@ -91325,9 +91325,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1234372069}
   - component: {fileID: 1234372068}
-  - component: {fileID: 1234372066}
   - component: {fileID: 1234372065}
   - component: {fileID: 1234372070}
+  - component: {fileID: 1234372071}
   m_Layer: 0
   m_Name: chicken
   m_TagString: Untagged
@@ -91432,27 +91432,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &1234372066
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1234372064}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27ec903599ff3752cbc63ddcf93f00ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC
-  dialogue: {fileID: 11400000, guid: 96a944fda80a41169bf1b04a15af68a0, type: 2}
-  dialogueUI: {fileID: 1763016296}
-  dialogueText: {fileID: 961700237}
-  nameText: {fileID: 725397945}
-  npcPortrait: {fileID: 1095607030}
-  playerPortrait: {fileID: 7595986285605212588, guid: fb8be8f44e689b60393bc6460206b48b, type: 3}
-  sceneToLoad: 
-  levelLoader: {fileID: 1778421070017973570}
-  audioSource: {fileID: 1234372065}
 --- !u!212 &1234372068
 SpriteRenderer:
   serializedVersion: 3
@@ -91574,6 +91553,29 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.739419, y: 1.7341766}
   m_EdgeRadius: 0
+--- !u!114 &1234372071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234372064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 854bba8d5463badf4b021aa0ecff9744, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SunriseNest.HenInteractable
+  dialogue: {fileID: 0}
+  dialogueUI: {fileID: 1763016296}
+  dialogueText: {fileID: 961700237}
+  nameText: {fileID: 725397945}
+  npcPortrait: {fileID: 1095607030}
+  playerPortrait: {fileID: 7595986285605212588, guid: fb8be8f44e689b60393bc6460206b48b, type: 3}
+  sceneToLoad:
+  levelLoader: {fileID: 1778421070017973570}
+  audioSource: {fileID: 1234372065}
+  library: {fileID: 11400000, guid: 3ee84b79ccaf98bdc8d2c94621ec00fe, type: 2}
+  panel: {fileID: 1729847935}
 --- !u!1 &1235159022
 GameObject:
   m_ObjectHideFlags: 0
