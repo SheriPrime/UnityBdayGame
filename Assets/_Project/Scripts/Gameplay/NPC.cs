@@ -45,11 +45,12 @@ public class NPC : MonoBehaviour, IInteractable
     {
         isTyping = true;
         int count = dialogueText.textInfo.characterCount;
+        float delay = dialogue.typingSpeed * SettingsPanel.DialogueDelayMultiplier;
         for (int i = 1; i <= count; i++)
         {
             dialogueText.maxVisibleCharacters = i;
             if (audioSource != null && dialogue.typingSound != null) { audioSource.pitch = dialogue.voicePitch; audioSource.PlayOneShot(dialogue.typingSound); }
-            if (dialogue.typingSpeed > 0) yield return new WaitForSecondsRealtime(dialogue.typingSpeed);
+            if (delay > 0) yield return new WaitForSecondsRealtime(delay);
         }
         isTyping = false;
         if (line.autoAdvance)

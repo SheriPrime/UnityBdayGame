@@ -8,6 +8,7 @@ public class MenuController : MonoBehaviour
 {
     public GameObject menuUI;
     public TabController tabs;
+    public SettingsPanel settings;
     public SaveController saver;
     public LevelLoader loader;
     public GameObject pauseOptions, quitConfirmation;
@@ -56,7 +57,7 @@ public class MenuController : MonoBehaviour
         if (paused)
         {
             if (quitConfirmation.activeSelf) CancelQuit();
-            else Resume();
+            else if (!settings.HandleCancel()) Resume();
             return;
         }
 
