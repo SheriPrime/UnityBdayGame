@@ -123,15 +123,45 @@ public static class GameplayRegressionChecks
         CheckSaveMigration();
         CheckBackupRecovery();
         CheckWorldClock();
+        CheckSunriseNest();
         CheckDialogue();
         CheckAssets();
         Debug.Log("Wissgame regression checks passed: inventory capacity/atomicity/swaps/restore, legacy saves, backup recovery, dialogue migration, asset wiring.");
     }
 
+    public static void CheckSunriseNest()
+    {
+        for(int version=0;version<5;version++)
+        {
+            string json="{\"version\":"+version+",\"inventoryItems\":[]}";
+            Require(SaveFileStore.TryDeserialize(json,out var old) && old.version==5 &&
+                    old.sunrise.lastRewardDay==-1 && old.sunrise.completed.Count==0, "Hen save migration "+version);
+        }
+        var save=new SaveData();
+        var record=save.sunrise;
+        int[] tiers={1,2,3,4};
+        for(int i=0;i<=9;i++)
+            Require(record.Complete("test"+i,i,9,i,false,tiers)==i/3+1,"Hatch tier "+i);
+        Require(record.Complete("test9",9,9,10,false,tiers)==0 &&
+                record.Complete("other",9,9,9,false,tiers)==0 &&
+                record.Complete("practice",9,9,10,true,tiers)==0 && record.lastRewardDay==9,"Exactly one gift per morning");
+        var model=new InventoryModel(1);
+        model.TryAdd(1,99,99);
+        Require(record.Fits(model,1,99)==0,"Full bag keeps eggs pending");
+        model.TryRemoveItem(1,2);
+        Require(record.Fits(model,1,99)==2,"Partial stack delivery");
+        Require(SaveFileStore.TryDeserialize(JsonUtility.ToJson(save),out var copy) &&
+                copy.sunrise.pending==record.pending && copy.sunrise.completed.Count==10 && copy.sunrise.bestHatched==9,"Hen save round trip");
+        Require(EditorBuildSettings.scenes.Any(s=>s.enabled && s.path.EndsWith("/SunriseNest.unity")) &&
+                !EditorBuildSettings.scenes.Any(s=>s.path.Contains("FlappyBird")) &&
+                !File.ReadAllText("Assets/_Project/Scenes/EnterLobby.unity").Contains("sceneToLoad: FlappyBird") &&
+                typeof(NPC).Assembly.GetType("movementChicken")==null,"Village hen scene replacement");
+    }
+
     public static void CheckWorldClock()
     {
         Require(SaveFileStore.TryDeserialize("{\"version\":3,\"inventoryItems\":[]}", out var old)
-            && old.version == 4 && old.worldClock.started && old.worldClock.day == 0
+            && old.version == 5 && old.worldClock.started && old.worldClock.day == 0
             && old.worldClock.cycleSeconds == 20 && old.worldClock.lastMoonNight == -1, "Version 3 clock migration");
         old.worldClock.day = old.worldClock.lastMoonNight = 3;
         old.worldClock.cowHintShown = true;
@@ -170,7 +200,7 @@ public static class GameplayRegressionChecks
     {
         const string legacy = "{\"playerPosition\":{\"x\":2,\"y\":3,\"z\":0},\"mapBoundary\":\"Farm\",\"inventoryItems\":[{\"itemID\":3,\"slotIndex\":0}]}";
         Require(SaveFileStore.TryDeserialize(legacy, out var data), "Legacy save loads");
-        Require(data.version == 4 && data.inventoryItems[0].quantity == 1, "Legacy quantity migrates");
+        Require(data.version == 5 && data.inventoryItems[0].quantity == 1, "Legacy quantity migrates");
         Require(data.scenes[0].scene == "EnterLobby" && data.scenes[0].playerPosition.x == 2, "Legacy location migrates");
         Require(!SaveFileStore.TryDeserialize("{}", out _), "Incomplete save rejected");
         Require(!SaveFileStore.TryDeserialize("{\"version\":999,\"inventoryItems\":[]}", out _), "Future schema protected");
