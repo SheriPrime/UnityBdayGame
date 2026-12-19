@@ -31,11 +31,11 @@ The furnace at home needs **one wood** for fuel and **one each of wheat, milk, e
 | --- | --- |
 | Wood | Face a tree and press **F** to chop. Pick up the wood it drops. |
 | Wheat | Head east to Honeywick and spend some time exploring. When the storm arrives, repair roofs to earn seeds. Press **E** at tilled soil to plant, then again when the wheat is ripe. |
-| Egg | Buy one for **2 coins** at Honeywick's farm stall. If you're short on coins, the bakery pays **2 coins** for one wheat. |
+| Egg | Talk to the hen during Dawn or Day to earn eggs in **Sunrise Nest**, or buy one for **2 coins** at Honeywick's farm stall. |
 | Milk | Cross the bridge west of the house at night. Follow the west fork to the crescent sign, offer the cow **1–3 wheat**, and finish a song in **Milk Moon**. |
 | Chocolate | Take the north fork after the same bridge. Accept the forager's request, enter the cave at the lantern, and return with **10 cocoa pods** for **2 pieces of chocolate**. |
 
-**Save some wheat for the cake.** If you're starting with no coins and feeding the cow one wheat, you'll need three wheat in total. Sell one, offer one, and keep one.
+**Save some wheat for the cake.** If you're buying an egg with no starting coins and feeding the cow one wheat, you'll need three wheat in total. Sell one, offer one, and keep one.
 
 Back home, press **E** at the furnace. If you're missing ingredients, the fire stays lit and the prompt lists what you still need. Once baking starts, wait **30 seconds** and press **E** again to collect the cake.
 
@@ -46,6 +46,12 @@ Back home, press **E** at the furnace. If you're missing ingredients, the fire s
 - **Milk Moon** — Match the directions as fireflies reach the rings. Hold long notes or enable **Tap-only**. **Relaxed timing** gives you a wider window. Once you return to the village, the cow sleeps until the next night.
 
 ![Milk Moon rhythm game with four direction rings beneath the moon](Exports/MilkMoon/milkmoon-native-final.png)
+
+### Sunrise Nest
+
+Talk to the hen with **E** during Dawn or Day. Drag mirrors and water prisms from the shelves onto the floor. Each prism splits a beam in two. Right-click a mirror to rotate it, or turn it with **E/Q** while carrying it or standing nearby. You can reposition any piece. Keep **every egg lit together** for three seconds to hatch the whole round. Losing a beam resets the shared progress. Clouds slow it down.
+
+The three rounds give you one, two and three of each piece to light two, three and four nests respectively. The first completed visit each morning earns 1–4 eggs. Hatch 3, 6 or all 9 chicks to earn the next tier. Extra visits are for practice. Eggs that don't fit wait until you make room. Leaving early preserves your chance to earn eggs.
 
 ### Time and rest
 
@@ -67,7 +73,10 @@ Press **E** beside the bed to rest until night, or until morning if it's already
 | Storm Roof Run | Jump | **Space**, **W**, or **↑** |
 | Storm Roof Run | Repair | Press **A**, **S**, **D**, or **F** as prompted |
 | Milk Moon | Tap or hold a direction | **WASD** or arrow keys |
-| Milk Moon and Storm Roof Run | Pause | **Esc** |
+| Sunrise Nest | Drag a piece or rotate a mirror | Left drag or right-click |
+| Sunrise Nest | Pick a piece, move, fine-tune, place or cancel | **Tab**, **WASD** or arrows, **Left Shift**, **Enter**, **Esc** |
+| Sunrise Nest | Turn clockwise or counterclockwise | **E**, **Q** |
+| Milk Moon, Sunrise Nest and Storm Roof Run | Pause | **Esc** |
 
 In the village, open **Settings** from the pause menu to adjust volume, fullscreen mode, resolution, night brightness, and dialogue speed. You can also review the controls or reset preferences there.
 
@@ -75,17 +84,19 @@ In the village, open **Settings** from the pause menu to adjust volume, fullscre
 
 Use the **Player** tab in the village pause menu to resume, save, return to the main menu, or save and quit. If saving fails, the game stays open so you can try again.
 
+- Save version 5 adds Sunrise Nest progress and pending eggs. Older saves migrate automatically.
 - Progress is stored in `savefile.json` under Unity's `Application.persistentDataPath`. The rolling backup is `savefile.json.bak`.
 - A damaged primary save can recover from the backup. A missing primary starts a fresh game.
 - Confirming **New Game** archives the previous save with a timestamp and a `.previous` suffix.
 
 ## Development
 
-The project uses Unity's 2D Universal Render Pipeline, Tilemaps, Cinemachine, TextMesh Pro, and the Input System. See the [package manifest](Packages/manifest.json) for dependencies and [Build Settings](ProjectSettings/EditorBuildSettings.asset) for the six enabled scenes in launch order.
+The project uses Unity's 2D Universal Render Pipeline, Tilemaps, Cinemachine, TextMesh Pro, and the Input System. See the [package manifest](Packages/manifest.json) for dependencies and [Build Settings](ProjectSettings/EditorBuildSettings.asset) for the seven enabled scenes in launch order.
 
 | Location | Contents |
 | --- | --- |
 | [Scenes](Assets/_Project/Scenes) | Title menu, village, home, Milk Moon, Cocoa Cave, and Roof Run |
+| [Sunrise Nest](Assets/SunriseNest/ASSETS.md) | Coop scene, rounds, sprite sheets, sound and puzzle logic |
 | [Scripts](Assets/_Project/Scripts) | Core systems, gameplay, UI, ScriptableObject definitions, and editor tools |
 | [Art](Assets/_Project/Art) · [Audio](Assets/_Project/Audio) · [UI](Assets/_Project/UI) | Sprites, tile palettes, animation, materials, music, effects, and fonts |
 | [Data](Assets/_Project/Data) · [Prefabs](Assets/_Project/Prefabs) · [Settings](Assets/_Project/Settings) | Dialogue, manifests, resource catalogs, reusable objects, input, and rendering |
@@ -95,11 +106,12 @@ Keep Unity's `.meta` files with their assets. Some shared scripts, prefabs, and 
 
 ### Run the checks
 
-From the repository root, use the .NET 8 SDK to run the two standalone test executables. Their assertions run through `dotnet run`.
+From the repository root, use the .NET 8 SDK to run the three standalone test executables. Their assertions run through `dotnet run`.
 
 ```sh
 dotnet run --project Tests/InventoryModel/InventoryModel.Tests.csproj
 dotnet run --project Tests/DayNight/DayNight.Tests.csproj
+dotnet run --project Tests/SunriseNest
 ```
 
 In the Unity Editor, choose **Tools → Wissgame → Run Regression Checks** to check inventory, save migration, backup recovery, dialogue, and asset references. For Play Mode automation, set the Editor session key `Wissgame.TestSavePath` to a fresh temporary save path before entering Play Mode. Check the relevant script in [Tools](Tools) for its required filename and starting scene.
@@ -109,6 +121,7 @@ In the Unity Editor, choose **Tools → Wissgame → Run Regression Checks** to 
 The validators use Python 3, Pillow, NumPy, and SoundFile. The cave checks also require `ffmpeg` and `ffprobe` on your PATH.
 
 ```sh
+python3 Tools/ValidateSunriseNestAssets.py
 python3 Tools/ValidateDayNightAssets.py
 python3 Tools/ValidateMilkMoonAssets.py
 python3 Tools/ValidateCocoaCaveAssets.py
