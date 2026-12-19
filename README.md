@@ -1,164 +1,118 @@
-# Wissgame
+# WISS — A Birthday Wish
 
-> **Under construction:** This game is not completed yet and is actively being developed.
+A little cat wakes up on their birthday craving chocolate cake for breakfast. The stove is cold, the cupboards are bare, and there are four empty chairs at the table. Time to head into town.
 
-A cozy 2D adventure built with Unity, where a small cat explores a village, tends crops, completes mini-games, and helps friends along the way.
+WISS is a pixel-art adventure in active development. Grow wheat, repair roofs in Honeywick, follow fireflies through a cave, and sing a cow to sleep under the moon.
 
-![Wissgame village preview](Exports/MilkMoon/milkmoon-village-final.png)
+![The village in WISS](Exports/MilkMoon/milkmoon-village-final.png)
 
+[Run the game](#run-the-game) · [First birthday cake](#your-first-birthday-cake) · [Controls](#controls) · [Saves](#saves) · [Development](#development)
 
-## Features
+## Run the game
 
-- **Village exploration** with tile-based maps, NPC dialogue, shops, and scene transitions
-- **Farming and inventory systems** with crop growth, harvesting, stacking, swapping, saving, and a 24-slot bag
-- **Chopping and item collection** for gathering resources and earning coins
-- **Milk Moon**: a relaxing rhythm mini-game with adjustable timing, hold notes, settings, rewards, and cow interactions
-- **Glowing Cave of Cocoa**: an atmospheric exploration quest with light management, collectible cocoa pods, fireflies, and a forager
-- **Honeywick**: a lively eastern village area with residents, a bakery and farm stall, and wheat/egg trading
-- **Storm Roof Run**: a stormy rooftop runner where you switch lanes, jump gaps, and hammer down repairs to earn wheat seeds
-- Persistent cross-scene saves, backup recovery, and player-position restoration
+You'll need Git, Unity Hub, and **Unity 6000.6.0f1**, the [version used by this project](ProjectSettings/ProjectVersion.txt).
 
-## Built with
+1. Clone the repository.
 
-- Unity `6000.6.0f1`
-- Universal Render Pipeline for 2D
-- Unity 2D Animation, Tilemap Extras, Input System, Cinemachine, and TextMesh Pro
-- C# gameplay and editor tooling
-
-## Getting started
-
-### Requirements
-
-- Unity Hub
-- Unity Editor `6000.6.0f1` or a compatible 6000.6 editor
-- Git
-
-### Open and run
-
-1. Clone the repository:
-
-   ```bash
+   ```sh
    git clone https://github.com/SheriPrime/wiss.git
    cd wiss
    ```
 
-2. Open the repository folder in Unity Hub using Unity `6000.6.0f1`.
-3. Open `Assets/_Project/Scenes/menu.unity`.
-4. Press **Play** in the Unity Editor.
+2. In Unity Hub, add the cloned folder containing `Assets`, `Packages`, and `ProjectSettings`. Open it with the editor version above.
+3. Wait for package installation, asset import, and script compilation to finish.
+4. Open [menu.unity](Assets/_Project/Scenes/menu.unity) and press **Play**. Choose **New Game** for the birthday opening or **Continue** to resume a save.
 
-The build settings include the menu, village lobby, home, Milk Moon, Cocoa Cave, and Storm Roof Run.
+## Your first birthday cake
 
-### Optional Linux launcher for AngieBar users
+The furnace at home needs **one wood** for fuel and **one each of wheat, milk, egg, and chocolate or a cocoa pod** for the cake.
 
-On GNOME, AngieBar's periodic status refresh can delay frame presentation. If you see these pauses, copy [the launcher](Tools/Play-WISS-with-AngieBar-paused.sh) next to `WISS.x86_64` and run `./Play-WISS-with-AngieBar-paused.sh`. The launcher temporarily pauses AngieBar for the desktop session while WISS runs. It leaves an already disabled extension alone. The ordinary executable never changes desktop settings.
+| What you need | Where to find it |
+| --- | --- |
+| Wood | Face a tree and press **F** to chop. Pick up the wood it drops. |
+| Wheat | Head east to Honeywick and spend some time exploring. When the storm arrives, repair roofs to earn seeds. Press **E** at tilled soil to plant, then again when the wheat is ripe. |
+| Egg | Buy one for **2 coins** at Honeywick's farm stall. If you're short on coins, the bakery pays **2 coins** for one wheat. |
+| Milk | Cross the bridge west of the house at night. Follow the west fork to the crescent sign, offer the cow **1–3 wheat**, and finish a song in **Milk Moon**. |
+| Chocolate | Take the north fork after the same bridge. Accept the forager's request, enter the cave at the lantern, and return with **10 cocoa pods** for **2 pieces of chocolate**. |
 
-For Play Mode, open the project in Unity, then run `./Tools/Play-WISS-with-AngieBar-paused.sh --editor` from the repository with Unity CLI and Pipeline connected. Keep the terminal open until you stop Play Mode.
+**Save some wheat for the cake.** If you're starting with no coins and feeding the cow one wheat, you'll need three wheat in total. Sell one, offer one, and keep one.
 
-The launcher uses a systemd user service to restore the extension on exit, including after a crash. Use one session at a time. If the desktop session itself ends unexpectedly, run `gnome-extensions enable AngieBar@garrati.com` after logging back in.
+Back home, press **E** at the furnace. If you're missing ingredients, the fire stays lit and the prompt lists what you still need. Once baking starts, wait **30 seconds** and press **E** again to collect the cake.
+
+### Around the village
+
+- **Storm Roof Run** — Change lanes to dodge obstacles, jump gaps, and hit the repair keys as they appear. The score target is 1,200. Repairing a larger share of the roofs you attempt earns more seeds.
+- **Glowing Cave of Cocoa** — Walk close to pods while they're inside your lantern's glow. Follow fireflies and stand near glowing mushrooms to replenish light. The forager offers extra hints if you're stuck.
+- **Milk Moon** — Match the directions as fireflies reach the rings. Hold long notes or enable **Tap-only**. **Relaxed timing** gives you a wider window. Once you return to the village, the cow sleeps until the next night.
+
+![Milk Moon rhythm game with four direction rings beneath the moon](Exports/MilkMoon/milkmoon-native-final.png)
+
+### Time and rest
+
+A full day lasts nine minutes after the opening. The clock pauses during conversations, menus, transitions, and mini-games. Home stays bright even when the village is dark.
+
+Press **E** beside the bed to rest until night, or until morning if it's already night. Resting advances the village clock without fast-forwarding crop growth or the furnace timer.
 
 ## Controls
 
-| Action | Control |
+| Where | Action | Input |
+| --- | --- | --- |
+| Village and cave | Move | **WASD** or arrow keys |
+| Village and home | Talk, advance dialogue, use doors, farm, or interact | **E** |
+| Village | Chop in the direction you're facing | **F** |
+| Village | Close dialogue or open and close the pause menu | **Esc** |
+| Inventory | Swap items between slots | Drag and drop |
+| Map | Pan, zoom, or return to your position | Drag, scroll, or use the center button |
+| Storm Roof Run | Switch lanes | **A / D** or **← / →** |
+| Storm Roof Run | Jump | **Space**, **W**, or **↑** |
+| Storm Roof Run | Repair | Press **A**, **S**, **D**, or **F** as prompted |
+| Milk Moon | Tap or hold a direction | **WASD** or arrow keys |
+| Milk Moon and Storm Roof Run | Pause | **Esc** |
+
+In the village, open **Settings** from the pause menu to adjust volume, fullscreen mode, resolution, night brightness, and dialogue speed. You can also review the controls or reset preferences there.
+
+## Saves
+
+Use the **Player** tab in the village pause menu to resume, save, return to the main menu, or save and quit. If saving fails, the game stays open so you can try again.
+
+- Progress is stored in `savefile.json` under Unity's `Application.persistentDataPath`. The rolling backup is `savefile.json.bak`.
+- A damaged primary save can recover from the backup. A missing primary starts a fresh game.
+- Confirming **New Game** archives the previous save with a timestamp and a `.previous` suffix.
+
+## Development
+
+The project uses Unity's 2D Universal Render Pipeline, Tilemaps, Cinemachine, TextMesh Pro, and the Input System. See the [package manifest](Packages/manifest.json) for dependencies and [Build Settings](ProjectSettings/EditorBuildSettings.asset) for the six enabled scenes in launch order.
+
+| Location | Contents |
 | --- | --- |
-| Move | `WASD` or arrow keys |
-| Jump (Storm Roof Run) | `Space` |
-| Interact / dialogue / lantern | `E` |
-| Chop | `F` |
-| Open or close menu | `Escape` |
-| Confirm UI actions | `Enter` or `Space` |
-| Navigate menu rows | Arrow keys, `Tab`, or `Shift+Tab` |
-| Milk Moon: hold directions | `W`, `A`, `S`, `D` or arrow keys |
-| Storm Roof Run: switch lanes | `A` / `D` or left / right arrow keys |
-| Storm Roof Run: jump | `W`, `Space`, or up arrow key |
-| Storm Roof Run: hammer repairs | `A`, `S`, `D`, `F` when prompted |
-| Storm Roof Run: pause | `Escape` |
+| [Scenes](Assets/_Project/Scenes) | Title menu, village, home, Milk Moon, Cocoa Cave, and Roof Run |
+| [Scripts](Assets/_Project/Scripts) | Core systems, gameplay, UI, ScriptableObject definitions, and editor tools |
+| [Art](Assets/_Project/Art) · [Audio](Assets/_Project/Audio) · [UI](Assets/_Project/UI) | Sprites, tile palettes, animation, materials, music, effects, and fonts |
+| [Data](Assets/_Project/Data) · [Prefabs](Assets/_Project/Prefabs) · [Settings](Assets/_Project/Settings) | Dialogue, manifests, resource catalogs, reusable objects, input, and rendering |
+| [Tools](Tools) · [Tests](Tests) | Asset generators, validators, Unity checks, and standalone regression suites |
 
-## Gameplay
+Keep Unity's `.meta` files with their assets. Some shared scripts, prefabs, and source art still live outside `Assets/_Project`. The [Python path helper](Tools/AssetPaths.py) and [Unity editor path helper](Assets/_Project/Scripts/Editor/ProjectAssetPaths.cs) map logical asset names to files.
 
-### Village
+### Run the checks
 
-Explore the lobby and home scenes, talk to NPCs, plant crops on tilled soil, harvest wheat, collect resources, and manage items in the inventory.
+From the repository root, use the .NET 8 SDK to run the two standalone test executables. Their assertions run through `dotnet run`.
 
-Cross east into **Honeywick** to meet its residents and use the market counters: sell wheat at the baker's counter (2 coins each) or buy eggs at the farm stall (2 coins each).
-
-### Day and night
-
-After the birthday opening, the village and home share a nine-minute cycle with 270 seconds of day, 60 of dusk, 150 of night and 60 of dawn. Menus, conversations, transitions and mini-games pause the clock. The home stays bright. Enable **Brighter nights** in the title settings for a lighter village.
-
-Press **E** beside the bed to rest until night or, at night, until morning. Resting at dawn takes you to the following night. Rest leaves crops and the furnace deadline unchanged.
-
-### Milk Moon
-
-Look for the crescent sign in the west meadow at night and offer ripe wheat to begin the rhythm mini-game. Match the incoming directions, hold long notes, and watch the cow's calm meter. Results can award milk and Moon Milk, while wheat is consumed when a run begins. You can sing again during the visit for another wheat per song. Once you return to the village, the cow sleeps until dawn and will be ready again next night.
-
-### Glowing Cave of Cocoa
-
-In the lobby, find the forager west of the house and accept her request. Enter the cave through the north fork, collect cocoa pods within the lantern's light, and recharge or escape as needed. Fireflies and glowing mushrooms help reveal the cave and restore light.
-
-### Storm Roof Run
-
-Dash across village rooftops during a storm. Switch lanes and jump gaps to keep your run going, then hammer each repair prompt with `A`, `S`, `D`, and `F` before its timer runs out. Finishing a run awards wheat seeds for planting back in the village, with better rewards for repairing most of the roofs you attempt.
-
-## Saving
-
-The game stores runtime progress in Unity's `Application.persistentDataPath` as `savefile.json`, with an automatic backup at `savefile.json.bak`.
-Version 4 saves track the phase time, day, opening gate, cow visit and night notice in `worldClock`. Version 3 saves start on day 0, 20 seconds into daytime.
-
-If the main save is missing, Play starts a new game with the birthday cutscene. A damaged main save can still recover from the backup. Finishing the opening or pressing Esc marks it as seen.
-
-In the Unity Editor, native Play Mode checks use a separate temporary save path and do not overwrite the player's save file.
-
-## Testing
-
-Run `dotnet run --project Tests/DayNight/DayNight.Tests.csproj` for standalone clock tests. In Unity, open a clean EnterLobby and use the Pipeline script runner with `Tools/CheckDayNight.cs` and entry `CheckDayNight.Run`. For the Play Mode loop, set the Editor SessionState key `Wissgame.TestSavePath` to a fresh temporary JSON path containing `daynight-` before entering Play Mode. Run `Tools/PlayCheckDayNight.cs` with entry `PlayCheckDayNight.Run`. The **Tools/Wissgame/Day-Night** menu provides phase jumps and normal, 10× and 60× speeds.
-
-Run the standalone inventory model checks with .NET 8:
-
-```bash
+```sh
 dotnet run --project Tests/InventoryModel/InventoryModel.Tests.csproj
+dotnet run --project Tests/DayNight/DayNight.Tests.csproj
 ```
 
-For Unity Play Mode regression checks:
+In the Unity Editor, choose **Tools → Wissgame → Run Regression Checks** to check inventory, save migration, backup recovery, dialogue, and asset references. For Play Mode automation, set the Editor session key `Wissgame.TestSavePath` to a fresh temporary save path before entering Play Mode. Check the relevant script in [Tools](Tools) for its required filename and starting scene.
 
-1. Open the project in Unity.
-2. Enter Play Mode.
-3. Run **Tools > Wissgame > Run Regression Checks**.
+### Validate generated assets
 
-Additional editor and scripted acceptance tools are available under `Tools/` and Unity's **Tools/Wissgame** menu, including authoring, checking, and Play Mode tools for Milk Moon, Cocoa Cave, Honeywick, and Storm Roof Run. The `Exports/MilkMoon` folder contains generated screenshots and validation reports.
+The validators use Python 3, Pillow, NumPy, and SoundFile. The cave checks also require `ffmpeg` and `ffprobe` on your PATH.
 
-## Project layout
-
-```text
-Assets/
-  _Project/
-    Scenes/               Village, home, menu and mini-games
-    Scripts/              Core, gameplay, UI, ScriptableObjects and Editor tools
-    Art/                  Sprites, animations, materials and tilemaps
-    Audio/                Music and sound effects
-    Data/                 Feature settings, dialogue, manifests and Resources
-    Prefabs/              Characters, items and UI
-    Settings/             Input, rendering and scene templates
-    UI/                   Fonts
-  Scripts/                Slot and UIManager
-  Prefabs/                Slot and dialogue panel
-  Sprites/                External packs and retained art
-Tests/
-  DayNight/               Standalone clock regression executable
-  InventoryModel/         Standalone inventory regression executable
-Tools/
-  *.cs                    Editor authoring, build, and acceptance utilities
-  *.py                    Deterministic asset generation and validation
-Exports/
-  MilkMoon/               Screenshots and validation reports
+```sh
+python3 Tools/ValidateDayNightAssets.py
+python3 Tools/ValidateMilkMoonAssets.py
+python3 Tools/ValidateCocoaCaveAssets.py
+python3 Tools/ValidateStormRoofRunAssets.py
 ```
 
-## Asset notes
-
-Milk Moon, Cocoa Cave, and Storm Roof Run include authored/generated assets and local manifests:
-
-- [Day and night assets](Assets/_Project/Data/DayNight/Assets.md)
-- [Milk Moon assets](Assets/_Project/Data/MilkMoon/Assets.md)
-- [Cocoa Cave assets](Assets/_Project/Data/CocoaCave/Assets.md)
-- [Storm Roof Run assets](Assets/_Project/Data/StormRoofRun/Assets.md)
-
-Existing third-party and example assets may ship with their own license or attribution requirements. Review the asset folders and included license text before redistribution.
+For generation instructions and asset provenance, see [Day and Night](Assets/_Project/Data/DayNight/Assets.md), [Milk Moon](Assets/_Project/Data/MilkMoon/Assets.md), [Glowing Cave of Cocoa](Assets/_Project/Data/CocoaCave/Assets.md), and [Storm Roof Run](Assets/_Project/Data/StormRoofRun/Assets.md).
